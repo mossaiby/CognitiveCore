@@ -1,0 +1,4917 @@
+{
+  "device": "cuda",
+  "wall_sec": 2672.43,
+  "tau_unsolv": 0.5,
+  "probe_heuristic": "max",
+  "part1_minfeat_3seed": {
+    "per_seed": {
+      "min_feat_seed42": {
+        "checkpoint": "checkpoints/m3a_ablation_min_feat.pt",
+        "param_count": 1115907,
+        "test_d3": {
+          "n5000": {
+            "protocol": "min_feat_seed42_test_d3_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.8,
+                "avg_steps": 29.8,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 73.2,
+                "avg_time_ms": 350.53
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.8,
+                "avg_steps": 29.8,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 73.2,
+                "avg_time_ms": 340.15
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 46.9,
+                "avg_steps": 37.9,
+                "avg_oracles": 3.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 95.0,
+                "avg_time_ms": 497.5
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 46.9,
+                "avg_steps": 37.9,
+                "avg_oracles": 3.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 95.0,
+                "avg_time_ms": 512.28
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 13.75,
+                "avg_steps": 12.25,
+                "avg_oracles": 1.25,
+                "avg_excess_oracles": null,
+                "avg_nodes": 700.0,
+                "avg_time_ms": 3913.78
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 13.75,
+                "avg_steps": 12.25,
+                "avg_oracles": 1.25,
+                "avg_excess_oracles": null,
+                "avg_nodes": 717.33,
+                "avg_time_ms": 3935.38
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 38.0,
+                "avg_steps": 30.25,
+                "avg_oracles": 1.46,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 226.23,
+                "avg_time_ms": 1229.34
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 38.0,
+                "avg_steps": 30.25,
+                "avg_oracles": 1.46,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 230.23,
+                "avg_time_ms": 1236.02
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed42_test_d3_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.8,
+                "avg_steps": 29.8,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 73.2,
+                "avg_time_ms": 401.84
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.8,
+                "avg_steps": 29.8,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 73.2,
+                "avg_time_ms": 399.87
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 46.9,
+                "avg_steps": 37.9,
+                "avg_oracles": 3.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 95.0,
+                "avg_time_ms": 593.7
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 46.9,
+                "avg_steps": 37.9,
+                "avg_oracles": 3.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 95.0,
+                "avg_time_ms": 564.36
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 13.75,
+                "avg_steps": 12.25,
+                "avg_oracles": 1.25,
+                "avg_excess_oracles": null,
+                "avg_nodes": 207.67,
+                "avg_time_ms": 1254.99
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 13.75,
+                "avg_steps": 12.25,
+                "avg_oracles": 1.25,
+                "avg_excess_oracles": null,
+                "avg_nodes": 237.83,
+                "avg_time_ms": 1275.39
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 38.0,
+                "avg_steps": 30.25,
+                "avg_oracles": 1.46,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 112.62,
+                "avg_time_ms": 672.51
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 38.0,
+                "avg_steps": 30.25,
+                "avg_oracles": 1.46,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 119.58,
+                "avg_time_ms": 665.18
+              }
+            ]
+          }
+        },
+        "test_d4": {
+          "n5000": {
+            "protocol": "min_feat_seed42_test_d4_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 43.8,
+                "avg_steps": 32.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 111.6,
+                "avg_time_ms": 745.76
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 43.8,
+                "avg_steps": 32.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 111.6,
+                "avg_time_ms": 708.58
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 56.3,
+                "avg_steps": 45.4,
+                "avg_oracles": 4.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 252.3,
+                "avg_time_ms": 2625.73
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 56.3,
+                "avg_steps": 45.4,
+                "avg_oracles": 4.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 252.3,
+                "avg_time_ms": 2611.82
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 9.75,
+                "avg_steps": 8.5,
+                "avg_oracles": 1.25,
+                "avg_excess_oracles": null,
+                "avg_nodes": 651.67,
+                "avg_time_ms": 4929.38
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 9.75,
+                "avg_steps": 8.5,
+                "avg_oracles": 1.25,
+                "avg_excess_oracles": null,
+                "avg_nodes": 717.17,
+                "avg_time_ms": 4946.19
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 43.33,
+                "avg_steps": 33.79,
+                "avg_oracles": 1.88,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 290.35,
+                "avg_time_ms": 2434.28
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 43.33,
+                "avg_steps": 33.79,
+                "avg_oracles": 1.88,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 305.46,
+                "avg_time_ms": 2418.51
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed42_test_d4_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 43.8,
+                "avg_steps": 32.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 111.6,
+                "avg_time_ms": 720.25
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 43.8,
+                "avg_steps": 32.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 111.6,
+                "avg_time_ms": 731.1
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 5,
+                "avg_cost": 60.4,
+                "avg_steps": 49.0,
+                "avg_oracles": 4.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 165.6,
+                "avg_time_ms": 1630.2
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 5,
+                "avg_cost": 60.4,
+                "avg_steps": 49.0,
+                "avg_oracles": 4.0,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 164.9,
+                "avg_time_ms": 1619.55
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 3,
+                "verified": 3,
+                "budget_or_timeout": 3,
+                "avg_cost": 9.0,
+                "avg_steps": 8.0,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 229.5,
+                "avg_time_ms": 1607.11
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 3,
+                "verified": 3,
+                "budget_or_timeout": 3,
+                "avg_cost": 9.0,
+                "avg_steps": 8.0,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 289.0,
+                "avg_time_ms": 1624.7
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 18,
+                "verified": 18,
+                "budget_or_timeout": 8,
+                "avg_cost": 42.61,
+                "avg_steps": 32.89,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 159.58,
+                "avg_time_ms": 1274.89
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 18,
+                "verified": 18,
+                "budget_or_timeout": 8,
+                "avg_cost": 42.61,
+                "avg_steps": 32.89,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": 0.0,
+                "avg_nodes": 173.04,
+                "avg_time_ms": 1279.03
+              }
+            ]
+          }
+        },
+        "alien": {
+          "n5000": {
+            "protocol": "min_feat_seed42_alien_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 6.0,
+                "avg_time_ms": 89.26
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 6.0,
+                "avg_time_ms": 97.13
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 16,
+                "passed": 14,
+                "verified": 14,
+                "budget_or_timeout": 2,
+                "avg_cost": 16.64,
+                "avg_steps": 13.21,
+                "avg_oracles": 5.14,
+                "avg_excess_oracles": 1.86,
+                "avg_nodes": 152.88,
+                "avg_time_ms": 1932.73
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 16,
+                "passed": 14,
+                "verified": 14,
+                "budget_or_timeout": 2,
+                "avg_cost": 16.57,
+                "avg_steps": 13.14,
+                "avg_oracles": 5.07,
+                "avg_excess_oracles": 1.79,
+                "avg_nodes": 474.75,
+                "avg_time_ms": 2062.15
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 2,
+                "avg_cost": 7.17,
+                "avg_steps": 6.5,
+                "avg_oracles": 4.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 644.5,
+                "avg_time_ms": 3326.93
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 2,
+                "avg_cost": 7.83,
+                "avg_steps": 7.17,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": null,
+                "avg_nodes": 1374.0,
+                "avg_time_ms": 3650.07
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 32,
+                "passed": 28,
+                "verified": 28,
+                "budget_or_timeout": 4,
+                "avg_cost": 12.21,
+                "avg_steps": 9.71,
+                "avg_oracles": 3.5,
+                "avg_excess_oracles": 1.86,
+                "avg_nodes": 239.06,
+                "avg_time_ms": 1820.41
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 32,
+                "passed": 28,
+                "verified": 28,
+                "budget_or_timeout": 4,
+                "avg_cost": 12.32,
+                "avg_steps": 9.82,
+                "avg_oracles": 3.5,
+                "avg_excess_oracles": 1.79,
+                "avg_nodes": 582.38,
+                "avg_time_ms": 1967.88
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed42_alien_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 6.0,
+                "avg_time_ms": 84.95
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 6.0,
+                "avg_time_ms": 88.86
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 16,
+                "passed": 13,
+                "verified": 13,
+                "budget_or_timeout": 3,
+                "avg_cost": 16.23,
+                "avg_steps": 12.85,
+                "avg_oracles": 4.77,
+                "avg_excess_oracles": 1.69,
+                "avg_nodes": 59.69,
+                "avg_time_ms": 714.81
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 16,
+                "passed": 11,
+                "verified": 11,
+                "budget_or_timeout": 5,
+                "avg_cost": 16.18,
+                "avg_steps": 12.82,
+                "avg_oracles": 4.45,
+                "avg_excess_oracles": 1.64,
+                "avg_nodes": 246.75,
+                "avg_time_ms": 826.99
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 3,
+                "avg_cost": 8.4,
+                "avg_steps": 7.6,
+                "avg_oracles": 4.8,
+                "avg_excess_oracles": null,
+                "avg_nodes": 194.75,
+                "avg_time_ms": 1273.1
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 4,
+                "avg_cost": 8.75,
+                "avg_steps": 7.75,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": null,
+                "avg_nodes": 534.62,
+                "avg_time_ms": 1290.69
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 32,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 6,
+                "avg_cost": 12.27,
+                "avg_steps": 9.73,
+                "avg_oracles": 3.31,
+                "avg_excess_oracles": 1.69,
+                "avg_nodes": 80.03,
+                "avg_time_ms": 696.92
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 32,
+                "passed": 23,
+                "verified": 23,
+                "budget_or_timeout": 9,
+                "avg_cost": 12.13,
+                "avg_steps": 9.57,
+                "avg_oracles": 2.91,
+                "avg_excess_oracles": 1.64,
+                "avg_nodes": 258.53,
+                "avg_time_ms": 758.38
+              }
+            ]
+          }
+        }
+      },
+      "min_feat_seed101": {
+        "checkpoint": "checkpoints/m3b_min_feat_seed101.pt",
+        "param_count": 1115907,
+        "test_d3": {
+          "n5000": {
+            "protocol": "min_feat_seed101_test_d3_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 34.6,
+                "avg_steps": 24.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 35.1,
+                "avg_time_ms": 318.21
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 34.6,
+                "avg_steps": 24.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 160.3,
+                "avg_time_ms": 330.44
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 33.0,
+                "avg_steps": 24.5,
+                "avg_oracles": 3.1,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 71.0,
+                "avg_time_ms": 554.97
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 33.0,
+                "avg_steps": 24.5,
+                "avg_oracles": 3.1,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 391.0,
+                "avg_time_ms": 686.99
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.0,
+                "avg_steps": 7.33,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 155.0,
+                "avg_time_ms": 1313.75
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.0,
+                "avg_steps": 7.33,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 321.67,
+                "avg_time_ms": 1376.17
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 27.85,
+                "avg_steps": 20.62,
+                "avg_oracles": 1.5,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 76.58,
+                "avg_time_ms": 639.01
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 27.85,
+                "avg_steps": 20.62,
+                "avg_oracles": 1.5,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 286.27,
+                "avg_time_ms": 708.9
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed101_test_d3_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 34.6,
+                "avg_steps": 24.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 35.1,
+                "avg_time_ms": 323.24
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 34.6,
+                "avg_steps": 24.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 160.3,
+                "avg_time_ms": 356.55
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 33.0,
+                "avg_steps": 24.5,
+                "avg_oracles": 3.1,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 71.0,
+                "avg_time_ms": 570.29
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 33.0,
+                "avg_steps": 24.5,
+                "avg_oracles": 3.1,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 391.0,
+                "avg_time_ms": 655.13
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 1,
+                "avg_cost": 8.0,
+                "avg_steps": 7.4,
+                "avg_oracles": 1.4,
+                "avg_excess_oracles": null,
+                "avg_nodes": 117.0,
+                "avg_time_ms": 1039.89
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 1,
+                "avg_cost": 8.0,
+                "avg_steps": 7.4,
+                "avg_oracles": 1.4,
+                "avg_excess_oracles": null,
+                "avg_nodes": 283.5,
+                "avg_time_ms": 1074.29
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 25,
+                "verified": 25,
+                "budget_or_timeout": 1,
+                "avg_cost": 28.64,
+                "avg_steps": 21.16,
+                "avg_oracles": 1.52,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 67.81,
+                "avg_time_ms": 583.64
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 25,
+                "verified": 25,
+                "budget_or_timeout": 1,
+                "avg_cost": 28.64,
+                "avg_steps": 21.16,
+                "avg_oracles": 1.52,
+                "avg_excess_oracles": 0.1,
+                "avg_nodes": 277.46,
+                "avg_time_ms": 637.02
+              }
+            ]
+          }
+        },
+        "test_d4": {
+          "n5000": {
+            "protocol": "min_feat_seed101_test_d4_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 36.8,
+                "avg_steps": 25.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 54.8,
+                "avg_time_ms": 461.07
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 36.8,
+                "avg_steps": 25.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 192.4,
+                "avg_time_ms": 475.64
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 47.3,
+                "avg_steps": 36.2,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 102.9,
+                "avg_time_ms": 803.88
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 47.3,
+                "avg_steps": 36.2,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 680.9,
+                "avg_time_ms": 1092.8
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 7.0,
+                "avg_steps": 6.5,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 123.5,
+                "avg_time_ms": 1323.15
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 7.0,
+                "avg_steps": 6.5,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 339.67,
+                "avg_time_ms": 1409.02
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 33.96,
+                "avg_steps": 25.15,
+                "avg_oracles": 2.04,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 89.15,
+                "avg_time_ms": 791.86
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 33.96,
+                "avg_steps": 25.15,
+                "avg_oracles": 2.04,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 414.27,
+                "avg_time_ms": 928.4
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed101_test_d4_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 36.8,
+                "avg_steps": 25.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 54.8,
+                "avg_time_ms": 468.05
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 36.8,
+                "avg_steps": 25.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 192.4,
+                "avg_time_ms": 479.88
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 47.3,
+                "avg_steps": 36.2,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 102.9,
+                "avg_time_ms": 812.55
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 47.3,
+                "avg_steps": 36.2,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 685.6,
+                "avg_time_ms": 1127.06
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 1,
+                "avg_cost": 6.8,
+                "avg_steps": 6.4,
+                "avg_oracles": 1.4,
+                "avg_excess_oracles": null,
+                "avg_nodes": 114.5,
+                "avg_time_ms": 1183.92
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 1,
+                "avg_cost": 6.8,
+                "avg_steps": 6.4,
+                "avg_oracles": 1.4,
+                "avg_excess_oracles": null,
+                "avg_nodes": 324.83,
+                "avg_time_ms": 1271.85
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 25,
+                "verified": 25,
+                "budget_or_timeout": 1,
+                "avg_cost": 35.0,
+                "avg_steps": 25.88,
+                "avg_oracles": 2.08,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 87.08,
+                "avg_time_ms": 765.75
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 25,
+                "verified": 25,
+                "budget_or_timeout": 1,
+                "avg_cost": 35.0,
+                "avg_steps": 25.88,
+                "avg_oracles": 2.08,
+                "avg_excess_oracles": 0.5,
+                "avg_nodes": 412.65,
+                "avg_time_ms": 911.56
+              }
+            ]
+          }
+        },
+        "alien": {
+          "n5000": {
+            "protocol": "min_feat_seed101_alien_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.25,
+                "avg_steps": 7.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 24.75,
+                "avg_time_ms": 173.88
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.25,
+                "avg_steps": 7.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 52.12,
+                "avg_time_ms": 195.82
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 16,
+                "passed": 14,
+                "verified": 14,
+                "budget_or_timeout": 2,
+                "avg_cost": 19.29,
+                "avg_steps": 15.57,
+                "avg_oracles": 6.36,
+                "avg_excess_oracles": 2.36,
+                "avg_nodes": 248.75,
+                "avg_time_ms": 2756.89
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 16,
+                "passed": 14,
+                "verified": 14,
+                "budget_or_timeout": 2,
+                "avg_cost": 19.29,
+                "avg_steps": 15.57,
+                "avg_oracles": 6.36,
+                "avg_excess_oracles": 2.36,
+                "avg_nodes": 436.25,
+                "avg_time_ms": 2898.85
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 3,
+                "avg_cost": 11.0,
+                "avg_steps": 9.4,
+                "avg_oracles": 5.6,
+                "avg_excess_oracles": null,
+                "avg_nodes": 886.62,
+                "avg_time_ms": 4701.96
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 3,
+                "avg_cost": 11.2,
+                "avg_steps": 9.6,
+                "avg_oracles": 5.8,
+                "avg_excess_oracles": null,
+                "avg_nodes": 1068.0,
+                "avg_time_ms": 4780.49
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 32,
+                "passed": 27,
+                "verified": 27,
+                "budget_or_timeout": 5,
+                "avg_cost": 14.78,
+                "avg_steps": 11.89,
+                "avg_oracles": 4.33,
+                "avg_excess_oracles": 2.36,
+                "avg_nodes": 352.22,
+                "avg_time_ms": 2597.41
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 32,
+                "passed": 27,
+                "verified": 27,
+                "budget_or_timeout": 5,
+                "avg_cost": 14.81,
+                "avg_steps": 11.93,
+                "avg_oracles": 4.37,
+                "avg_excess_oracles": 2.36,
+                "avg_nodes": 498.16,
+                "avg_time_ms": 2693.5
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed101_alien_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.25,
+                "avg_steps": 7.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 24.75,
+                "avg_time_ms": 183.61
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.25,
+                "avg_steps": 7.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 52.12,
+                "avg_time_ms": 197.27
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 16,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 6,
+                "avg_cost": 17.9,
+                "avg_steps": 13.9,
+                "avg_oracles": 5.1,
+                "avg_excess_oracles": 1.7,
+                "avg_nodes": 89.44,
+                "avg_time_ms": 1182.47
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 16,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 6,
+                "avg_cost": 17.8,
+                "avg_steps": 13.8,
+                "avg_oracles": 5.0,
+                "avg_excess_oracles": 1.6,
+                "avg_nodes": 258.19,
+                "avg_time_ms": 1252.91
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 3,
+                "verified": 3,
+                "budget_or_timeout": 5,
+                "avg_cost": 11.0,
+                "avg_steps": 8.67,
+                "avg_oracles": 5.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 144.0,
+                "avg_time_ms": 1534.34
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 3,
+                "verified": 3,
+                "budget_or_timeout": 5,
+                "avg_cost": 10.67,
+                "avg_steps": 8.33,
+                "avg_oracles": 4.67,
+                "avg_excess_oracles": null,
+                "avg_nodes": 276.75,
+                "avg_time_ms": 1542.64
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 32,
+                "passed": 21,
+                "verified": 21,
+                "budget_or_timeout": 11,
+                "avg_cost": 13.62,
+                "avg_steps": 10.52,
+                "avg_oracles": 3.14,
+                "avg_excess_oracles": 1.7,
+                "avg_nodes": 86.91,
+                "avg_time_ms": 1020.72
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 32,
+                "passed": 21,
+                "verified": 21,
+                "budget_or_timeout": 11,
+                "avg_cost": 13.52,
+                "avg_steps": 10.43,
+                "avg_oracles": 3.05,
+                "avg_excess_oracles": 1.6,
+                "avg_nodes": 211.31,
+                "avg_time_ms": 1061.43
+              }
+            ]
+          }
+        }
+      },
+      "min_feat_seed202": {
+        "checkpoint": "checkpoints/m3b_min_feat_seed202.pt",
+        "param_count": 1115907,
+        "test_d3": {
+          "n5000": {
+            "protocol": "min_feat_seed202_test_d3_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 30.0,
+                "avg_steps": 21.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 36.1,
+                "avg_time_ms": 293.25
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 30.0,
+                "avg_steps": 21.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 36.1,
+                "avg_time_ms": 309.13
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 39.7,
+                "avg_steps": 30.4,
+                "avg_oracles": 3.3,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 52.3,
+                "avg_time_ms": 375.71
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 39.7,
+                "avg_steps": 30.4,
+                "avg_oracles": 3.3,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 252.8,
+                "avg_time_ms": 434.33
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.5,
+                "avg_steps": 8.33,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 129.67,
+                "avg_time_ms": 1016.56
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.5,
+                "avg_steps": 8.33,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 249.17,
+                "avg_time_ms": 1088.39
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 29.0,
+                "avg_steps": 21.81,
+                "avg_oracles": 1.58,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 63.92,
+                "avg_time_ms": 491.88
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 29.0,
+                "avg_steps": 21.81,
+                "avg_oracles": 1.58,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 168.62,
+                "avg_time_ms": 537.12
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed202_test_d3_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 30.0,
+                "avg_steps": 21.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 36.1,
+                "avg_time_ms": 316.93
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 30.0,
+                "avg_steps": 21.3,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 36.1,
+                "avg_time_ms": 290.57
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 39.7,
+                "avg_steps": 30.4,
+                "avg_oracles": 3.3,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 52.3,
+                "avg_time_ms": 394.55
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 39.7,
+                "avg_steps": 30.4,
+                "avg_oracles": 3.3,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 252.8,
+                "avg_time_ms": 463.35
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.5,
+                "avg_steps": 8.33,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 129.67,
+                "avg_time_ms": 995.81
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 9.5,
+                "avg_steps": 8.33,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 249.17,
+                "avg_time_ms": 1072.54
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 29.0,
+                "avg_steps": 21.81,
+                "avg_oracles": 1.58,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 63.92,
+                "avg_time_ms": 503.45
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 29.0,
+                "avg_steps": 21.81,
+                "avg_oracles": 1.58,
+                "avg_excess_oracles": 0.3,
+                "avg_nodes": 168.62,
+                "avg_time_ms": 537.48
+              }
+            ]
+          }
+        },
+        "test_d4": {
+          "n5000": {
+            "protocol": "min_feat_seed202_test_d4_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.0,
+                "avg_steps": 26.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 37.6,
+                "avg_time_ms": 324.01
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.0,
+                "avg_steps": 26.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 37.6,
+                "avg_time_ms": 326.41
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 51.5,
+                "avg_steps": 39.4,
+                "avg_oracles": 4.6,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 87.9,
+                "avg_time_ms": 671.61
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 51.5,
+                "avg_steps": 39.4,
+                "avg_oracles": 4.6,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 187.1,
+                "avg_time_ms": 761.01
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.67,
+                "avg_steps": 7.67,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 151.83,
+                "avg_time_ms": 1480.48
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.67,
+                "avg_steps": 7.67,
+                "avg_oracles": 1.33,
+                "avg_excess_oracles": null,
+                "avg_nodes": 352.33,
+                "avg_time_ms": 1618.83
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 36.42,
+                "avg_steps": 27.19,
+                "avg_oracles": 2.08,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 83.31,
+                "avg_time_ms": 724.58
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 26,
+                "verified": 26,
+                "budget_or_timeout": 0,
+                "avg_cost": 36.42,
+                "avg_steps": 27.19,
+                "avg_oracles": 2.08,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 167.73,
+                "avg_time_ms": 791.81
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed202_test_d4_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.0,
+                "avg_steps": 26.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 37.6,
+                "avg_time_ms": 320.56
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 38.0,
+                "avg_steps": 26.7,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 37.6,
+                "avg_time_ms": 323.81
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 51.5,
+                "avg_steps": 39.4,
+                "avg_oracles": 4.6,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 87.9,
+                "avg_time_ms": 680.16
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 10,
+                "passed": 10,
+                "verified": 10,
+                "budget_or_timeout": 0,
+                "avg_cost": 51.5,
+                "avg_steps": 39.4,
+                "avg_oracles": 4.6,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 180.1,
+                "avg_time_ms": 740.21
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 6,
+                "passed": 5,
+                "verified": 5,
+                "budget_or_timeout": 1,
+                "avg_cost": 7.8,
+                "avg_steps": 7.0,
+                "avg_oracles": 1.2,
+                "avg_excess_oracles": null,
+                "avg_nodes": 143.5,
+                "avg_time_ms": 1329.52
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 6,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 2,
+                "avg_cost": 7.5,
+                "avg_steps": 6.75,
+                "avg_oracles": 1.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 373.17,
+                "avg_time_ms": 1391.66
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 26,
+                "passed": 25,
+                "verified": 25,
+                "budget_or_timeout": 1,
+                "avg_cost": 37.36,
+                "avg_steps": 27.84,
+                "avg_oracles": 2.08,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 81.38,
+                "avg_time_ms": 691.7
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 26,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 2,
+                "avg_cost": 38.54,
+                "avg_steps": 28.67,
+                "avg_oracles": 2.08,
+                "avg_excess_oracles": 0.6,
+                "avg_nodes": 169.85,
+                "avg_time_ms": 730.39
+              }
+            ]
+          }
+        },
+        "alien": {
+          "n5000": {
+            "protocol": "min_feat_seed202_alien_n5000",
+            "budget": {
+              "max_nodes": 5000,
+              "max_time_sec": 10.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 25.25,
+                "avg_time_ms": 184.98
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 25.25,
+                "avg_time_ms": 187.29
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 16,
+                "passed": 16,
+                "verified": 16,
+                "budget_or_timeout": 0,
+                "avg_cost": 18.69,
+                "avg_steps": 15.06,
+                "avg_oracles": 6.44,
+                "avg_excess_oracles": 2.56,
+                "avg_nodes": 135.88,
+                "avg_time_ms": 1431.82
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 16,
+                "passed": 16,
+                "verified": 16,
+                "budget_or_timeout": 0,
+                "avg_cost": 18.5,
+                "avg_steps": 14.88,
+                "avg_oracles": 6.25,
+                "avg_excess_oracles": 2.38,
+                "avg_nodes": 369.94,
+                "avg_time_ms": 1601.99
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 2,
+                "avg_cost": 8.83,
+                "avg_steps": 7.67,
+                "avg_oracles": 4.5,
+                "avg_excess_oracles": null,
+                "avg_nodes": 1045.62,
+                "avg_time_ms": 4334.08
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 6,
+                "verified": 6,
+                "budget_or_timeout": 2,
+                "avg_cost": 9.17,
+                "avg_steps": 8.0,
+                "avg_oracles": 4.83,
+                "avg_excess_oracles": null,
+                "avg_nodes": 1296.88,
+                "avg_time_ms": 4404.53
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 32,
+                "passed": 30,
+                "verified": 30,
+                "budget_or_timeout": 2,
+                "avg_cost": 13.93,
+                "avg_steps": 11.17,
+                "avg_oracles": 4.33,
+                "avg_excess_oracles": 2.56,
+                "avg_nodes": 335.66,
+                "avg_time_ms": 1845.68
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 32,
+                "passed": 30,
+                "verified": 30,
+                "budget_or_timeout": 2,
+                "avg_cost": 13.9,
+                "avg_steps": 11.13,
+                "avg_oracles": 4.3,
+                "avg_excess_oracles": 2.38,
+                "avg_nodes": 515.5,
+                "avg_time_ms": 1948.95
+              }
+            ]
+          },
+          "t2s": {
+            "protocol": "min_feat_seed202_alien_t2s",
+            "budget": {
+              "max_nodes": 500000,
+              "max_time_sec": 2.0
+            },
+            "rows": [
+              {
+                "category": "Tier1-Observable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 25.25,
+                "avg_time_ms": 193.36
+              },
+              {
+                "category": "Tier1-Observable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 8,
+                "verified": 8,
+                "budget_or_timeout": 0,
+                "avg_cost": 8.25,
+                "avg_steps": 6.0,
+                "avg_oracles": 0.0,
+                "avg_excess_oracles": null,
+                "avg_nodes": 25.25,
+                "avg_time_ms": 180.59
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "Rollout+Fallback",
+                "total": 16,
+                "passed": 12,
+                "verified": 12,
+                "budget_or_timeout": 4,
+                "avg_cost": 18.33,
+                "avg_steps": 15.5,
+                "avg_oracles": 7.0,
+                "avg_excess_oracles": 2.83,
+                "avg_nodes": 90.88,
+                "avg_time_ms": 1014.02
+              },
+              {
+                "category": "Tier2-Solvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 16,
+                "passed": 12,
+                "verified": 12,
+                "budget_or_timeout": 4,
+                "avg_cost": 18.25,
+                "avg_steps": 15.42,
+                "avg_oracles": 6.92,
+                "avg_excess_oracles": 2.75,
+                "avg_nodes": 392.56,
+                "avg_time_ms": 1203.55
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "Rollout+Fallback",
+                "total": 8,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 4,
+                "avg_cost": 11.25,
+                "avg_steps": 10.0,
+                "avg_oracles": 5.75,
+                "avg_excess_oracles": null,
+                "avg_nodes": 173.0,
+                "avg_time_ms": 1329.94
+              },
+              {
+                "category": "Tier2-Unsolvable",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 8,
+                "passed": 4,
+                "verified": 4,
+                "budget_or_timeout": 4,
+                "avg_cost": 11.25,
+                "avg_steps": 10.0,
+                "avg_oracles": 5.75,
+                "avg_excess_oracles": null,
+                "avg_nodes": 488.25,
+                "avg_time_ms": 1403.38
+              },
+              {
+                "category": "ALL",
+                "solver": "Rollout+Fallback",
+                "total": 32,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 8,
+                "avg_cost": 13.79,
+                "avg_steps": 11.42,
+                "avg_oracles": 4.46,
+                "avg_excess_oracles": 2.83,
+                "avg_nodes": 95.0,
+                "avg_time_ms": 887.84
+              },
+              {
+                "category": "ALL",
+                "solver": "AdaptiveSearch(cert_only)",
+                "total": 32,
+                "passed": 24,
+                "verified": 24,
+                "budget_or_timeout": 8,
+                "avg_cost": 13.75,
+                "avg_steps": 11.38,
+                "avg_oracles": 4.42,
+                "avg_excess_oracles": 2.75,
+                "avg_nodes": 324.66,
+                "avg_time_ms": 997.76
+              }
+            ]
+          }
+        }
+      }
+    },
+    "summary": [
+      {
+        "suite": "test_d3",
+        "budget": "n5000",
+        "solver": "Rollout+Fallback",
+        "tier2_solv_pct": "100.00 \u00b1 0.00",
+        "tier2_unsolv_pct": "88.89 \u00b1 19.25",
+        "all_pct": "97.44 \u00b1 4.44",
+        "excess_oracles": "0.13 \u00b1 0.15",
+        "avg_nodes": "122.24 \u00b1 90.28",
+        "avg_time_ms": "786.74 \u00b1 390.30"
+      },
+      {
+        "suite": "test_d3",
+        "budget": "n5000",
+        "solver": "AdaptiveSearch(cert_only)",
+        "tier2_solv_pct": "100.00 \u00b1 0.00",
+        "tier2_unsolv_pct": "88.89 \u00b1 19.25",
+        "all_pct": "97.44 \u00b1 4.44",
+        "excess_oracles": "0.13 \u00b1 0.15",
+        "avg_nodes": "228.37 \u00b1 58.85",
+        "avg_time_ms": "827.35 \u00b1 364.19"
+      },
+      {
+        "suite": "test_d3",
+        "budget": "t2s",
+        "solver": "Rollout+Fallback",
+        "tier2_solv_pct": "100.00 \u00b1 0.00",
+        "tier2_unsolv_pct": "83.33 \u00b1 16.67",
+        "all_pct": "96.15 \u00b1 3.85",
+        "excess_oracles": "0.13 \u00b1 0.15",
+        "avg_nodes": "81.45 \u00b1 27.06",
+        "avg_time_ms": "586.53 \u00b1 84.57"
+      },
+      {
+        "suite": "test_d3",
+        "budget": "t2s",
+        "solver": "AdaptiveSearch(cert_only)",
+        "tier2_solv_pct": "100.00 \u00b1 0.00",
+        "tier2_unsolv_pct": "83.33 \u00b1 16.67",
+        "all_pct": "96.15 \u00b1 3.85",
+        "excess_oracles": "0.13 \u00b1 0.15",
+        "avg_nodes": "188.55 \u00b1 80.81",
+        "avg_time_ms": "613.23 \u00b1 67.09"
+      },
+      {
+        "suite": "test_d4",
+        "budget": "n5000",
+        "solver": "Rollout+Fallback",
+        "tier2_solv_pct": "100.00 \u00b1 0.00",
+        "tier2_unsolv_pct": "88.89 \u00b1 19.25",
+        "all_pct": "97.44 \u00b1 4.44",
+        "excess_oracles": "0.37 \u00b1 0.32",
+        "avg_nodes": "154.27 \u00b1 117.88",
+        "avg_time_ms": "1316.91 \u00b1 968.26"
+      },
+      {
+        "suite": "test_d4",
+        "budget": "n5000",
+        "solver": "AdaptiveSearch(cert_only)",
+        "tier2_solv_pct": "100.00 \u00b1 0.00",
+        "tier2_unsolv_pct": "88.89 \u00b1 19.25",
+        "all_pct": "97.44 \u00b1 4.44",
+        "excess_oracles": "0.37 \u00b1 0.32",
+        "avg_nodes": "295.82 \u00b1 123.55",
+        "avg_time_ms": "1379.57 \u00b1 902.33"
+      },
+      {
+        "suite": "test_d4",
+        "budget": "t2s",
+        "solver": "Rollout+Fallback",
+        "tier2_solv_pct": "83.33 \u00b1 28.87",
+        "tier2_unsolv_pct": "72.22 \u00b1 19.25",
+        "all_pct": "87.18 \u00b1 15.54",
+        "excess_oracles": "0.37 \u00b1 0.32",
+        "avg_nodes": "109.35 \u00b1 43.60",
+        "avg_time_ms": "910.78 \u00b1 317.49"
+      },
+      {
+        "suite": "test_d4",
+        "budget": "t2s",
+        "solver": "AdaptiveSearch(cert_only)",
+        "tier2_solv_pct": "83.33 \u00b1 28.87",
+        "tier2_unsolv_pct": "66.67 \u00b1 16.67",
+        "all_pct": "85.90 \u00b1 14.56",
+        "excess_oracles": "0.37 \u00b1 0.32",
+        "avg_nodes": "251.85 \u00b1 139.27",
+        "avg_time_ms": "973.66 \u00b1 279.54"
+      },
+      {
+        "suite": "alien",
+        "budget": "n5000",
+        "solver": "Rollout+Fallback",
+        "tier2_solv_pct": "91.67 \u00b1 7.22",
+        "tier2_unsolv_pct": "70.83 \u00b1 7.22",
+        "all_pct": "88.54 \u00b1 4.77",
+        "excess_oracles": "2.26 \u00b1 0.36",
+        "avg_nodes": "308.98 \u00b1 61.12",
+        "avg_time_ms": "2087.83 \u00b1 441.49"
+      },
+      {
+        "suite": "alien",
+        "budget": "n5000",
+        "solver": "AdaptiveSearch(cert_only)",
+        "tier2_solv_pct": "91.67 \u00b1 7.22",
+        "tier2_unsolv_pct": "70.83 \u00b1 7.22",
+        "all_pct": "88.54 \u00b1 4.77",
+        "excess_oracles": "2.18 \u00b1 0.34",
+        "avg_nodes": "532.01 \u00b1 44.47",
+        "avg_time_ms": "2203.44 \u00b1 424.51"
+      },
+      {
+        "suite": "alien",
+        "budget": "t2s",
+        "solver": "Rollout+Fallback",
+        "tier2_solv_pct": "72.92 \u00b1 9.55",
+        "tier2_unsolv_pct": "50.00 \u00b1 12.50",
+        "all_pct": "73.96 \u00b1 7.86",
+        "excess_oracles": "2.07 \u00b1 0.66",
+        "avg_nodes": "87.31 \u00b1 7.49",
+        "avg_time_ms": "868.49 \u00b1 162.76"
+      },
+      {
+        "suite": "alien",
+        "budget": "t2s",
+        "solver": "AdaptiveSearch(cert_only)",
+        "tier2_solv_pct": "68.75 \u00b1 6.25",
+        "tier2_unsolv_pct": "45.83 \u00b1 7.22",
+        "all_pct": "70.83 \u00b1 4.77",
+        "excess_oracles": "2.00 \u00b1 0.65",
+        "avg_nodes": "264.83 \u00b1 56.94",
+        "avg_time_ms": "939.19 \u00b1 159.79"
+      }
+    ]
+  },
+  "part2_latent_geometry": {
+    "full_seed42": {
+      "test_d3": {
+        "num_pos_states": 371,
+        "num_neg_states": 13,
+        "zero_shot_auroc": 0.5418,
+        "valid_step_l2": 1.6527,
+        "trap_step_l2": 0.4219,
+        "trap_jump_ratio_l2": 0.255,
+        "valid_step_cos": 0.0156,
+        "trap_step_cos": 0.0007,
+        "trap_jump_ratio_cos": 0.044,
+        "cost_to_go_spearman_rho": 0.7735,
+        "num_traj_points": 357
+      },
+      "alien": {
+        "num_pos_states": 277,
+        "num_neg_states": 412,
+        "zero_shot_auroc": 0.6392,
+        "valid_step_l2": 1.9467,
+        "trap_step_l2": 3.5147,
+        "trap_jump_ratio_l2": 1.805,
+        "valid_step_cos": 0.0363,
+        "trap_step_cos": 0.1004,
+        "trap_jump_ratio_cos": 2.767,
+        "cost_to_go_spearman_rho": 0.7686,
+        "num_traj_points": 253
+      }
+    },
+    "min_feat_seed42": {
+      "test_d3": {
+        "num_pos_states": 371,
+        "num_neg_states": 13,
+        "zero_shot_auroc": 0.5638,
+        "valid_step_l2": 0.7231,
+        "trap_step_l2": 0.6819,
+        "trap_jump_ratio_l2": 0.943,
+        "valid_step_cos": 0.0034,
+        "trap_step_cos": 0.0018,
+        "trap_jump_ratio_cos": 0.519,
+        "cost_to_go_spearman_rho": 0.4221,
+        "num_traj_points": 357
+      },
+      "alien": {
+        "num_pos_states": 277,
+        "num_neg_states": 412,
+        "zero_shot_auroc": 0.6537,
+        "valid_step_l2": 1.4319,
+        "trap_step_l2": 2.3542,
+        "trap_jump_ratio_l2": 1.644,
+        "valid_step_cos": 0.0136,
+        "trap_step_cos": 0.0253,
+        "trap_jump_ratio_cos": 1.855,
+        "cost_to_go_spearman_rho": 0.3152,
+        "num_traj_points": 253
+      }
+    },
+    "min_feat_seed101": {
+      "test_d3": {
+        "num_pos_states": 371,
+        "num_neg_states": 13,
+        "zero_shot_auroc": 0.5401,
+        "valid_step_l2": 5.5747,
+        "trap_step_l2": 6.5083,
+        "trap_jump_ratio_l2": 1.167,
+        "valid_step_cos": 0.1812,
+        "trap_step_cos": 0.1616,
+        "trap_jump_ratio_cos": 0.892,
+        "cost_to_go_spearman_rho": 0.1096,
+        "num_traj_points": 357
+      },
+      "alien": {
+        "num_pos_states": 277,
+        "num_neg_states": 412,
+        "zero_shot_auroc": 0.7326,
+        "valid_step_l2": 4.2415,
+        "trap_step_l2": 6.8387,
+        "trap_jump_ratio_l2": 1.612,
+        "valid_step_cos": 0.106,
+        "trap_step_cos": 0.2463,
+        "trap_jump_ratio_cos": 2.324,
+        "cost_to_go_spearman_rho": 0.2722,
+        "num_traj_points": 253
+      }
+    },
+    "min_feat_seed202": {
+      "test_d3": {
+        "num_pos_states": 371,
+        "num_neg_states": 13,
+        "zero_shot_auroc": 0.7047,
+        "valid_step_l2": 5.7919,
+        "trap_step_l2": 3.4865,
+        "trap_jump_ratio_l2": 0.602,
+        "valid_step_cos": 0.1757,
+        "trap_step_cos": 0.0463,
+        "trap_jump_ratio_cos": 0.263,
+        "cost_to_go_spearman_rho": 0.5614,
+        "num_traj_points": 357
+      },
+      "alien": {
+        "num_pos_states": 277,
+        "num_neg_states": 412,
+        "zero_shot_auroc": 0.6779,
+        "valid_step_l2": 3.9188,
+        "trap_step_l2": 6.1628,
+        "trap_jump_ratio_l2": 1.573,
+        "valid_step_cos": 0.0837,
+        "trap_step_cos": 0.1744,
+        "trap_jump_ratio_cos": 2.083,
+        "cost_to_go_spearman_rho": 0.7406,
+        "num_traj_points": 253
+      }
+    }
+  },
+  "part3_verified_macros": {
+    "extracted_test_macros": {
+      "test_f0_ARCH_CONTINGENCY_GATE": [
+        {
+          "name": "A_macro_0",
+          "arity": 2,
+          "cost": 3,
+          "params": [
+            [
+              "V0",
+              "T1"
+            ],
+            [
+              "V1",
+              "T0"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A1",
+              [
+                "V0",
+                "V1"
+              ]
+            ],
+            [
+              "A5",
+              [
+                "V0"
+              ]
+            ]
+          ],
+          "num_preconditions": 4,
+          "num_effects": 5
+        },
+        {
+          "name": "A_macro_1",
+          "arity": 2,
+          "cost": 3,
+          "params": [
+            [
+              "V0",
+              "T1"
+            ],
+            [
+              "V1",
+              "T0"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A1",
+              [
+                "V0",
+                "V1"
+              ]
+            ],
+            [
+              "A11",
+              [
+                "V0"
+              ]
+            ]
+          ],
+          "num_preconditions": 4,
+          "num_effects": 5
+        }
+      ],
+      "test_f1_ARCH_COUPLED_PAIR": [
+        {
+          "name": "A_macro_0",
+          "arity": 3,
+          "cost": 4,
+          "params": [
+            [
+              "V0",
+              "T2"
+            ],
+            [
+              "V1",
+              "T0"
+            ],
+            [
+              "V2",
+              "T2"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A11",
+              [
+                "V0",
+                "V1"
+              ]
+            ],
+            [
+              "A0",
+              [
+                "V1"
+              ]
+            ],
+            [
+              "A8",
+              [
+                "V2",
+                "V0",
+                "V1"
+              ]
+            ]
+          ],
+          "num_preconditions": 5,
+          "num_effects": 5
+        },
+        {
+          "name": "A_macro_1",
+          "arity": 3,
+          "cost": 4,
+          "params": [
+            [
+              "V0",
+              "T2"
+            ],
+            [
+              "V1",
+              "T0"
+            ],
+            [
+              "V2",
+              "T2"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A11",
+              [
+                "V0",
+                "V1"
+              ]
+            ],
+            [
+              "A6",
+              [
+                "V1"
+              ]
+            ],
+            [
+              "A8",
+              [
+                "V2",
+                "V0",
+                "V1"
+              ]
+            ]
+          ],
+          "num_preconditions": 5,
+          "num_effects": 5
+        },
+        {
+          "name": "A_macro_2",
+          "arity": 3,
+          "cost": 6,
+          "params": [
+            [
+              "V0",
+              "T0"
+            ],
+            [
+              "V1",
+              "T2"
+            ],
+            [
+              "V2",
+              "T2"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A0",
+              [
+                "V0"
+              ]
+            ],
+            [
+              "A8",
+              [
+                "V1",
+                "V2",
+                "V0"
+              ]
+            ],
+            [
+              "A7",
+              [
+                "V2",
+                "V0"
+              ]
+            ]
+          ],
+          "num_preconditions": 8,
+          "num_effects": 7
+        }
+      ]
+    },
+    "extracted_alien_macros": {
+      "ALIEN_AUTH_DEPLOY": [
+        {
+          "name": "A_macro_0",
+          "arity": 4,
+          "cost": 4,
+          "params": [
+            [
+              "V0",
+              "T2"
+            ],
+            [
+              "V1",
+              "T3"
+            ],
+            [
+              "V2",
+              "T1"
+            ],
+            [
+              "V3",
+              "T5"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A2",
+              [
+                "V0",
+                "V1",
+                "V2"
+              ]
+            ],
+            [
+              "A6",
+              [
+                "V0",
+                "V2",
+                "V3"
+              ]
+            ]
+          ],
+          "num_preconditions": 5,
+          "num_effects": 5
+        },
+        {
+          "name": "A_macro_1",
+          "arity": 3,
+          "cost": 3,
+          "params": [
+            [
+              "V0",
+              "T2"
+            ],
+            [
+              "V1",
+              "T0"
+            ],
+            [
+              "V2",
+              "T5"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A6",
+              [
+                "V0",
+                "V1",
+                "V2"
+              ]
+            ],
+            [
+              "A5",
+              [
+                "V0"
+              ]
+            ]
+          ],
+          "num_preconditions": 5,
+          "num_effects": 3
+        }
+      ],
+      "ALIEN_DEP_RESOLVER": [
+        {
+          "name": "A_macro_0",
+          "arity": 3,
+          "cost": 2,
+          "params": [
+            [
+              "V0",
+              "T2"
+            ],
+            [
+              "V1",
+              "T5"
+            ],
+            [
+              "V2",
+              "T3"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A6",
+              [
+                "V0",
+                "V1",
+                "V2"
+              ]
+            ],
+            [
+              "A1",
+              [
+                "V2"
+              ]
+            ]
+          ],
+          "num_preconditions": 6,
+          "num_effects": 5
+        },
+        {
+          "name": "A_macro_1",
+          "arity": 3,
+          "cost": 3,
+          "params": [
+            [
+              "V0",
+              "T4"
+            ],
+            [
+              "V1",
+              "T5"
+            ],
+            [
+              "V2",
+              "T3"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A4",
+              [
+                "V0",
+                "V1",
+                "V2"
+              ]
+            ],
+            [
+              "A1",
+              [
+                "V2"
+              ]
+            ]
+          ],
+          "num_preconditions": 6,
+          "num_effects": 5
+        }
+      ],
+      "ALIEN_LAB_ASSAY": [
+        {
+          "name": "A_macro_0",
+          "arity": 3,
+          "cost": 3,
+          "params": [
+            [
+              "V0",
+              "T4"
+            ],
+            [
+              "V1",
+              "T4"
+            ],
+            [
+              "V2",
+              "T0"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A4",
+              [
+                "V0"
+              ]
+            ],
+            [
+              "A5",
+              [
+                "V1",
+                "V2"
+              ]
+            ],
+            [
+              "A4",
+              [
+                "V1"
+              ]
+            ]
+          ],
+          "num_preconditions": 8,
+          "num_effects": 4
+        },
+        {
+          "name": "A_macro_1",
+          "arity": 2,
+          "cost": 2,
+          "params": [
+            [
+              "V0",
+              "T4"
+            ],
+            [
+              "V1",
+              "T0"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A3",
+              [
+                "V0",
+                "V1"
+              ]
+            ],
+            [
+              "A4",
+              [
+                "V0"
+              ]
+            ]
+          ],
+          "num_preconditions": 5,
+          "num_effects": 3
+        },
+        {
+          "name": "A_macro_2",
+          "arity": 2,
+          "cost": 2,
+          "params": [
+            [
+              "V0",
+              "T4"
+            ],
+            [
+              "V1",
+              "T0"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A5",
+              [
+                "V0",
+                "V1"
+              ]
+            ],
+            [
+              "A4",
+              [
+                "V0"
+              ]
+            ]
+          ],
+          "num_preconditions": 5,
+          "num_effects": 3
+        }
+      ],
+      "ALIEN_CIRCUIT_PATCH": [
+        {
+          "name": "A_macro_0",
+          "arity": 3,
+          "cost": 2,
+          "params": [
+            [
+              "V0",
+              "T1"
+            ],
+            [
+              "V1",
+              "T1"
+            ],
+            [
+              "V2",
+              "T3"
+            ]
+          ],
+          "constituent_steps": [
+            [
+              "A5",
+              [
+                "V0",
+                "V1",
+                "V2"
+              ]
+            ],
+            [
+              "A1",
+              [
+                "V1"
+              ]
+            ]
+          ],
+          "num_preconditions": 4,
+          "num_effects": 2
+        }
+      ]
+    },
+    "evaluations": {
+      "test_d3": {
+        "without_macros_n5000": {
+          "use_macros": false,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 27.0,
+              "avg_search_steps": 18.6,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 313.3,
+              "avg_time_ms": 61.13
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 38.8,
+              "avg_search_steps": 29.8,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 73.2,
+              "avg_time_ms": 345.22
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 38.8,
+              "avg_search_steps": 29.8,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 73.2,
+              "avg_time_ms": 333.65
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 3,
+              "total": 10,
+              "verified": 3,
+              "avg_prim_cost": 37.33,
+              "avg_search_steps": 29.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 4813.5,
+              "avg_time_ms": 1056.25
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 46.9,
+              "avg_search_steps": 37.9,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 95.0,
+              "avg_time_ms": 542.43
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 46.9,
+              "avg_search_steps": 37.9,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 95.0,
+              "avg_time_ms": 573.01
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.4,
+              "avg_search_steps": 3.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1186.0,
+              "avg_time_ms": 285.0
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 13.75,
+              "avg_search_steps": 12.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 694.83,
+              "avg_time_ms": 3940.39
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 13.75,
+              "avg_search_steps": 12.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 733.5,
+              "avg_time_ms": 3930.38
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 18,
+              "total": 26,
+              "verified": 18,
+              "avg_prim_cost": 22.17,
+              "avg_search_steps": 16.11,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2245.54,
+              "avg_time_ms": 495.53
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 38.0,
+              "avg_search_steps": 30.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 225.04,
+              "avg_time_ms": 1250.73
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 38.0,
+              "avg_search_steps": 30.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 233.96,
+              "avg_time_ms": 1255.73
+            }
+          ]
+        },
+        "with_macros_n5000": {
+          "use_macros": true,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 28.0,
+              "avg_search_steps": 17.3,
+              "avg_macro_uses": 1.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 312.9,
+              "avg_time_ms": 63.9
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 44.0,
+              "avg_search_steps": 27.0,
+              "avg_macro_uses": 2.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 33.0,
+              "avg_time_ms": 224.57
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 44.0,
+              "avg_search_steps": 27.0,
+              "avg_macro_uses": 2.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 33.0,
+              "avg_time_ms": 236.96
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 3,
+              "total": 10,
+              "verified": 3,
+              "avg_prim_cost": 37.33,
+              "avg_search_steps": 24.33,
+              "avg_macro_uses": 2.33,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 4825.5,
+              "avg_time_ms": 1170.49
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 54.9,
+              "avg_search_steps": 34.8,
+              "avg_macro_uses": 4.8,
+              "avg_excess_oracles": 0.4,
+              "avg_nodes": 136.1,
+              "avg_time_ms": 1098.27
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 54.9,
+              "avg_search_steps": 34.8,
+              "avg_macro_uses": 4.8,
+              "avg_excess_oracles": 0.4,
+              "avg_nodes": 136.1,
+              "avg_time_ms": 1089.73
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.4,
+              "avg_search_steps": 3.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1186.0,
+              "avg_time_ms": 307.8
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 16.0,
+              "avg_search_steps": 13.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 624.33,
+              "avg_time_ms": 4109.78
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 16.0,
+              "avg_search_steps": 13.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 662.17,
+              "avg_time_ms": 4110.83
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 18,
+              "total": 26,
+              "verified": 18,
+              "avg_prim_cost": 22.72,
+              "avg_search_steps": 14.61,
+              "avg_macro_uses": 0.94,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2250.0,
+              "avg_time_ms": 545.8
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 43.88,
+              "avg_search_steps": 27.92,
+              "avg_macro_uses": 3.08,
+              "avg_excess_oracles": 0.4,
+              "avg_nodes": 209.12,
+              "avg_time_ms": 1457.19
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 43.88,
+              "avg_search_steps": 27.92,
+              "avg_macro_uses": 3.08,
+              "avg_excess_oracles": 0.4,
+              "avg_nodes": 217.85,
+              "avg_time_ms": 1458.92
+            }
+          ]
+        },
+        "without_macros_t2s": {
+          "use_macros": false,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 27.0,
+              "avg_search_steps": 18.6,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 313.3,
+              "avg_time_ms": 63.92
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 38.8,
+              "avg_search_steps": 29.8,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 73.2,
+              "avg_time_ms": 403.63
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 38.8,
+              "avg_search_steps": 29.8,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 73.2,
+              "avg_time_ms": 398.94
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 10,
+              "verified": 5,
+              "avg_prim_cost": 37.6,
+              "avg_search_steps": 29.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 6511.3,
+              "avg_time_ms": 1397.8
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 46.9,
+              "avg_search_steps": 37.9,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 95.0,
+              "avg_time_ms": 650.83
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 46.9,
+              "avg_search_steps": 37.9,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 95.0,
+              "avg_time_ms": 576.24
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.4,
+              "avg_search_steps": 3.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1564.83,
+              "avg_time_ms": 394.01
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 13.75,
+              "avg_search_steps": 12.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 206.33,
+              "avg_time_ms": 1264.03
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 13.75,
+              "avg_search_steps": 12.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 237.0,
+              "avg_time_ms": 1249.68
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 20,
+              "total": 26,
+              "verified": 20,
+              "avg_prim_cost": 23.75,
+              "avg_search_steps": 17.45,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2985.96,
+              "avg_time_ms": 653.12
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 38.0,
+              "avg_search_steps": 30.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 112.31,
+              "avg_time_ms": 697.26
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 38.0,
+              "avg_search_steps": 30.25,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 119.38,
+              "avg_time_ms": 663.46
+            }
+          ]
+        },
+        "with_macros_t2s": {
+          "use_macros": true,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 28.0,
+              "avg_search_steps": 17.3,
+              "avg_macro_uses": 1.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 312.9,
+              "avg_time_ms": 64.43
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 44.0,
+              "avg_search_steps": 27.0,
+              "avg_macro_uses": 2.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 33.0,
+              "avg_time_ms": 226.45
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 44.0,
+              "avg_search_steps": 27.0,
+              "avg_macro_uses": 2.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 33.0,
+              "avg_time_ms": 233.07
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 10,
+              "verified": 5,
+              "avg_prim_cost": 37.6,
+              "avg_search_steps": 24.4,
+              "avg_macro_uses": 2.4,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 6079.1,
+              "avg_time_ms": 1429.79
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 9,
+              "total": 10,
+              "verified": 9,
+              "avg_prim_cost": 56.22,
+              "avg_search_steps": 35.0,
+              "avg_macro_uses": 5.11,
+              "avg_excess_oracles": 0.33,
+              "avg_nodes": 134.3,
+              "avg_time_ms": 1117.02
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 54.9,
+              "avg_search_steps": 34.8,
+              "avg_macro_uses": 4.8,
+              "avg_excess_oracles": 0.4,
+              "avg_nodes": 136.1,
+              "avg_time_ms": 1069.14
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.4,
+              "avg_search_steps": 3.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1549.83,
+              "avg_time_ms": 423.12
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 16.0,
+              "avg_search_steps": 13.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 191.67,
+              "avg_time_ms": 1423.52
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 16.0,
+              "avg_search_steps": 13.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 240.33,
+              "avg_time_ms": 1473.04
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 20,
+              "total": 26,
+              "verified": 20,
+              "avg_prim_cost": 24.25,
+              "avg_search_steps": 15.6,
+              "avg_macro_uses": 1.1,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2816.12,
+              "avg_time_ms": 672.34
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 23,
+              "total": 26,
+              "verified": 23,
+              "avg_prim_cost": 43.91,
+              "avg_search_steps": 27.7,
+              "avg_macro_uses": 3.13,
+              "avg_excess_oracles": 0.33,
+              "avg_nodes": 108.58,
+              "avg_time_ms": 845.22
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 43.88,
+              "avg_search_steps": 27.92,
+              "avg_macro_uses": 3.08,
+              "avg_excess_oracles": 0.4,
+              "avg_nodes": 120.5,
+              "avg_time_ms": 840.78
+            }
+          ]
+        }
+      },
+      "test_d4": {
+        "without_macros_n5000": {
+          "use_macros": false,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 34.2,
+              "avg_search_steps": 23.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 311.5,
+              "avg_time_ms": 85.09
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 43.8,
+              "avg_search_steps": 32.3,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 111.6,
+              "avg_time_ms": 716.4
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 43.8,
+              "avg_search_steps": 32.3,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 111.6,
+              "avg_time_ms": 708.68
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 2,
+              "total": 10,
+              "verified": 2,
+              "avg_prim_cost": 46.0,
+              "avg_search_steps": 35.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 4889.1,
+              "avg_time_ms": 1313.94
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 56.3,
+              "avg_search_steps": 45.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 252.3,
+              "avg_time_ms": 2617.43
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 56.3,
+              "avg_search_steps": 45.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 252.3,
+              "avg_time_ms": 2602.09
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.2,
+              "avg_search_steps": 3.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1216.83,
+              "avg_time_ms": 390.44
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 9.75,
+              "avg_search_steps": 8.5,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 662.83,
+              "avg_time_ms": 4908.52
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 9.75,
+              "avg_search_steps": 8.5,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 714.17,
+              "avg_time_ms": 4928.0
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 17,
+              "total": 26,
+              "verified": 17,
+              "avg_prim_cost": 26.47,
+              "avg_search_steps": 18.71,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2281.04,
+              "avg_time_ms": 628.19
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 43.33,
+              "avg_search_steps": 33.79,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 292.92,
+              "avg_time_ms": 2414.98
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 43.33,
+              "avg_search_steps": 33.79,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 304.77,
+              "avg_time_ms": 2410.61
+            }
+          ]
+        },
+        "with_macros_n5000": {
+          "use_macros": true,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 35.6,
+              "avg_search_steps": 21.9,
+              "avg_macro_uses": 1.1,
+              "avg_excess_oracles": null,
+              "avg_nodes": 309.7,
+              "avg_time_ms": 85.01
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 52.2,
+              "avg_search_steps": 30.2,
+              "avg_macro_uses": 3.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 64.6,
+              "avg_time_ms": 558.37
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 52.2,
+              "avg_search_steps": 30.2,
+              "avg_macro_uses": 3.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 64.6,
+              "avg_time_ms": 563.03
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 2,
+              "total": 10,
+              "verified": 2,
+              "avg_prim_cost": 46.0,
+              "avg_search_steps": 29.0,
+              "avg_macro_uses": 3.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 4890.9,
+              "avg_time_ms": 1408.01
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 58.8,
+              "avg_search_steps": 38.9,
+              "avg_macro_uses": 4.3,
+              "avg_excess_oracles": 0.1,
+              "avg_nodes": 361.2,
+              "avg_time_ms": 3763.08
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 58.8,
+              "avg_search_steps": 38.9,
+              "avg_macro_uses": 4.3,
+              "avg_excess_oracles": 0.1,
+              "avg_nodes": 361.2,
+              "avg_time_ms": 3762.16
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.2,
+              "avg_search_steps": 3.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1216.83,
+              "avg_time_ms": 365.16
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 12.0,
+              "avg_search_steps": 9.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 529.83,
+              "avg_time_ms": 4734.55
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 6,
+              "verified": 4,
+              "avg_prim_cost": 12.0,
+              "avg_search_steps": 9.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 581.17,
+              "avg_time_ms": 4783.48
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 17,
+              "total": 26,
+              "verified": 17,
+              "avg_prim_cost": 27.29,
+              "avg_search_steps": 17.24,
+              "avg_macro_uses": 1.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2281.04,
+              "avg_time_ms": 658.5
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 48.25,
+              "avg_search_steps": 30.29,
+              "avg_macro_uses": 3.29,
+              "avg_excess_oracles": 0.1,
+              "avg_nodes": 286.04,
+              "avg_time_ms": 2754.68
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 26,
+              "verified": 24,
+              "avg_prim_cost": 48.25,
+              "avg_search_steps": 30.29,
+              "avg_macro_uses": 3.29,
+              "avg_excess_oracles": 0.1,
+              "avg_nodes": 297.88,
+              "avg_time_ms": 2767.41
+            }
+          ]
+        },
+        "without_macros_t2s": {
+          "use_macros": false,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 34.2,
+              "avg_search_steps": 23.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 311.5,
+              "avg_time_ms": 82.49
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 43.8,
+              "avg_search_steps": 32.3,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 111.6,
+              "avg_time_ms": 739.99
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 43.8,
+              "avg_search_steps": 32.3,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 111.6,
+              "avg_time_ms": 733.37
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 10,
+              "verified": 5,
+              "avg_prim_cost": 45.2,
+              "avg_search_steps": 34.4,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 5977.1,
+              "avg_time_ms": 1563.74
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 5,
+              "total": 10,
+              "verified": 5,
+              "avg_prim_cost": 60.4,
+              "avg_search_steps": 49.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 162.2,
+              "avg_time_ms": 1633.86
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 5,
+              "total": 10,
+              "verified": 5,
+              "avg_prim_cost": 60.4,
+              "avg_search_steps": 49.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 165.6,
+              "avg_time_ms": 1609.09
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.2,
+              "avg_search_steps": 3.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1370.67,
+              "avg_time_ms": 418.05
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 3,
+              "total": 6,
+              "verified": 3,
+              "avg_prim_cost": 9.0,
+              "avg_search_steps": 8.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 229.17,
+              "avg_time_ms": 1634.82
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 3,
+              "total": 6,
+              "verified": 3,
+              "avg_prim_cost": 9.0,
+              "avg_search_steps": 8.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 290.83,
+              "avg_time_ms": 1657.5
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 20,
+              "total": 26,
+              "verified": 20,
+              "avg_prim_cost": 29.2,
+              "avg_search_steps": 21.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2735.0,
+              "avg_time_ms": 729.64
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 18,
+              "total": 26,
+              "verified": 18,
+              "avg_prim_cost": 42.61,
+              "avg_search_steps": 32.89,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 158.19,
+              "avg_time_ms": 1290.29
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 18,
+              "total": 26,
+              "verified": 18,
+              "avg_prim_cost": 42.61,
+              "avg_search_steps": 32.89,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.0,
+              "avg_nodes": 173.73,
+              "avg_time_ms": 1283.44
+            }
+          ]
+        },
+        "with_macros_t2s": {
+          "use_macros": true,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 35.6,
+              "avg_search_steps": 21.9,
+              "avg_macro_uses": 1.1,
+              "avg_excess_oracles": null,
+              "avg_nodes": 309.7,
+              "avg_time_ms": 84.35
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 52.2,
+              "avg_search_steps": 30.2,
+              "avg_macro_uses": 3.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 64.6,
+              "avg_time_ms": 559.17
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 10,
+              "total": 10,
+              "verified": 10,
+              "avg_prim_cost": 52.2,
+              "avg_search_steps": 30.2,
+              "avg_macro_uses": 3.6,
+              "avg_excess_oracles": null,
+              "avg_nodes": 64.6,
+              "avg_time_ms": 563.16
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 10,
+              "verified": 5,
+              "avg_prim_cost": 45.2,
+              "avg_search_steps": 28.8,
+              "avg_macro_uses": 2.8,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 5443.9,
+              "avg_time_ms": 1630.18
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 0,
+              "total": 10,
+              "verified": 0,
+              "avg_prim_cost": null,
+              "avg_search_steps": null,
+              "avg_macro_uses": null,
+              "avg_excess_oracles": null,
+              "avg_nodes": 139.9,
+              "avg_time_ms": 2007.51
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 0,
+              "total": 10,
+              "verified": 0,
+              "avg_prim_cost": null,
+              "avg_search_steps": null,
+              "avg_macro_uses": null,
+              "avg_excess_oracles": null,
+              "avg_nodes": 138.6,
+              "avg_time_ms": 2004.5
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 5,
+              "total": 6,
+              "verified": 5,
+              "avg_prim_cost": 3.2,
+              "avg_search_steps": 3.2,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1415.67,
+              "avg_time_ms": 418.36
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 3,
+              "total": 6,
+              "verified": 3,
+              "avg_prim_cost": 11.33,
+              "avg_search_steps": 8.67,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 202.5,
+              "avg_time_ms": 1723.23
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 3,
+              "total": 6,
+              "verified": 3,
+              "avg_prim_cost": 11.33,
+              "avg_search_steps": 8.67,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 263.67,
+              "avg_time_ms": 1741.78
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 20,
+              "total": 26,
+              "verified": 20,
+              "avg_prim_cost": 29.9,
+              "avg_search_steps": 18.95,
+              "avg_macro_uses": 1.25,
+              "avg_excess_oracles": 2.0,
+              "avg_nodes": 2539.62,
+              "avg_time_ms": 755.98
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 13,
+              "total": 26,
+              "verified": 13,
+              "avg_prim_cost": 42.77,
+              "avg_search_steps": 25.23,
+              "avg_macro_uses": 2.77,
+              "avg_excess_oracles": null,
+              "avg_nodes": 125.38,
+              "avg_time_ms": 1384.85
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 13,
+              "total": 26,
+              "verified": 13,
+              "avg_prim_cost": 42.77,
+              "avg_search_steps": 25.23,
+              "avg_macro_uses": 2.77,
+              "avg_excess_oracles": null,
+              "avg_nodes": 139.0,
+              "avg_time_ms": 1389.51
+            }
+          ]
+        }
+      },
+      "alien": {
+        "without_macros_n5000": {
+          "use_macros": false,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 7.88,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 7.38,
+              "avg_time_ms": 3.58
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 6.0,
+              "avg_time_ms": 106.65
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 6.0,
+              "avg_time_ms": 93.84
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 15,
+              "total": 16,
+              "verified": 15,
+              "avg_prim_cost": 16.6,
+              "avg_search_steps": 12.93,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 182.25,
+              "avg_time_ms": 109.27
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 14,
+              "total": 16,
+              "verified": 14,
+              "avg_prim_cost": 16.43,
+              "avg_search_steps": 13.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.64,
+              "avg_nodes": 126.75,
+              "avg_time_ms": 1713.47
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 14,
+              "total": 16,
+              "verified": 14,
+              "avg_prim_cost": 16.57,
+              "avg_search_steps": 13.14,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.79,
+              "avg_nodes": 429.62,
+              "avg_time_ms": 2061.66
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 6,
+              "total": 8,
+              "verified": 6,
+              "avg_prim_cost": 8.33,
+              "avg_search_steps": 6.5,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1742.75,
+              "avg_time_ms": 599.06
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 6,
+              "total": 8,
+              "verified": 6,
+              "avg_prim_cost": 7.83,
+              "avg_search_steps": 7.17,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 593.0,
+              "avg_time_ms": 3346.6
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 6,
+              "total": 8,
+              "verified": 6,
+              "avg_prim_cost": 8.5,
+              "avg_search_steps": 7.5,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1241.5,
+              "avg_time_ms": 3658.06
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 29,
+              "total": 32,
+              "verified": 29,
+              "avg_prim_cost": 12.48,
+              "avg_search_steps": 9.69,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 528.66,
+              "avg_time_ms": 205.29
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 28,
+              "total": 32,
+              "verified": 28,
+              "avg_prim_cost": 12.25,
+              "avg_search_steps": 9.75,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.64,
+              "avg_nodes": 213.12,
+              "avg_time_ms": 1720.05
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 28,
+              "total": 32,
+              "verified": 28,
+              "avg_prim_cost": 12.46,
+              "avg_search_steps": 9.89,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.79,
+              "avg_nodes": 526.69,
+              "avg_time_ms": 1968.81
+            }
+          ]
+        },
+        "with_macros_n5000": {
+          "use_macros": true,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 7.88,
+              "avg_search_steps": 4.5,
+              "avg_macro_uses": 1.5,
+              "avg_excess_oracles": null,
+              "avg_nodes": 6.12,
+              "avg_time_ms": 3.22
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 4.5,
+              "avg_macro_uses": 1.5,
+              "avg_excess_oracles": null,
+              "avg_nodes": 4.5,
+              "avg_time_ms": 83.07
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 4.5,
+              "avg_macro_uses": 1.5,
+              "avg_excess_oracles": null,
+              "avg_nodes": 4.5,
+              "avg_time_ms": 79.32
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 15,
+              "total": 16,
+              "verified": 15,
+              "avg_prim_cost": 16.93,
+              "avg_search_steps": 10.67,
+              "avg_macro_uses": 2.27,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 177.56,
+              "avg_time_ms": 107.41
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 12,
+              "total": 16,
+              "verified": 12,
+              "avg_prim_cost": 15.92,
+              "avg_search_steps": 10.08,
+              "avg_macro_uses": 2.33,
+              "avg_excess_oracles": 1.5,
+              "avg_nodes": 206.75,
+              "avg_time_ms": 2709.9
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 12,
+              "total": 16,
+              "verified": 12,
+              "avg_prim_cost": 15.92,
+              "avg_search_steps": 10.08,
+              "avg_macro_uses": 2.33,
+              "avg_excess_oracles": 1.5,
+              "avg_nodes": 265.25,
+              "avg_time_ms": 2703.21
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 6,
+              "total": 8,
+              "verified": 6,
+              "avg_prim_cost": 8.33,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1740.25,
+              "avg_time_ms": 676.99
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 8,
+              "verified": 4,
+              "avg_prim_cost": 11.25,
+              "avg_search_steps": 8.75,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 571.5,
+              "avg_time_ms": 5274.87
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 8,
+              "verified": 4,
+              "avg_prim_cost": 9.25,
+              "avg_search_steps": 7.75,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 576.25,
+              "avg_time_ms": 5244.91
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 29,
+              "total": 32,
+              "verified": 29,
+              "avg_prim_cost": 12.66,
+              "avg_search_steps": 8.0,
+              "avg_macro_uses": 1.59,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 525.38,
+              "avg_time_ms": 223.76
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 32,
+              "verified": 24,
+              "avg_prim_cost": 12.58,
+              "avg_search_steps": 8.0,
+              "avg_macro_uses": 1.67,
+              "avg_excess_oracles": 1.5,
+              "avg_nodes": 247.38,
+              "avg_time_ms": 2694.44
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 32,
+              "verified": 24,
+              "avg_prim_cost": 12.25,
+              "avg_search_steps": 7.83,
+              "avg_macro_uses": 1.67,
+              "avg_excess_oracles": 1.5,
+              "avg_nodes": 277.81,
+              "avg_time_ms": 2682.66
+            }
+          ]
+        },
+        "without_macros_t2s": {
+          "use_macros": false,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 7.88,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 7.38,
+              "avg_time_ms": 2.8
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 6.0,
+              "avg_time_ms": 80.01
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 6.0,
+              "avg_time_ms": 88.23
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 15,
+              "total": 16,
+              "verified": 15,
+              "avg_prim_cost": 16.6,
+              "avg_search_steps": 12.93,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 182.25,
+              "avg_time_ms": 107.5
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 13,
+              "total": 16,
+              "verified": 13,
+              "avg_prim_cost": 16.85,
+              "avg_search_steps": 13.38,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.77,
+              "avg_nodes": 68.44,
+              "avg_time_ms": 805.74
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 11,
+              "total": 16,
+              "verified": 11,
+              "avg_prim_cost": 16.18,
+              "avg_search_steps": 12.82,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.64,
+              "avg_nodes": 238.88,
+              "avg_time_ms": 823.86
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 6,
+              "total": 8,
+              "verified": 6,
+              "avg_prim_cost": 8.33,
+              "avg_search_steps": 6.5,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1928.62,
+              "avg_time_ms": 672.68
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 5,
+              "total": 8,
+              "verified": 5,
+              "avg_prim_cost": 8.4,
+              "avg_search_steps": 7.6,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 187.75,
+              "avg_time_ms": 1282.4
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 8,
+              "verified": 4,
+              "avg_prim_cost": 7.75,
+              "avg_search_steps": 6.75,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 557.25,
+              "avg_time_ms": 1306.33
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 29,
+              "total": 32,
+              "verified": 29,
+              "avg_prim_cost": 12.48,
+              "avg_search_steps": 9.69,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 575.12,
+              "avg_time_ms": 222.62
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 26,
+              "total": 32,
+              "verified": 26,
+              "avg_prim_cost": 12.58,
+              "avg_search_steps": 10.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.77,
+              "avg_nodes": 82.66,
+              "avg_time_ms": 743.47
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 23,
+              "total": 32,
+              "verified": 23,
+              "avg_prim_cost": 11.96,
+              "avg_search_steps": 9.39,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": 1.64,
+              "avg_nodes": 260.25,
+              "avg_time_ms": 760.57
+            }
+          ]
+        },
+        "with_macros_t2s": {
+          "use_macros": true,
+          "rows": [
+            {
+              "category": "Tier1-Observable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 7.88,
+              "avg_search_steps": 4.5,
+              "avg_macro_uses": 1.5,
+              "avg_excess_oracles": null,
+              "avg_nodes": 6.12,
+              "avg_time_ms": 2.94
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 4.5,
+              "avg_macro_uses": 1.5,
+              "avg_excess_oracles": null,
+              "avg_nodes": 4.5,
+              "avg_time_ms": 82.54
+            },
+            {
+              "category": "Tier1-Observable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 8,
+              "total": 8,
+              "verified": 8,
+              "avg_prim_cost": 8.25,
+              "avg_search_steps": 4.5,
+              "avg_macro_uses": 1.5,
+              "avg_excess_oracles": null,
+              "avg_nodes": 4.5,
+              "avg_time_ms": 85.68
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 15,
+              "total": 16,
+              "verified": 15,
+              "avg_prim_cost": 16.93,
+              "avg_search_steps": 10.67,
+              "avg_macro_uses": 2.27,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 177.56,
+              "avg_time_ms": 114.98
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 12,
+              "total": 16,
+              "verified": 12,
+              "avg_prim_cost": 16.0,
+              "avg_search_steps": 10.17,
+              "avg_macro_uses": 2.33,
+              "avg_excess_oracles": 1.58,
+              "avg_nodes": 52.88,
+              "avg_time_ms": 751.05
+            },
+            {
+              "category": "Tier2-Solvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 12,
+              "total": 16,
+              "verified": 12,
+              "avg_prim_cost": 15.92,
+              "avg_search_steps": 10.08,
+              "avg_macro_uses": 2.33,
+              "avg_excess_oracles": 1.5,
+              "avg_nodes": 103.56,
+              "avg_time_ms": 702.28
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 6,
+              "total": 8,
+              "verified": 6,
+              "avg_prim_cost": 8.33,
+              "avg_search_steps": 6.0,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 1761.5,
+              "avg_time_ms": 670.08
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 4,
+              "total": 8,
+              "verified": 4,
+              "avg_prim_cost": 9.25,
+              "avg_search_steps": 7.75,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 131.88,
+              "avg_time_ms": 1253.71
+            },
+            {
+              "category": "Tier2-Unsolvable",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 4,
+              "total": 8,
+              "verified": 4,
+              "avg_prim_cost": 11.25,
+              "avg_search_steps": 8.75,
+              "avg_macro_uses": 0.0,
+              "avg_excess_oracles": null,
+              "avg_nodes": 143.88,
+              "avg_time_ms": 1309.74
+            },
+            {
+              "category": "ALL",
+              "solver": "EpistemicGBFS(h_add)",
+              "passed": 29,
+              "total": 32,
+              "verified": 29,
+              "avg_prim_cost": 12.66,
+              "avg_search_steps": 8.0,
+              "avg_macro_uses": 1.59,
+              "avg_excess_oracles": 0.67,
+              "avg_nodes": 530.69,
+              "avg_time_ms": 225.75
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Rollout)",
+              "passed": 24,
+              "total": 32,
+              "verified": 24,
+              "avg_prim_cost": 12.29,
+              "avg_search_steps": 7.88,
+              "avg_macro_uses": 1.67,
+              "avg_excess_oracles": 1.58,
+              "avg_nodes": 60.53,
+              "avg_time_ms": 709.59
+            },
+            {
+              "category": "ALL",
+              "solver": "MinFeat_L6(Adaptive)",
+              "passed": 24,
+              "total": 32,
+              "verified": 24,
+              "avg_prim_cost": 12.58,
+              "avg_search_steps": 8.0,
+              "avg_macro_uses": 1.67,
+              "avg_excess_oracles": 1.5,
+              "avg_nodes": 88.88,
+              "avg_time_ms": 700.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

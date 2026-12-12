@@ -1,0 +1,253 @@
+{
+  "device": "cuda",
+  "param_count": 1117827,
+  "train_stats": {
+    "split": "train",
+    "instances_total": 396,
+    "instances_solved_by_teacher": 306,
+    "contingent_policies_added": 57,
+    "positives": 3927,
+    "negatives_dead_end": 442,
+    "negatives_unsolvable": 427,
+    "total_transitions": 4796
+  },
+  "val_stats": {
+    "split": "val",
+    "instances_total": 116,
+    "instances_solved_by_teacher": 84,
+    "contingent_policies_added": 0,
+    "positives": 1152,
+    "negatives_dead_end": 215,
+    "negatives_unsolvable": 165,
+    "total_transitions": 1532
+  },
+  "train_wall_sec": 471.41,
+  "total_wall_sec": 473.27,
+  "best_val_metrics": {
+    "epoch": 8,
+    "train_loss": 0.2622,
+    "train_pi_acc": 0.9081,
+    "val_loss": 0.645,
+    "val_pi_acc": 0.888,
+    "val_val_mae": 0.2063,
+    "val_solv_acc": 0.9217,
+    "val_search_solved": 16.0,
+    "val_search_total": 16.0,
+    "val_search_rate": 1.0,
+    "val_search_avg_nodes": 28.1875,
+    "val_search_excess_oracles": 0.0
+  },
+  "alpha_renaming_max_diff": 1.9073486328125e-06,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4136,
+      "train_pi_acc": 0.6007,
+      "val_loss": 1.1238,
+      "val_pi_acc": 0.6962,
+      "val_val_mae": 0.2156,
+      "val_solv_acc": 0.752,
+      "val_search_solved": 16.0,
+      "val_search_total": 16.0,
+      "val_search_rate": 1.0,
+      "val_search_avg_nodes": 49.1875,
+      "val_search_excess_oracles": 0.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8931,
+      "train_pi_acc": 0.698,
+      "val_loss": 0.9348,
+      "val_pi_acc": 0.776,
+      "val_val_mae": 0.2833,
+      "val_solv_acc": 0.8949
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6684,
+      "train_pi_acc": 0.7497,
+      "val_loss": 0.8416,
+      "val_pi_acc": 0.8351,
+      "val_val_mae": 0.2685,
+      "val_solv_acc": 0.8858
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4758,
+      "train_pi_acc": 0.8268,
+      "val_loss": 1.0023,
+      "val_pi_acc": 0.7101,
+      "val_val_mae": 0.2356,
+      "val_solv_acc": 0.8871,
+      "val_search_solved": 16.0,
+      "val_search_total": 16.0,
+      "val_search_rate": 1.0,
+      "val_search_avg_nodes": 46.3125,
+      "val_search_excess_oracles": 0.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3993,
+      "train_pi_acc": 0.8508,
+      "val_loss": 0.6469,
+      "val_pi_acc": 0.9054,
+      "val_val_mae": 0.2271,
+      "val_solv_acc": 0.8923
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3292,
+      "train_pi_acc": 0.8739,
+      "val_loss": 0.7731,
+      "val_pi_acc": 0.9245,
+      "val_val_mae": 0.2599,
+      "val_solv_acc": 0.8897
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3208,
+      "train_pi_acc": 0.8841,
+      "val_loss": 0.7151,
+      "val_pi_acc": 0.8116,
+      "val_val_mae": 0.2358,
+      "val_solv_acc": 0.9341
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2622,
+      "train_pi_acc": 0.9081,
+      "val_loss": 0.645,
+      "val_pi_acc": 0.888,
+      "val_val_mae": 0.2063,
+      "val_solv_acc": 0.9217,
+      "val_search_solved": 16.0,
+      "val_search_total": 16.0,
+      "val_search_rate": 1.0,
+      "val_search_avg_nodes": 28.1875,
+      "val_search_excess_oracles": 0.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2017,
+      "train_pi_acc": 0.9282,
+      "val_loss": 0.8102,
+      "val_pi_acc": 0.8915,
+      "val_val_mae": 0.2753,
+      "val_solv_acc": 0.9158
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.196,
+      "train_pi_acc": 0.9302,
+      "val_loss": 0.7925,
+      "val_pi_acc": 0.855,
+      "val_val_mae": 0.2542,
+      "val_solv_acc": 0.9302
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1467,
+      "train_pi_acc": 0.9475,
+      "val_loss": 1.1867,
+      "val_pi_acc": 0.8481,
+      "val_val_mae": 0.2115,
+      "val_solv_acc": 0.8864
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.1388,
+      "train_pi_acc": 0.947,
+      "val_loss": 0.8631,
+      "val_pi_acc": 0.8516,
+      "val_val_mae": 0.2337,
+      "val_solv_acc": 0.9178,
+      "val_search_solved": 16.0,
+      "val_search_total": 16.0,
+      "val_search_rate": 1.0,
+      "val_search_avg_nodes": 29.5,
+      "val_search_excess_oracles": 0.375
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.1038,
+      "train_pi_acc": 0.9567,
+      "val_loss": 1.3145,
+      "val_pi_acc": 0.8516,
+      "val_val_mae": 0.1961,
+      "val_solv_acc": 0.889
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0856,
+      "train_pi_acc": 0.9638,
+      "val_loss": 1.47,
+      "val_pi_acc": 0.8394,
+      "val_val_mae": 0.1939,
+      "val_solv_acc": 0.9034
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0834,
+      "train_pi_acc": 0.9636,
+      "val_loss": 1.3798,
+      "val_pi_acc": 0.8455,
+      "val_val_mae": 0.2031,
+      "val_solv_acc": 0.9027
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0765,
+      "train_pi_acc": 0.9661,
+      "val_loss": 1.4796,
+      "val_pi_acc": 0.8142,
+      "val_val_mae": 0.2015,
+      "val_solv_acc": 0.8858,
+      "val_search_solved": 16.0,
+      "val_search_total": 16.0,
+      "val_search_rate": 1.0,
+      "val_search_avg_nodes": 29.75,
+      "val_search_excess_oracles": 0.375
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.0687,
+      "train_pi_acc": 0.9674,
+      "val_loss": 1.4898,
+      "val_pi_acc": 0.8125,
+      "val_val_mae": 0.1926,
+      "val_solv_acc": 0.8864
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.0618,
+      "train_pi_acc": 0.9682,
+      "val_loss": 1.5818,
+      "val_pi_acc": 0.803,
+      "val_val_mae": 0.2006,
+      "val_solv_acc": 0.893
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0591,
+      "train_pi_acc": 0.97,
+      "val_loss": 1.3703,
+      "val_pi_acc": 0.8238,
+      "val_val_mae": 0.1938,
+      "val_solv_acc": 0.8903
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.0601,
+      "train_pi_acc": 0.9674,
+      "val_loss": 1.3344,
+      "val_pi_acc": 0.8368,
+      "val_val_mae": 0.1949,
+      "val_solv_acc": 0.8864,
+      "val_search_solved": 15.0,
+      "val_search_total": 16.0,
+      "val_search_rate": 0.9375,
+      "val_search_avg_nodes": 36.0,
+      "val_search_excess_oracles": 1.0
+    }
+  ]
+}
