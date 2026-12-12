@@ -49,8 +49,14 @@ from neural_core.llm_baseline import (
     CallableClient,
     ChatResponse,
     LLMConfig,
+    LLMTransportError,
     OpenAICompatClient,
     ProblemSerializer,
+    WARN_CONTEXT_FULL,
+    WARN_LENGTH_STOP,
+    WARN_PROMPT_NEAR_CAP,
+    context_warnings,
+    detect_context_window,
     build_menu,
     build_turn_messages,
     list_models,
@@ -84,7 +90,20 @@ def _first_t2s(insts: tuple[Any, ...]) -> Any:
 class _MockOpenAIServer:
     """Loopback OpenAI-compatible server: `/v1/models` + `/v1/chat/completions` via a responder."""
 
-    def __init__(self, responder: Callable[[dict[str, Any]], str], models: tuple[str, ...] = ("mock-model",)) -> None:
+    def __init__(
+        self,
+        responder: Callable[[dict[str, Any]], str],
+        models: tuple[str, ...] = ("mock-model",),
+        usage: dict[str, Any] | None = None,
+        finish_reason: str = "stop",
+        ps_context: int | None = None,
+    ) -> None:
+        usage = usage or {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15,
+            "completion_tokens_details": {"reasoning_tokens": 2},
+        }
         self.requests: list[dict[str, Any]] = []
         self.auth_headers: list[str] = []
         outer = self
@@ -104,6 +123,8 @@ class _MockOpenAIServer:
             def do_GET(self) -> None:
                 if self.path.rstrip("/") == "/v1/models":
                     self._send({"object": "list", "data": [{"id": m, "object": "model"} for m in models]})
+                elif self.path.rstrip("/") == "/api/ps" and ps_context is not None:  # Ollama loaded models
+                    self._send({"models": [{"name": m, "model": m, "context_length": ps_context} for m in models]})
                 else:
                     self._send({"error": "not found"}, 404)
 
@@ -116,13 +137,10 @@ class _MockOpenAIServer:
                     {
                         "id": f"cmpl-{len(outer.requests)}",
                         "object": "chat.completion",
-                        "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
-                        "usage": {
-                            "prompt_tokens": 10,
-                            "completion_tokens": 5,
-                            "total_tokens": 15,
-                            "completion_tokens_details": {"reasoning_tokens": 2},
-                        },
+                        "choices": [
+                            {"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": finish_reason}
+                        ],
+                        "usage": usage,
                     }
                 )
 
@@ -315,6 +333,7 @@ def test_free_action_catches_unknown_precond_and_false_unsolvable(alien_suite: t
     assert "UNKNOWN in the current state" in srv.requests[3]["messages"][1]["content"]
     # Request hygiene: greedy decoding, no forced response_format, fallback bearer.
     assert all(r["temperature"] == 0.0 and "response_format" not in r for r in srv.requests)
+    assert all("reasoning_effort" not in r for r in srv.requests)  # only sent when configured
     assert set(srv.auth_headers) == {"Bearer ollama"}
 
     vr = verify_closed_loop_trace(inst.problem, ep.trace, hidden_world=inst.hidden_world)
@@ -386,10 +405,11 @@ def test_eval_cli_end_to_end_with_mock_server(tmp_path: Path) -> None:
     from neural_core import eval_m4_llm
 
     def responder(body: dict[str, Any]) -> str:
-        return '{"choice": "UNSOLVABLE"}' if "MENU of currently legal" in body["messages"][1]["content"] else '{"kind": "UNSOLVABLE"}'
+        user = body["messages"][-1]["content"]
+        return '{"choice": "UNSOLVABLE"}' if "MENU of currently legal" in user else '{"kind": "UNSOLVABLE"}'
 
     out = tmp_path / "m4.json"
-    with _MockOpenAIServer(responder, models=("nomic-embed-text", "mock-model:8b")) as srv:
+    with _MockOpenAIServer(responder, models=("nomic-embed-text", "mock-model:8b"), ps_context=32768) as srv:
         assert list_models(srv.base_url) == ["nomic-embed-text", "mock-model:8b"]
         rc = eval_m4_llm.main(
             [
@@ -400,6 +420,8 @@ def test_eval_cli_end_to_end_with_mock_server(tmp_path: Path) -> None:
     assert rc == 0
     payload = json.loads(out.read_text(encoding="utf-8"))
     assert payload["llm"]["evaluated_models"] == ["mock-model:8b"]  # embedding model skipped
+    assert payload["context_windows"] == {"mock-model:8b": {"tokens": 32768, "source": "ollama /api/ps"}}
+    assert srv.requests[0]["max_tokens"] == 1 and len(srv.requests[0]["messages"]) == 1  # warm-up only
     rows = {r["solver"]: r for r in payload["tables"]["alien"]}
     assert set(rows) == {"LLM-FreeAction [mock-model:8b]", "LLM-ShieldedMenu [mock-model:8b]"}
     for r in rows.values():
@@ -410,6 +432,7 @@ def test_eval_cli_end_to_end_with_mock_server(tmp_path: Path) -> None:
         assert r["false_unsolvable_rate_pct"] == 100.0
         assert r["avg_tokens_per_ep"] == 15.0
         assert r["verified_soundness_pct"] == 50.0  # the 4 false claims on Tier1 are unsound
+        assert r["context_warning_eps"] == 0
     eps = payload["episodes"]
     assert len(eps) == 16
     for e in eps:
@@ -458,8 +481,71 @@ def test_formal_core_and_llm_client_stdlib_only() -> None:
     assert not extra, f"llm_baseline.py imports non-stdlib {extra}"
 
 
+def test_reasoning_effort_forwarded_when_configured() -> None:
+    with _MockOpenAIServer(lambda b: '{"choice": "UNSOLVABLE"}') as srv:
+        cfg = LLMConfig(base_url=srv.base_url, model="mock-model", reasoning_effort="none")
+        OpenAICompatClient(cfg).complete([{"role": "user", "content": "hi"}])
+    assert srv.requests[0]["reasoning_effort"] == "none"
+
+
 def test_list_models_handles_empty_ollama_server() -> None:
     """Ollama with nothing pulled answers `{"data": null}`; discovery must return [] instead of crashing."""
     with _MockOpenAIServer(lambda b: "", models=()) as srv:
         assert list_models(srv.base_url) == []
     assert list_models("http://127.0.0.1:9/v1", timeout=0.5) == []  # nothing listening
+
+
+def test_context_cap_warnings_logged_in_episode_telemetry(alien_suite: tuple[Any, ...]) -> None:
+    """A prompt at Ollama's default 4096-token window (silent /v1 truncation) is flagged, not hidden."""
+    inst = next(i for i in alien_suite if i.tier == 2 and not i.solvable)
+    capped = {"prompt_tokens": 4096, "completion_tokens": 0, "total_tokens": 4096}
+    with _MockOpenAIServer(lambda b: '{"kind": "UNSOLVABLE"}', usage=capped, finish_reason="length") as srv:
+        cfg = LLMConfig(base_url=srv.base_url, model="mock-model", max_tokens=256)
+        ep = run_llm_episode(inst.problem, inst.hidden_world, OpenAICompatClient(cfg), PROTOCOL_FREE, cfg, solvable=False)
+    kinds = [w.split(":", 1)[0] for w in ep.warnings]
+    assert kinds == [WARN_PROMPT_NEAR_CAP, WARN_CONTEXT_FULL, WARN_LENGTH_STOP]
+    assert ep.context_warning_calls == 1 and ep.log[0]["warnings"] and ep.log[0]["finish_reason"] == "length"
+    assert ep.summary_dict()["warnings"] == ep.warnings
+    assert ep.status == ST_UNSOLVABLE  # telemetry only: the episode itself is unchanged
+
+    # Same usage under a 32K window (user-raised num_ctx): only the length stop remains.
+    big = LLMConfig(model="m", context_window=32768, max_tokens=256)
+    resp = ChatResponse(content="", usage=capped, finish_reason="length")
+    assert [w.split(":", 1)[0] for w in context_warnings(resp, big)] == [WARN_LENGTH_STOP]
+    ok = ChatResponse(content="", usage={"prompt_tokens": 2000, "completion_tokens": 100}, finish_reason="stop")
+    assert context_warnings(ok, LLMConfig(model="m")) == []
+    off = context_warnings(resp, LLMConfig(model="m", context_window=None))  # window checks disabled
+    assert [w.split(":", 1)[0] for w in off] == [WARN_LENGTH_STOP]
+
+
+def test_max_tokens_configurable_for_reasoning_models() -> None:
+    with _MockOpenAIServer(lambda b: "{}") as srv:
+        for field_name in ("max_tokens", "max_completion_tokens"):
+            cfg = LLMConfig(base_url=srv.base_url, model="m", max_tokens=8192, max_tokens_field=field_name)
+            OpenAICompatClient(cfg).complete([{"role": "user", "content": "hi"}])
+        OpenAICompatClient(LLMConfig(base_url=srv.base_url, model="m")).complete([{"role": "user", "content": "hi"}])
+    a, b, c = srv.requests
+    assert a["max_tokens"] == 8192 and "max_completion_tokens" not in a
+    assert b["max_completion_tokens"] == 8192 and "max_tokens" not in b
+    assert "max_tokens" not in c and "max_completion_tokens" not in c  # server default when unset
+    for bad in ({"max_tokens": 0}, {"max_tokens_field": "num_predict"}, {"context_window": 0}, {"context_warn_frac": 1.5}):
+        with pytest.raises(ValueError):
+            LLMConfig(model="m", **bad)
+
+
+def test_detect_context_window_from_ollama_ps() -> None:
+    with _MockOpenAIServer(lambda b: "{}", models=("qwen3.5:4b",), ps_context=32768) as srv:
+        assert detect_context_window(srv.base_url, "qwen3.5:4b") == 32768
+        assert detect_context_window(srv.base_url, "not-loaded") is None
+    with _MockOpenAIServer(lambda b: "{}") as srv:  # non-Ollama server: no /api/ps
+        assert detect_context_window(srv.base_url, "mock-model") is None
+
+
+def test_dropped_connection_is_a_transport_error() -> None:
+    def boom(body: dict[str, Any]) -> str:
+        raise RuntimeError("server crashed mid-request")
+
+    with _MockOpenAIServer(boom) as srv:
+        cfg = LLMConfig(base_url=srv.base_url, model="m", http_retries=0)
+        with pytest.raises(LLMTransportError):
+            OpenAICompatClient(cfg).complete([{"role": "user", "content": "hi"}])

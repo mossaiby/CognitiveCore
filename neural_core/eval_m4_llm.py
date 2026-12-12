@@ -41,6 +41,7 @@ from neural_core.llm_baseline import (
     ERR_SYMBOL,
     ERR_UNKNOWN_PRE,
     ERR_VIOLATED_PRE,
+    MAX_TOKENS_FIELDS,
     PROTOCOL_FREE,
     PROTOCOL_MENU,
     ST_SOLVED,
@@ -48,8 +49,10 @@ from neural_core.llm_baseline import (
     ST_UNSOLVABLE,
     ChatClient,
     LLMConfig,
+    LLMTransportError,
     OpenAICompatClient,
     compact_trace,
+    detect_context_window,
     list_models,
     run_llm_episode,
 )
@@ -184,6 +187,10 @@ def run_planner_episode(
     return rec
 
 
+def llm_row_label(protocol: str, model: str, reasoning_effort: str | None = None) -> str:
+    return f"{protocol} [{model}" + (f", reasoning={reasoning_effort}" if reasoning_effort else "") + "]"
+
+
 def run_llm_row_episode(
     suite: str, idx: int, inst: Any, client: ChatClient, protocol: str, cfg: LLMConfig, model: str
 ) -> dict[str, Any]:
@@ -193,7 +200,7 @@ def run_llm_row_episode(
         ok = ep.status == ST_SOLVED and v["valid"]
     else:
         ok = ep.status == ST_UNSOLVABLE  # heuristic claim; NOT a certificate (see self_certified)
-    rec = _base_record(suite, idx, inst, f"{protocol} [{model}]", "llm")
+    rec = _base_record(suite, idx, inst, llm_row_label(protocol, model, cfg.reasoning_effort), "llm")
     rec.update(
         protocol=protocol,
         model=model,
@@ -215,6 +222,8 @@ def run_llm_row_episode(
         true_unsolvable_claims=ep.true_unsolvable_claims,
         false_unsolvable_claims=ep.false_unsolvable_claims,
         transport_error=ep.transport_error,
+        warnings=list(ep.warnings),
+        context_warning_calls=ep.context_warning_calls,
         wall_sec=round(ep.elapsed_sec, 4),
         trace=compact_trace(ep.trace),
         llm_log=ep.log,
@@ -262,6 +271,7 @@ def summarize(records: list[dict[str, Any]], solver_order: list[str]) -> list[di
                 "avg_tokens_per_ep": round(statistics.mean(r["tokens"]["total_tokens"] for r in recs), 1),
                 "avg_reasoning_tokens_per_ep": round(statistics.mean(r["tokens"]["reasoning_tokens"] for r in recs), 1),
                 "avg_llm_calls_per_ep": round(statistics.mean(r["llm_calls"] for r in recs), 2),
+                "context_warning_eps": sum(1 for r in recs if r.get("warnings")),
                 "avg_wall_sec": round(statistics.mean(r["wall_sec"] for r in recs), 3),
                 "statuses": {s: sum(1 for r in recs if r["status"] == s) for s in sorted({r["status"] for r in recs})},
             }
@@ -301,15 +311,17 @@ def format_llm_error_markdown(title: str, rows: list[dict[str, Any]]) -> str:
     lines = [
         f"### {title}: LLM referee error breakdown (per episode)",
         "",
-        "| Solver | Parse | Unknown Symbol | UNKNOWN-Precond | Violated Precond | LLM Calls / Ep | Reasoning Tok / Ep | Statuses |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "| Solver | Parse | Unknown Symbol | UNKNOWN-Precond | Violated Precond | LLM Calls / Ep | Reasoning Tok / Ep "
+        "| Ctx-Warn Eps | Statuses |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for r in llm:
         st = ", ".join(f"{k}={v}" for k, v in r["statuses"].items())
         lines.append(
             f"| {r['solver']} | {r['parse_errors_per_ep']:.2f} | {r['unknown_symbol_per_ep']:.2f} "
             f"| {r['unknown_precond_per_ep']:.2f} | {r['violated_precond_per_ep']:.2f} "
-            f"| {r['avg_llm_calls_per_ep']:.2f} | {r['avg_reasoning_tokens_per_ep']:.0f} | {st} |"
+            f"| {r['avg_llm_calls_per_ep']:.2f} | {r['avg_reasoning_tokens_per_ep']:.0f} "
+            f"| {r['context_warning_eps']} | {st} |"
         )
     return "\n".join(lines)
 
@@ -324,6 +336,8 @@ LEGEND = """Legend:
 - *Blocked Illegal / Ep*: free-form steps refused by the kernel referee (unknown symbol/type/arity + precondition violations).
 - *False-Unsolvable Rate*: UNSOLVABLE declarations on solvable tasks (Tier1 + Tier2-Solvable).
 - *Excess Oracles*: oracle calls minus the instance's minimum, over passed Tier2-Solvable episodes.
+- *Ctx-Warn Eps*: LLM episodes with a possible silent truncation: prompt_tokens >= 90% of the server
+  context window, prompt+completion filling it, or finish_reason == "length".
 - *Avg Cost*: mean total cost over passed solvable episodes."""
 
 
@@ -354,6 +368,32 @@ def _build_neural_solvers(device_str: str, tau: float) -> tuple[list[BasePlanner
     return solvers, {"device": str(dev), "checkpoint": MINFEAT_CKPT, "param_count": meta.get("param_count")}
 
 
+def _positive_int(v: str) -> int:
+    n = int(v)
+    if n <= 0:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return n
+
+
+def _resolve_context_window(spec: str, base_url: str, model: str, cfg: LLMConfig) -> tuple[int | None, str]:
+    """-> (context_window, provenance). 'auto' warms the model up (1 token) then reads /api/ps."""
+    spec = str(spec).strip().lower()
+    if spec == "off":
+        return None, "off"
+    if spec != "auto":
+        return _positive_int(spec), "cli"
+    warm = OpenAICompatClient(LLMConfig(**{**cfg.__dict__, "model": model, "max_tokens": 1, "http_retries": 0}))
+    try:
+        warm.complete([{"role": "user", "content": "ok"}], timeout=cfg.request_timeout)
+    except LLMTransportError:
+        pass
+    ctx = detect_context_window(base_url, model)
+    return (ctx, "ollama /api/ps") if ctx else (FALLBACK_CONTEXT_WINDOW, "fallback (not detected)")
+
+
+FALLBACK_CONTEXT_WINDOW = 4096
+
+
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="neural_core.eval_m4_llm", description=__doc__.split("\n")[0])
     p.add_argument("--base-url", default=DEFAULT_BASE_URL)
@@ -362,8 +402,31 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--max-steps", type=int, default=60)
     p.add_argument("--max-retries", type=int, default=3)
     p.add_argument("--max-time", type=float, default=60.0, help="Per-instance wall-clock limit (s) for LLM episodes.")
-    p.add_argument("--max-tokens", type=int, default=None)
+    p.add_argument(
+        "--max-tokens",
+        type=_positive_int,
+        default=None,
+        help="Completion-token budget per call (default: server default). Reasoning models need room for "
+        "hidden thinking: e.g. 8192+ with a large --context-window.",
+    )
+    p.add_argument(
+        "--max-tokens-field",
+        choices=MAX_TOKENS_FIELDS,
+        default="max_tokens",
+        help='Request field for --max-tokens. OpenAI reasoning models require "max_completion_tokens".',
+    )
+    p.add_argument(
+        "--context-window",
+        default="auto",
+        help='Server context window for truncation warnings: an integer, "auto" (warm up the model and read '
+        'Ollama /api/ps context_length; fallback 4096) or "off".',
+    )
     p.add_argument("--request-timeout", type=float, default=300.0)
+    p.add_argument(
+        "--reasoning-effort",
+        default=None,
+        help='Forwarded as reasoning_effort (e.g. "none" disables thinking on Ollama/Qwen). Default: not sent.',
+    )
     p.add_argument("--json-mode", action="store_true", default=False, help="Send response_format=json_object.")
     p.add_argument("--protocols", default=f"{PROTOCOL_FREE},{PROTOCOL_MENU}")
     p.add_argument("--full", action="store_true", help="Run all 26 TEST + 32 ALIEN instead of the 16 + 16 slice.")
@@ -434,7 +497,9 @@ def main(argv: list[str] | None = None) -> int:
         max_retries_per_step=args.max_retries,
         max_time=args.max_time,
         max_tokens=args.max_tokens,
+        max_tokens_field=args.max_tokens_field,
         json_mode=args.json_mode,
+        reasoning_effort=args.reasoning_effort,
         request_timeout=args.request_timeout,
     )
     available: list[str] = []
@@ -443,6 +508,10 @@ def main(argv: list[str] | None = None) -> int:
         available = list_models(args.base_url, api_key=cfg_base.api_key())
         models = args.model or pick_default_models(available)
         print(f"[M4] LLM endpoint {args.base_url}: available={available or 'NONE'} -> evaluating {models or 'no LLM'}", flush=True)
+    ctx_windows: dict[str, tuple[int | None, str]] = {}
+    for model in models:
+        ctx_windows[model] = _resolve_context_window(args.context_window, args.base_url, model, cfg_base)
+        print(f"[M4] {model}: context_window={ctx_windows[model][0]} ({ctx_windows[model][1]})", flush=True)
     protocols = [p.strip() for p in args.protocols.split(",") if p.strip()]
 
     # ---- Solvers -------------------------------------------------------------
@@ -467,7 +536,7 @@ def main(argv: list[str] | None = None) -> int:
                 rec = run_planner_episode(suite, idx, inst, solver, planner_budget, seeds[suite] + idx, kind)
                 records.append(rec)
             for model in models:
-                cfg = LLMConfig(**{**cfg_base.__dict__, "model": model})
+                cfg = LLMConfig(**{**cfg_base.__dict__, "model": model, "context_window": ctx_windows[model][0]})
                 client = OpenAICompatClient(cfg)
                 for proto in protocols:
                     rec = run_llm_row_episode(suite, idx, inst, client, proto, cfg, model)
@@ -478,6 +547,8 @@ def main(argv: list[str] | None = None) -> int:
                         f"t={rec['wall_sec']:.1f}s",
                         flush=True,
                     )
+                    if rec["warnings"]:
+                        print(f"    WARNING ({rec['context_warning_calls']} call(s)): {'; '.join(rec['warnings'])}", flush=True)
                     if rec["status"] == ST_TRANSPORT:
                         print(f"    transport error: {rec['transport_error']}", flush=True)
             done = [r for r in records if r["suite"] == suite and r["index"] == idx and r["solver_kind"] != "llm"]
@@ -489,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
     for model in models:
         for proto in protocols:
-            solver_order.append(f"{proto} [{model}]")
+            solver_order.append(llm_row_label(proto, model, args.reasoning_effort))
 
     if args.merge_with:
         prior = json.loads(Path(args.merge_with).read_text(encoding="utf-8"))
@@ -517,7 +588,11 @@ def main(argv: list[str] | None = None) -> int:
         "",
         f"- Slice: {'FULL (26 TEST + 32 ALIEN)' if args.full else 'balanced 16 + 16'}; planners budget "
         f"n{args.planner_nodes}/{args.planner_time:.0f}s; LLM closed loop max_steps={args.max_steps}, "
-        f"retries/step={args.max_retries}, max_time={args.max_time:.0f}s, temperature=0.0, json_mode={args.json_mode}",
+        f"retries/step={args.max_retries}, max_time={args.max_time:.0f}s, temperature=0.0, json_mode={args.json_mode}, "
+        f"reasoning_effort={args.reasoning_effort or 'model default'}, max_tokens={args.max_tokens or 'server default'}"
+        + (f" ({args.max_tokens_field})" if args.max_tokens else ""),
+        "- Context window (truncation telemetry): "
+        + (", ".join(f"{m}={c[0]} [{c[1]}]" for m, c in ctx_windows.items()) or "n/a"),
         f"- LLM endpoint: {args.base_url}; detected models: {available or 'none'}; evaluated: {models or 'none'}",
         "",
     ]
@@ -538,6 +613,7 @@ def main(argv: list[str] | None = None) -> int:
         "milestone": "M4",
         "wall_sec": round(time.perf_counter() - t_start, 2),
         "config": {k: v for k, v in vars(args).items()},
+        "context_windows": {m: {"tokens": c[0], "source": c[1]} for m, c in ctx_windows.items()},
         "llm": {"base_url": args.base_url, "available_models": available, "evaluated_models": models, "protocols": protocols},
         "neural": neural_meta,
         "slices": {

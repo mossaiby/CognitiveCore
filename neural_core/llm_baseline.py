@@ -16,6 +16,7 @@ names, metadata, family ids, tier, split, seeds and the HiddenWorld are never se
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -69,6 +70,9 @@ ERROR_KINDS = (ERR_PARSE, ERR_SYMBOL, ERR_UNKNOWN_PRE, ERR_VIOLATED_PRE)
 # ============================================================================
 # Configuration & transport
 # ============================================================================
+MAX_TOKENS_FIELDS = ("max_tokens", "max_completion_tokens")
+
+
 @dataclass
 class LLMConfig:
     """LLM endpoint + closed-loop episode limits."""
@@ -77,8 +81,16 @@ class LLMConfig:
     model: str = ""
     api_key_env: str = "OPENAI_API_KEY"
     temperature: float = 0.0
-    max_tokens: int | None = None
+    max_tokens: int | None = None  # completion budget; None = server default
+    # Request field carrying `max_tokens`: OpenAI reasoning models (o-series / gpt-5) reject
+    # "max_tokens" and expect "max_completion_tokens"; Ollama and most local servers take either.
+    max_tokens_field: str = "max_tokens"
+    # Server context window used ONLY for telemetry warnings (Ollama defaults num_ctx to 4096 and
+    # silently truncates the prompt on /v1 when it overflows; /v1 cannot raise num_ctx itself).
+    context_window: int | None = 4096
+    context_warn_frac: float = 0.9
     json_mode: bool = False
+    reasoning_effort: str | None = None  # e.g. "none" disables Qwen3/Ollama thinking
     request_timeout: float = 300.0
     http_retries: int = 2
     max_steps: int = 60
@@ -86,6 +98,16 @@ class LLMConfig:
     max_time: float = 60.0
     history_window: int = 16
     log_chars: int = 1500
+
+    def __post_init__(self) -> None:
+        if self.max_tokens is not None and self.max_tokens <= 0:
+            raise ValueError("max_tokens must be a positive integer (or None for the server default).")
+        if self.max_tokens_field not in MAX_TOKENS_FIELDS:
+            raise ValueError(f"max_tokens_field must be one of {MAX_TOKENS_FIELDS}, got {self.max_tokens_field!r}.")
+        if self.context_window is not None and self.context_window <= 0:
+            raise ValueError("context_window must be positive (or None to disable context warnings).")
+        if not 0.0 < self.context_warn_frac <= 1.0:
+            raise ValueError("context_warn_frac must be in (0, 1].")
 
     def api_key(self) -> str:
         key = os.environ.get(self.api_key_env, "") if self.api_key_env else ""
@@ -99,6 +121,7 @@ class ChatResponse:
     content: str
     usage: dict[str, int] = field(default_factory=dict)
     latency_sec: float = 0.0
+    finish_reason: str | None = None
 
 
 class LLMTransportError(RuntimeError):
@@ -147,7 +170,9 @@ class OpenAICompatClient:
             "stream": False,
         }
         if self.cfg.max_tokens is not None:
-            body["max_tokens"] = self.cfg.max_tokens
+            body[self.cfg.max_tokens_field] = self.cfg.max_tokens
+        if self.cfg.reasoning_effort is not None:
+            body["reasoning_effort"] = self.cfg.reasoning_effort
         if self.cfg.json_mode:
             body["response_format"] = {"type": "json_object"}
         data = json.dumps(body).encode("utf-8")
@@ -175,6 +200,8 @@ class OpenAICompatClient:
                 if isinstance(e.reason, TimeoutError):
                     raise LLMTimeoutError(f"request timed out after {req_timeout:.1f}s") from e
                 last_err = LLMTransportError(f"URL error: {e.reason}")
+            except (http.client.HTTPException, ConnectionError, OSError) as e:  # e.g. RemoteDisconnected
+                last_err = LLMTransportError(f"connection error: {type(e).__name__}: {e}")
             except (json.JSONDecodeError, UnicodeDecodeError) as e:
                 last_err = LLMTransportError(f"malformed JSON envelope: {e}")
             else:
@@ -186,7 +213,13 @@ class OpenAICompatClient:
                 content = msg.get("content") or ""
                 if not isinstance(content, str):
                     content = json.dumps(content)
-                return ChatResponse(content=content, usage=extract_usage(payload.get("usage")), latency_sec=latency)
+                finish = payload["choices"][0].get("finish_reason")
+                return ChatResponse(
+                    content=content,
+                    usage=extract_usage(payload.get("usage")),
+                    latency_sec=latency,
+                    finish_reason=finish if isinstance(finish, str) else None,
+                )
             if attempt < self.cfg.http_retries:
                 time.sleep(min(4.0, 0.5 * (2**attempt)))
         raise last_err or LLMTransportError("unknown transport failure")
@@ -223,6 +256,25 @@ def list_models(base_url: str = DEFAULT_BASE_URL, timeout: float = 5.0, api_key:
         return [str(m.get("name") or m.get("model")) for m in (payload.get("models") or []) if isinstance(m, dict)]
     except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError):
         return []
+
+
+def detect_context_window(base_url: str, model: str, timeout: float = 5.0) -> int | None:
+    """Live context window of a LOADED model via Ollama's `/api/ps` (`context_length`), else None.
+
+    This is the effective `num_ctx` (server/app setting), not the model's architectural maximum.
+    Non-Ollama servers, or a model not currently loaded, yield None."""
+    root = base_url.rstrip("/")
+    root = root[: -len("/v1")] if root.endswith("/v1") else root
+    try:
+        with urllib.request.urlopen(root + "/api/ps", timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        for m in payload.get("models") or []:
+            if isinstance(m, dict) and model in (m.get("name"), m.get("model")):
+                ctx = m.get("context_length")
+                return int(ctx) if isinstance(ctx, (int, float)) and ctx > 0 else None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return None
 
 
 # ============================================================================
@@ -553,6 +605,35 @@ def validate_menu_decision(
 
 
 # ============================================================================
+# Context-window telemetry
+# ============================================================================
+WARN_PROMPT_NEAR_CAP = "PROMPT_NEAR_CONTEXT_CAP"
+WARN_CONTEXT_FULL = "CONTEXT_FULL"
+WARN_LENGTH_STOP = "FINISH_REASON_LENGTH"
+
+
+def context_warnings(resp: ChatResponse, cfg: LLMConfig) -> list[str]:
+    """Flag responses that suggest silent truncation (warnings only: never alters the episode).
+
+    Ollama's OpenAI-compatible endpoint truncates an over-long prompt to `num_ctx` (4096 by default)
+    without an error, so a `prompt_tokens` value at/near the window means the model probably did not
+    see the whole problem. A full window (prompt + completion) or `finish_reason == "length"` means
+    the answer was cut off (typical for long hidden reasoning)."""
+    out: list[str] = []
+    pt = int(resp.usage.get("prompt_tokens", 0))
+    used = pt + int(resp.usage.get("completion_tokens", 0))
+    ctx = cfg.context_window
+    if ctx:
+        if pt >= cfg.context_warn_frac * ctx:
+            out.append(f"{WARN_PROMPT_NEAR_CAP}: prompt_tokens={pt} >= {cfg.context_warn_frac:.0%} of context_window={ctx}")
+        if used >= ctx:
+            out.append(f"{WARN_CONTEXT_FULL}: prompt+completion={used} >= context_window={ctx}")
+    if resp.finish_reason == "length":
+        out.append(f"{WARN_LENGTH_STOP}: completion stopped by token limit (max_tokens={cfg.max_tokens})")
+    return out
+
+
+# ============================================================================
 # Closed-loop episode
 # ============================================================================
 @dataclass
@@ -574,6 +655,8 @@ class LLMEpisodeResult:
     false_unsolvable_claims: int
     log: list[dict[str, Any]]
     transport_error: str | None = None
+    warnings: list[str] = field(default_factory=list)  # distinct context/truncation warnings
+    context_warning_calls: int = 0  # LLM calls that raised at least one warning
 
     @property
     def blocked_illegal(self) -> int:
@@ -597,6 +680,8 @@ class LLMEpisodeResult:
             "true_unsolvable_claims": self.true_unsolvable_claims,
             "false_unsolvable_claims": self.false_unsolvable_claims,
             "transport_error": self.transport_error,
+            "warnings": list(self.warnings),
+            "context_warning_calls": self.context_warning_calls,
         }
 
 
@@ -677,6 +762,8 @@ def run_llm_episode(
     status: str | None = None
     claim = False
     transport_error: str | None = None
+    warns: list[str] = []
+    warn_calls = 0
 
     while status is None:
         if is_goal_satisfied(state, gp.goal):
@@ -705,6 +792,11 @@ def run_llm_episode(
             llm_calls += 1
             for k in tokens:
                 tokens[k] += int(resp.usage.get(k, 0))
+            call_warns = context_warnings(resp, cfg)
+            if call_warns:
+                warn_calls += 1
+                seen = {w.split(":", 1)[0] for w in warns}
+                warns.extend(w for w in call_warns if w.split(":", 1)[0] not in seen)  # first per kind
             obj = parse_llm_json(resp.content)
             verdict = (
                 validate_menu_decision(obj, ser, state, menu)
@@ -719,6 +811,10 @@ def run_llm_episode(
                 "usage": dict(resp.usage),
                 "latency_sec": round(resp.latency_sec, 3),
             }
+            if resp.finish_reason is not None:
+                entry["finish_reason"] = resp.finish_reason
+            if call_warns:
+                entry["warnings"] = call_warns
             if menu is not None:
                 entry["menu_size"] = len(menu)
             if isinstance(verdict, RefereeError):
@@ -789,6 +885,8 @@ def run_llm_episode(
         false_unsolvable_claims=false_claims,
         log=log,
         transport_error=transport_error,
+        warnings=warns,
+        context_warning_calls=warn_calls,
     )
 
 
