@@ -1,0 +1,465 @@
+"""Milestone 4 tests: zero-leakage LLM serialization, robust parsing, kernel-refereed closed loop.
+
+All tests are deterministic and offline: LLM behaviour is simulated by scripted responders and
+by a local loopback OpenAI-compatible HTTP server (no live inference endpoint required).
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import re
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Callable
+
+import pytest
+
+from formal_core.alien_domains import generate_alien_suite
+from formal_core.generator import BenchmarkGenerator, Split
+from formal_core.kernel import (
+    EpistemicState,
+    StepKind,
+    TraceStep,
+    applicable_actions,
+    ground_problem,
+    query_oracle,
+    transition,
+)
+from formal_core.solvers import EpistemicGBFS, SolverBudget, SolverStatus
+from formal_core.types import Atom, TruthVal
+from formal_core.verifier import verify_closed_loop_trace
+from neural_core.llm_baseline import (
+    ERR_PARSE,
+    ERR_SYMBOL,
+    ERR_UNKNOWN_PRE,
+    ERR_VIOLATED_PRE,
+    FREE_OUTPUT_SPEC,
+    MENU_OUTPUT_SPEC,
+    PROTOCOL_FREE,
+    PROTOCOL_MENU,
+    PROTOCOLS,
+    RefereeError,
+    ST_RETRIES,
+    ST_SOLVED,
+    ST_UNSOLVABLE,
+    SYSTEM_RULES,
+    CallableClient,
+    ChatResponse,
+    LLMConfig,
+    OpenAICompatClient,
+    ProblemSerializer,
+    build_menu,
+    build_turn_messages,
+    list_models,
+    parse_llm_json,
+    run_llm_episode,
+    validate_free_decision,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+# ----------------------------------------------------------------------------
+# Fixtures / helpers
+# ----------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def test_suite() -> tuple[Any, ...]:
+    return BenchmarkGenerator().generate_dataset(
+        seed=42, split=Split.TEST, num_tier1=10, num_tier2_solvable=10, num_tier2_unsolvable=6, difficulty=3
+    )
+
+
+@pytest.fixture(scope="module")
+def alien_suite() -> tuple[Any, ...]:
+    return generate_alien_suite(seed=700)
+
+
+def _first_t2s(insts: tuple[Any, ...]) -> Any:
+    return next(i for i in insts if i.tier == 2 and i.solvable)
+
+
+class _MockOpenAIServer:
+    """Loopback OpenAI-compatible server: `/v1/models` + `/v1/chat/completions` via a responder."""
+
+    def __init__(self, responder: Callable[[dict[str, Any]], str], models: tuple[str, ...] = ("mock-model",)) -> None:
+        self.requests: list[dict[str, Any]] = []
+        self.auth_headers: list[str] = []
+        outer = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *a: Any) -> None:  # silence
+                pass
+
+            def _send(self, obj: dict[str, Any], code: int = 200) -> None:
+                raw = json.dumps(obj).encode("utf-8")
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+
+            def do_GET(self) -> None:
+                if self.path.rstrip("/") == "/v1/models":
+                    self._send({"object": "list", "data": [{"id": m, "object": "model"} for m in models]})
+                else:
+                    self._send({"error": "not found"}, 404)
+
+            def do_POST(self) -> None:
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])).decode("utf-8"))
+                outer.requests.append(body)
+                outer.auth_headers.append(self.headers.get("Authorization", ""))
+                content = responder(body)
+                self._send(
+                    {
+                        "id": f"cmpl-{len(outer.requests)}",
+                        "object": "chat.completion",
+                        "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
+                        "usage": {
+                            "prompt_tokens": 10,
+                            "completion_tokens": 5,
+                            "total_tokens": 15,
+                            "completion_tokens_details": {"reasoning_tokens": 2},
+                        },
+                    }
+                )
+
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.base_url = f"http://127.0.0.1:{self.httpd.server_address[1]}/v1"
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+
+    def __enter__(self) -> "_MockOpenAIServer":
+        self.thread.start()
+        return self
+
+    def __exit__(self, *exc: Any) -> None:
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+
+_ATOM_RE = re.compile(r"(P\d+)\(([^)]*)\)")
+
+
+def _parse_state_from_prompt(user_msg: str, gp: Any) -> EpistemicState:
+    """Reconstruct the EpistemicState purely from the serialized prompt (TRUE / UNKNOWN / rest FALSE)."""
+    vals = [TruthVal.FALSE] * len(gp.atoms)
+    for label, tv in (("TRUE", TruthVal.TRUE), ("UNKNOWN", TruthVal.UNKNOWN)):
+        line = next(l for l in user_msg.splitlines() if l.startswith(f"{label} ("))
+        for pred, args in _ATOM_RE.findall(line.split(":", 1)[1]):
+            atom = Atom(pred, tuple(a for a in args.split(",") if a))
+            vals[gp.atom_to_id[atom]] = tv
+    return EpistemicState(tuple(vals))
+
+
+# ----------------------------------------------------------------------------
+# 1. Zero leakage
+# ----------------------------------------------------------------------------
+_TEMPLATE_WORDS = set(re.findall(r"[A-Za-z_]+", SYSTEM_RULES + FREE_OUTPUT_SPEC + MENU_OUTPUT_SPEC))
+_SCAFFOLD_WORDS = set(
+    """TYPES subtype of PREDICATES OBJECTS ACTION SCHEMAS ORACLE pre eff none observes GOAL all must be KNOWN to
+    hold cost STEPS EXECUTED SO FAR earlier step s omitted CURRENT STATE over well typed ground atoms TRUE FALSE
+    UNKNOWN All other are UNMET LITERALS now MENU currently legal options declare the goal unreachable REFEREE
+    your previous answer were REJECTED and nothing was executed Choose next Reply with exactly one JSON object
+    for this observed no effect BLOCKED Additionally violated actual Unknown Valid Field got takes argument
+    execute Fields string list names required""".split()
+)
+_SYMBOL_RE = re.compile(r"^[TPOAQV]\d+$")
+
+
+def _real_feedback(ser: ProblemSerializer, st: EpistemicState) -> list[str]:
+    """Genuine referee messages (unknown symbol, arity, UNKNOWN / violated precondition)."""
+    gp = ser.gp
+    cands: list[dict[str, Any]] = [{"kind": "ACTION", "schema": "A999", "args": []}, {"kind": "ORACLE"}]
+    a0 = gp.domain.actions[0]
+    cands.append({"kind": "ACTION", "schema": a0.name, "args": []})
+    for op in gp.actions:
+        cands.append({"kind": "ACTION", "schema": op.schema_name, "args": list(op.args)})
+    msgs: list[str] = []
+    for c in cands:
+        v = validate_free_decision(c, ser, st)
+        if isinstance(v, RefereeError) and v.message not in msgs:
+            msgs.append(v.message)
+        if len(msgs) >= 6:
+            break
+    return msgs
+
+
+def _render_prompts(inst: Any) -> list[str]:
+    """Prompts for both protocols at s0, and after one executed step with history + referee feedback."""
+    gp = ground_problem(inst.problem)
+    ser = ProblemSerializer(gp)
+    s0 = gp.initial_state
+    out: list[str] = []
+    steps: list[TraceStep] = []
+    ops = list(applicable_actions(s0, gp))
+    from formal_core.kernel import applicable_oracles
+
+    orcs = list(applicable_oracles(s0, gp))
+    if orcs:
+        o = orcs[0]
+        s1 = query_oracle(s0, o, inst.hidden_world)
+        obs = tuple((a, inst.hidden_world.values[aid]) for a, aid in zip(o.observed_atoms, o.observed_atom_ids))
+        steps = [TraceStep(0, StepKind.ORACLE, o.schema_name, o.args, o.cost, obs, s0, s1)]
+    elif ops:
+        s1 = transition(s0, ops[0])
+        steps = [TraceStep(0, StepKind.ACTION, ops[0].schema_name, ops[0].args, ops[0].cost, (), s0, s1)]
+    else:
+        s1 = s0
+    for proto in PROTOCOLS:
+        for st, hist in ((s0, []), (s1, steps)):
+            menu = build_menu(gp, st) if proto == PROTOCOL_MENU else None
+            msgs = build_turn_messages(ser, proto, st, hist, _real_feedback(ser, st), menu, 16)
+            out.extend(m["content"] for m in msgs)
+    return out
+
+
+def test_prompt_zero_leakage(test_suite: tuple[Any, ...], alien_suite: tuple[Any, ...]) -> None:
+    forbidden_ci = ("arch_", "alien", "family", "seed", "split", "tier", "prob_", "d_alien", "metadata", "hidden")
+    for inst in (*test_suite, *alien_suite):
+        meta_vals = {v for _, v in inst.problem.metadata if len(v) >= 4 and v not in ("true", "false", "none")}
+        secrets = {inst.problem.name, inst.domain.name, inst.problem.domain.name, *meta_vals}
+        for text in _render_prompts(inst):
+            low = text.lower()
+            for bad in forbidden_ci:
+                assert bad not in low, f"leak {bad!r} in prompt"
+            for sec in secrets:
+                assert sec not in text, f"leak secret {sec!r}"
+            # Whitelist: every word is fixed generic instruction text or an opaque symbol.
+            for tok in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", text):
+                assert tok in _TEMPLATE_WORDS or tok in _SCAFFOLD_WORDS or _SYMBOL_RE.match(tok), (
+                    f"non-anonymized token {tok!r} in prompt"
+                )
+
+
+def test_state_serialization_is_exact_three_valued(test_suite: tuple[Any, ...], alien_suite: tuple[Any, ...]) -> None:
+    """TRUE / UNKNOWN listed explicitly, everything else FALSE: round-trip must be exact (UNKNOWN != FALSE)."""
+    for inst in (test_suite[0], _first_t2s(test_suite), alien_suite[0], _first_t2s(alien_suite)):
+        gp = ground_problem(inst.problem)
+        ser = ProblemSerializer(gp)
+        st = gp.initial_state
+        msgs = build_turn_messages(ser, PROTOCOL_FREE, st, [], [], None, 16)
+        assert _parse_state_from_prompt(msgs[1]["content"], gp) == st
+        t, u, nf = ser.state_partition(st)
+        assert len(u) == st.unknown_count()
+        assert len(t) + len(u) + nf == len(gp.atoms)
+        if inst.tier == 2:
+            assert len(u) > 0
+
+
+# ----------------------------------------------------------------------------
+# 2. Parser
+# ----------------------------------------------------------------------------
+def test_response_parser_strips_think_and_fences() -> None:
+    raw = (
+        '<think>Maybe {"kind": "ORACLE", "schema": "Q9", "args": []} ... no wait.</think>\n'
+        'Final answer:\n```json\n{"kind": "ACTION", "schema": "A3", "args": ["O1", "O2"]}\n```'
+    )
+    assert parse_llm_json(raw) == {"kind": "ACTION", "schema": "A3", "args": ["O1", "O2"]}
+    # Close tag only (opening tag injected by the chat template).
+    raw2 = 'deliberating {"kind":"UNSOLVABLE"} hmm</think>{"kind": "ORACLE", "schema": "Q0", "args": ["O4"]}'
+    assert parse_llm_json(raw2) == {"kind": "ORACLE", "schema": "Q0", "args": ["O4"]}
+    # Last valid decision object wins; nested braces and trailing prose are tolerated.
+    raw3 = 'I considered {"choice": 1} but prefer {"choice": 4, "why": {"x": 1}} as final.'
+    assert parse_llm_json(raw3) == {"choice": 4, "why": {"x": 1}}
+    assert parse_llm_json('```\n{"choice": "UNSOLVABLE"}\n```') == {"choice": "UNSOLVABLE"}
+    # Unterminated think block -> nothing usable.
+    assert parse_llm_json('<think>{"kind": "UNSOLVABLE"} still thinking') is None
+    assert parse_llm_json("no json at all") is None
+
+
+# ----------------------------------------------------------------------------
+# 3. Free-action referee accounting over a real HTTP loopback
+# ----------------------------------------------------------------------------
+def test_free_action_catches_unknown_precond_and_false_unsolvable(alien_suite: tuple[Any, ...]) -> None:
+    inst = _first_t2s(alien_suite)
+    gp = ground_problem(inst.problem)
+    s0 = gp.initial_state
+
+    unk_act = next(a for a in gp.actions if any(s0.values[l.atom_id] is TruthVal.UNKNOWN for l in a.preconditions))
+    legal = applicable_actions(s0, gp)[0]
+    s1 = transition(s0, legal)
+    viol_act = next(
+        a
+        for a in gp.actions
+        if all(s1.values[l.atom_id] is not TruthVal.UNKNOWN for l in a.preconditions)
+        and any(s1.values[l.atom_id] is not l.value for l in a.preconditions)
+    )
+
+    def j(op: Any) -> str:
+        return json.dumps({"kind": "ACTION", "schema": op.schema_name, "args": list(op.args)})
+
+    script = [
+        "Let me think about this carefully. I will act now.",  # parse error
+        '{"kind": "ACTION", "schema": "A999", "args": []}',  # unknown symbol
+        f'<think>maybe {{"kind":"UNSOLVABLE"}}</think>\n```json\n{j(unk_act)}\n```',  # UNKNOWN precondition
+        j(legal),  # recovered on the 3rd retry -> executed
+        j(viol_act),  # known-violated precondition
+        '{"kind": "UNSOLVABLE"}',  # false unsolvable claim (task is solvable)
+    ]
+    it = iter(script)
+    with _MockOpenAIServer(lambda body: next(it)) as srv:
+        cfg = LLMConfig(base_url=srv.base_url, model="mock-model", api_key_env="M4_TEST_UNSET_KEY_VAR")
+        ep = run_llm_episode(inst.problem, inst.hidden_world, OpenAICompatClient(cfg), PROTOCOL_FREE, cfg, solvable=True)
+
+    assert ep.errors == {ERR_PARSE: 1, ERR_SYMBOL: 1, ERR_UNKNOWN_PRE: 1, ERR_VIOLATED_PRE: 1}
+    assert ep.blocked_illegal == 3
+    assert ep.retries == 4
+    assert ep.status == ST_UNSOLVABLE and ep.unsolvable_claim
+    assert ep.false_unsolvable_claims == 1 and ep.true_unsolvable_claims == 0
+    assert len(ep.trace.steps) == 1 and ep.trace.steps[0].schema_name == legal.schema_name
+    assert ep.llm_calls == 6
+    assert ep.tokens == {"prompt_tokens": 60, "completion_tokens": 30, "total_tokens": 90, "reasoning_tokens": 12}
+    # Referee feedback is replayed verbatim on the retry.
+    assert "UNKNOWN in the current state" in srv.requests[3]["messages"][1]["content"]
+    # Request hygiene: greedy decoding, no forced response_format, fallback bearer.
+    assert all(r["temperature"] == 0.0 and "response_format" not in r for r in srv.requests)
+    assert set(srv.auth_headers) == {"Bearer ollama"}
+
+    vr = verify_closed_loop_trace(inst.problem, ep.trace, hidden_world=inst.hidden_world)
+    assert not vr.valid  # the uncertified UNSOLVABLE claim is rejected by the verifier...
+    assert "PRECONDITION_COMPLIANCE" in vr.checks_passed  # ...but every executed step was sound.
+
+    # Retries exhaust -> episode aborted as failed.
+    bad = CallableClient(lambda msgs: "nope")
+    ep2 = run_llm_episode(inst.problem, inst.hidden_world, bad, PROTOCOL_FREE, LLMConfig(), solvable=True)
+    assert ep2.status == ST_RETRIES and ep2.errors[ERR_PARSE] == 4 and not ep2.trace.steps
+
+
+def test_true_unsolvable_claim_is_heuristic_only(alien_suite: tuple[Any, ...]) -> None:
+    inst = next(i for i in alien_suite if i.tier == 2 and not i.solvable)
+    ep = run_llm_episode(
+        inst.problem, inst.hidden_world, CallableClient(lambda m: '{"choice": "UNSOLVABLE"}'), PROTOCOL_MENU, solvable=False
+    )
+    assert ep.status == ST_UNSOLVABLE and ep.true_unsolvable_claims == 1 and ep.false_unsolvable_claims == 0
+
+
+# ----------------------------------------------------------------------------
+# 4. Shielded menu solves a real Tier-2 instance, verified end-to-end
+# ----------------------------------------------------------------------------
+def _planning_menu_responder(gp: Any) -> Callable[[list[dict[str, str]]], ChatResponse]:
+    """Mock LLM that reads ONLY the prompt text, replans with GBFS(h_add), and answers a menu index."""
+    planner = EpistemicGBFS(heuristic_mode="add")
+    menu_re = re.compile(r"^\[(\d+)\] (ACTION|ORACLE) (\w+)\(([^)]*)\)", re.M)
+
+    def respond(messages: list[dict[str, str]]) -> ChatResponse:
+        user = messages[1]["content"]
+        state = _parse_state_from_prompt(user, gp)
+        res = planner.plan(gp, start_state=state, budget=SolverBudget(max_nodes=20_000, max_time_sec=10.0))
+        assert res.status is SolverStatus.SOLVED and res.plan
+        step = res.plan[0]
+        for idx, kind, schema, args in menu_re.findall(user):
+            if kind == step.kind.value and schema == step.schema_name and tuple(a for a in args.split(",") if a) == step.args:
+                return ChatResponse(
+                    content=f'<think>plan head is {step.signature()}</think>\n```json\n{{"choice": {idx}}}\n```',
+                    usage={"prompt_tokens": 100, "completion_tokens": 7, "total_tokens": 107, "reasoning_tokens": 0},
+                )
+        raise AssertionError(f"plan step {step.signature()} not in menu")
+
+    return respond
+
+
+@pytest.mark.parametrize("which", ["alien", "test"])
+def test_shielded_menu_solves_and_verifies_tier2(
+    which: str, test_suite: tuple[Any, ...], alien_suite: tuple[Any, ...]
+) -> None:
+    inst = _first_t2s(alien_suite if which == "alien" else test_suite)
+    gp = ground_problem(inst.problem)
+    client = CallableClient(_planning_menu_responder(gp))
+    ep = run_llm_episode(inst.problem, inst.hidden_world, client, PROTOCOL_MENU, LLMConfig(), solvable=True)
+    assert ep.status == ST_SOLVED
+    assert ep.blocked_illegal == 0 and ep.errors[ERR_PARSE] == 0
+    assert ep.oracle_steps >= 1  # genuinely epistemic: had to sense before acting
+    vr = verify_closed_loop_trace(inst.problem, ep.trace, hidden_world=inst.hidden_world)
+    assert vr.valid, vr.errors
+    assert {"PRECONDITION_COMPLIANCE", "ORACLE_QUERY_LEGALITY", "SOUNDNESS_VS_HIDDEN_WORLD", "GOAL_SATISFIED"} <= set(
+        vr.checks_passed
+    )
+    assert ep.tokens["total_tokens"] == 107 * ep.llm_calls
+
+
+# ----------------------------------------------------------------------------
+# 5. End-to-end CLI against the loopback server + model discovery
+# ----------------------------------------------------------------------------
+def test_eval_cli_end_to_end_with_mock_server(tmp_path: Path) -> None:
+    from neural_core import eval_m4_llm
+
+    def responder(body: dict[str, Any]) -> str:
+        return '{"choice": "UNSOLVABLE"}' if "MENU of currently legal" in body["messages"][1]["content"] else '{"kind": "UNSOLVABLE"}'
+
+    out = tmp_path / "m4.json"
+    with _MockOpenAIServer(responder, models=("nomic-embed-text", "mock-model:8b")) as srv:
+        assert list_models(srv.base_url) == ["nomic-embed-text", "mock-model:8b"]
+        rc = eval_m4_llm.main(
+            [
+                "--base-url", srv.base_url, "--suites", "alien", "--categories", "Tier1,Tier2-Unsolvable",
+                "--skip-neural", "--skip-classical", "--output-json", str(out),
+            ]
+        )
+    assert rc == 0
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert payload["llm"]["evaluated_models"] == ["mock-model:8b"]  # embedding model skipped
+    rows = {r["solver"]: r for r in payload["tables"]["alien"]}
+    assert set(rows) == {"LLM-FreeAction [mock-model:8b]", "LLM-ShieldedMenu [mock-model:8b]"}
+    for r in rows.values():
+        assert r["episodes"] == 8
+        assert r["tier1"] == "0/4" and r["tier2_solvable"] == "0/0"
+        assert r["tier2_unsolv_claim_correct"] == "4/4"
+        assert r["tier2_unsolv_self_certified"] == "0/4"  # heuristic claims are never certificates
+        assert r["false_unsolvable_rate_pct"] == 100.0
+        assert r["avg_tokens_per_ep"] == 15.0
+        assert r["verified_soundness_pct"] == 50.0  # the 4 false claims on Tier1 are unsound
+    eps = payload["episodes"]
+    assert len(eps) == 16
+    for e in eps:
+        assert e["verify"]["prefix_ok"] and e["self_certified"] is False
+        assert e["verifier_confirms_claim"] == (not e["solvable"])
+    assert out.with_suffix(".md").exists()
+
+
+def test_balanced_slices_match_spec() -> None:
+    from neural_core.eval_m4_llm import build_alien_slice, build_test_slice
+
+    t = build_test_slice()
+    a = build_alien_slice()
+    assert len(t) == 16 and len(a) == 16
+    for sl in (t, a):
+        cats = [("T1" if i.tier == 1 else ("T2S" if i.solvable else "T2U")) for i in sl]
+        assert cats.count("T1") == 4 and cats.count("T2S") == 8 and cats.count("T2U") == 4
+    t2s_fams = [i.family_id for i in t if i.tier == 2 and i.solvable]
+    assert sum(f.endswith("ARCH_CONTINGENCY_GATE") for f in t2s_fams) == 4
+    assert sum(f.endswith("ARCH_COUPLED_PAIR") for f in t2s_fams) == 4
+    for dom in {i.domain_family for i in a}:
+        d = [i for i in a if i.domain_family == dom]
+        assert len(d) == 4 and sum(1 for i in d if i.tier == 2 and i.solvable) == 2
+    assert len(build_test_slice(full=True)) == 26 and len(build_alien_slice(full=True)) == 32
+
+
+# ----------------------------------------------------------------------------
+# 6. Purity
+# ----------------------------------------------------------------------------
+def _top_imports(path: Path) -> set[str]:
+    tops: set[str] = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            tops.update(a.name.split(".")[0] for a in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            tops.add(node.module.split(".")[0])
+    return tops
+
+
+def test_formal_core_and_llm_client_stdlib_only() -> None:
+    stdlib = set(sys.stdlib_module_names) | {"__future__"}
+    for py in sorted((ROOT / "formal_core").glob("*.py")):
+        extra = _top_imports(py) - stdlib - {"formal_core"}
+        assert not extra, f"{py.name} imports non-stdlib {extra}"
+    extra = _top_imports(ROOT / "neural_core" / "llm_baseline.py") - stdlib - {"formal_core"}
+    assert not extra, f"llm_baseline.py imports non-stdlib {extra}"
+
+
+def test_list_models_handles_empty_ollama_server() -> None:
+    """Ollama with nothing pulled answers `{"data": null}`; discovery must return [] instead of crashing."""
+    with _MockOpenAIServer(lambda b: "", models=()) as srv:
+        assert list_models(srv.base_url) == []
+    assert list_models("http://127.0.0.1:9/v1", timeout=0.5) == []  # nothing listening

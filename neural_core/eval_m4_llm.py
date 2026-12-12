@@ -1,0 +1,561 @@
+"""Milestone 4: Obfuscated Epistemic LLM Showdown.
+
+Head-to-head on the fixed balanced 16 + 16 slice (TEST d=3 seed=42, ALIEN seed=700):
+  * Classical: EpistemicAStar(h_max), EpistemicGBFS(h_add)
+  * MinFeat_L6 (1.1M params, seed=42): Rollout+Fallback, AdaptiveSearch(tau=0.50, cert_only)
+  * Per local LLM: LLM-FreeAction and LLM-ShieldedMenu (closed loop inside formal_core.kernel)
+
+Every trace is independently checked with `formal_core.verifier.verify_closed_loop_trace`.
+
+Usage:
+    python -m neural_core.eval_m4_llm                         # auto-detect up to 2 local models
+    python -m neural_core.eval_m4_llm --model qwen3:8b --model llama3.2:3b
+    python -m neural_core.eval_m4_llm --base-url https://api.example.com/v1 --model X --api-key-env MY_KEY
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import sys
+import time
+from dataclasses import replace
+from pathlib import Path
+from typing import Any
+
+from formal_core.alien_domains import ALIEN_DOMAIN_NAMES, generate_alien_suite
+from formal_core.generator import BenchmarkGenerator, Split
+from formal_core.solvers import (
+    BasePlanner,
+    ContingentClosedLoopRunner,
+    EpistemicAStar,
+    EpistemicGBFS,
+    SolverBudget,
+    SolverStatus,
+)
+from formal_core.verifier import verify_closed_loop_trace, verify_unsolvability
+from neural_core.llm_baseline import (
+    DEFAULT_BASE_URL,
+    ERR_PARSE,
+    ERR_SYMBOL,
+    ERR_UNKNOWN_PRE,
+    ERR_VIOLATED_PRE,
+    PROTOCOL_FREE,
+    PROTOCOL_MENU,
+    ST_SOLVED,
+    ST_TRANSPORT,
+    ST_UNSOLVABLE,
+    ChatClient,
+    LLMConfig,
+    OpenAICompatClient,
+    compact_trace,
+    list_models,
+    run_llm_episode,
+)
+
+CATEGORIES = ("Tier1", "Tier2-Solvable", "Tier2-Unsolvable")
+MINFEAT_CKPT = "checkpoints/m3a_ablation_min_feat.pt"
+
+
+# ============================================================================
+# Fixed benchmark slices
+# ============================================================================
+def _category(inst: Any) -> str:
+    if inst.tier == 1:
+        return "Tier1"
+    return "Tier2-Solvable" if inst.solvable else "Tier2-Unsolvable"
+
+
+def _family(inst: Any) -> str:
+    return getattr(inst, "domain_family", None) or inst.family_id
+
+
+def build_test_slice(full: bool = False) -> list[Any]:
+    """TEST d=3 seed=42 (26). Slice: 4 T1, 8 T2S (4 CONTINGENCY_GATE + 4 COUPLED_PAIR), 4 T2U."""
+    insts = BenchmarkGenerator().generate_dataset(
+        seed=42, split=Split.TEST, num_tier1=10, num_tier2_solvable=10, num_tier2_unsolvable=6, difficulty=3
+    )
+    if full:
+        return list(insts)
+    t1 = [i for i in insts if i.tier == 1][:4]
+    t2s: list[Any] = []
+    for fam in ("ARCH_CONTINGENCY_GATE", "ARCH_COUPLED_PAIR"):
+        t2s.extend([i for i in insts if i.tier == 2 and i.solvable and i.family_id.endswith(fam)][:4])
+    t2u = [i for i in insts if i.tier == 2 and not i.solvable][:4]
+    return [*t1, *t2s, *t2u]
+
+
+def build_alien_slice(full: bool = False) -> list[Any]:
+    """ALIEN seed=700 (32). Slice per domain: 1 T1, 2 T2S, 1 T2U."""
+    insts = generate_alien_suite(seed=700)
+    if full:
+        return list(insts)
+    out: list[Any] = []
+    for cat, k in (("Tier1", 1), ("Tier2-Solvable", 2), ("Tier2-Unsolvable", 1)):
+        for dom in ALIEN_DOMAIN_NAMES:
+            out.extend([i for i in insts if i.domain_family == dom and _category(i) == cat][:k])
+    return out
+
+
+# ============================================================================
+# Verification + per-episode record
+# ============================================================================
+_UNSOLV_CACHE: dict[int, tuple[bool, list[str]]] = {}
+
+
+def _unsolvability_verdict(inst: Any) -> tuple[bool, list[str]]:
+    """`verify_unsolvability` depends only on (problem, hidden_world): memoize it per instance.
+
+    Disproving a FALSE unsolvable claim can take tens of seconds of exhaustive search, and the
+    same instance is claimed UNSOLVABLE by many rows (protocols x models)."""
+    key = id(inst)
+    if key not in _UNSOLV_CACHE:
+        vr = verify_unsolvability(inst.problem, hidden_world=inst.hidden_world)
+        _UNSOLV_CACHE[key] = (vr.valid, list(vr.errors)[:3])
+    return _UNSOLV_CACHE[key]
+
+
+def _verify(inst: Any, trace: Any) -> dict[str, Any]:
+    """Independent verification of a closed-loop trace (strictly via formal_core.verifier).
+
+    Step legality / HiddenWorld soundness / SOLVED claims: `verify_closed_loop_trace`.
+    UNSOLVABLE claims: identical to `verify_closed_loop_trace`'s own unsolvability branch
+    (`verify_unsolvability` from the initial state), but cached per instance.
+    """
+    claimed_unsolv = trace.status == ST_UNSOLVABLE
+    probe = replace(trace, status="CLAIM_UNDER_REVIEW") if claimed_unsolv else trace
+    vr = verify_closed_loop_trace(inst.problem, probe, hidden_world=inst.hidden_world)
+    prefix_ok = "PRECONDITION_COMPLIANCE" in vr.checks_passed and (
+        not vr.errors or all("non-certified status" in e for e in vr.errors)
+    )
+    errors = list(vr.errors)[:3]
+    if claimed_unsolv:
+        u_ok, u_err = _unsolvability_verdict(inst)
+        valid = prefix_ok and u_ok
+        errors = [] if valid else (u_err or errors)
+    else:
+        valid = vr.valid
+    claimed = trace.status in (ST_SOLVED, ST_UNSOLVABLE)
+    # Sound := every executed step verified legal & world-consistent AND no false terminal claim.
+    sound = prefix_ok and (valid or not claimed)
+    return {"valid": valid, "prefix_ok": prefix_ok, "sound": sound, "errors": errors}
+
+
+def _base_record(suite: str, idx: int, inst: Any, solver: str, kind: str) -> dict[str, Any]:
+    return {
+        "suite": suite,
+        "index": idx,
+        "category": _category(inst),
+        "family": _family(inst),  # results-only bookkeeping, never shown to any solver
+        "solvable": inst.solvable,
+        "min_oracles": inst.min_oracles,
+        "solver": solver,
+        "solver_kind": kind,
+    }
+
+
+def run_planner_episode(
+    suite: str, idx: int, inst: Any, solver: BasePlanner, budget: SolverBudget, seed: int, kind: str
+) -> dict[str, Any]:
+    res = ContingentClosedLoopRunner().run(inst.problem, inst.hidden_world, solver, budget=budget, seed=seed)
+    expected = SolverStatus.SOLVED if inst.solvable else SolverStatus.UNSOLVABLE
+    v = _verify(inst, res.trace)  # budget/timeout traces: executed prefix is still verified
+    ok = res.status is expected and v["valid"]
+    rec = _base_record(suite, idx, inst, solver.name, kind)
+    rec.update(
+        status=res.status.value,
+        passed=ok,
+        unsolvable_claim=res.status is SolverStatus.UNSOLVABLE,
+        claim_correct=res.status is SolverStatus.UNSOLVABLE and not inst.solvable,
+        self_certified=res.status is SolverStatus.UNSOLVABLE and v["valid"],
+        verify=v,
+        total_cost=res.total_cost,
+        oracle_steps=res.oracle_steps,
+        steps=len(res.trace.steps),
+        errors={ERR_PARSE: 0, ERR_SYMBOL: 0, ERR_UNKNOWN_PRE: 0, ERR_VIOLATED_PRE: 0},
+        blocked_illegal=0,
+        tokens={"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "reasoning_tokens": 0},
+        llm_calls=0,
+        nodes_expanded=res.nodes_expanded,
+        wall_sec=round(res.elapsed_sec, 4),
+        trace=compact_trace(res.trace),
+    )
+    return rec
+
+
+def run_llm_row_episode(
+    suite: str, idx: int, inst: Any, client: ChatClient, protocol: str, cfg: LLMConfig, model: str
+) -> dict[str, Any]:
+    ep = run_llm_episode(inst.problem, inst.hidden_world, client, protocol, cfg, solvable=inst.solvable, model_name=model)
+    v = _verify(inst, ep.trace)
+    if inst.solvable:
+        ok = ep.status == ST_SOLVED and v["valid"]
+    else:
+        ok = ep.status == ST_UNSOLVABLE  # heuristic claim; NOT a certificate (see self_certified)
+    rec = _base_record(suite, idx, inst, f"{protocol} [{model}]", "llm")
+    rec.update(
+        protocol=protocol,
+        model=model,
+        status=ep.status,
+        passed=ok,
+        unsolvable_claim=ep.unsolvable_claim,
+        claim_correct=ep.true_unsolvable_claims == 1,
+        self_certified=False,  # an LLM never emits a symbolic unsolvability certificate
+        verifier_confirms_claim=bool(ep.unsolvable_claim and v["valid"]),
+        verify=v,
+        total_cost=ep.total_cost,
+        oracle_steps=ep.oracle_steps,
+        steps=len(ep.trace.steps),
+        errors=dict(ep.errors),
+        blocked_illegal=ep.blocked_illegal,
+        retries=ep.retries,
+        tokens=dict(ep.tokens),
+        llm_calls=ep.llm_calls,
+        true_unsolvable_claims=ep.true_unsolvable_claims,
+        false_unsolvable_claims=ep.false_unsolvable_claims,
+        transport_error=ep.transport_error,
+        wall_sec=round(ep.elapsed_sec, 4),
+        trace=compact_trace(ep.trace),
+        llm_log=ep.log,
+    )
+    return rec
+
+
+# ============================================================================
+# Aggregation & Markdown
+# ============================================================================
+def summarize(records: list[dict[str, Any]], solver_order: list[str]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for solver in solver_order:
+        recs = [r for r in records if r["solver"] == solver]
+        if not recs:
+            continue
+        n = len(recs)
+        by_cat = {c: [r for r in recs if r["category"] == c] for c in CATEGORIES}
+        solv = [r for r in recs if r["solvable"]]
+        passed_solv = [r for r in solv if r["passed"]]
+        t2s_ok = [r for r in by_cat["Tier2-Solvable"] if r["passed"] and r["min_oracles"] is not None]
+        unsolv = by_cat["Tier2-Unsolvable"]
+        rows.append(
+            {
+                "solver": solver,
+                "kind": recs[0]["solver_kind"],
+                "episodes": n,
+                "tier1": f"{sum(r['passed'] for r in by_cat['Tier1'])}/{len(by_cat['Tier1'])}",
+                "tier2_solvable": f"{sum(r['passed'] for r in by_cat['Tier2-Solvable'])}/{len(by_cat['Tier2-Solvable'])}",
+                "tier2_unsolv_claim_correct": f"{sum(r['claim_correct'] for r in unsolv)}/{len(unsolv)}",
+                "tier2_unsolv_self_certified": f"{sum(r['self_certified'] for r in unsolv)}/{len(unsolv)}",
+                "verified_soundness_pct": round(100.0 * sum(r["verify"]["sound"] for r in recs) / n, 1),
+                "blocked_illegal_per_ep": round(sum(r["blocked_illegal"] for r in recs) / n, 2),
+                "unknown_precond_per_ep": round(sum(r["errors"][ERR_UNKNOWN_PRE] for r in recs) / n, 2),
+                "parse_errors_per_ep": round(sum(r["errors"][ERR_PARSE] for r in recs) / n, 2),
+                "unknown_symbol_per_ep": round(sum(r["errors"][ERR_SYMBOL] for r in recs) / n, 2),
+                "violated_precond_per_ep": round(sum(r["errors"][ERR_VIOLATED_PRE] for r in recs) / n, 2),
+                "false_unsolvable_rate_pct": (
+                    round(100.0 * sum(r["unsolvable_claim"] for r in solv) / len(solv), 1) if solv else None
+                ),
+                "excess_oracles": (
+                    round(statistics.mean(r["oracle_steps"] - r["min_oracles"] for r in t2s_ok), 2) if t2s_ok else None
+                ),
+                "avg_cost": round(statistics.mean(r["total_cost"] for r in passed_solv), 2) if passed_solv else None,
+                "avg_tokens_per_ep": round(statistics.mean(r["tokens"]["total_tokens"] for r in recs), 1),
+                "avg_reasoning_tokens_per_ep": round(statistics.mean(r["tokens"]["reasoning_tokens"] for r in recs), 1),
+                "avg_llm_calls_per_ep": round(statistics.mean(r["llm_calls"] for r in recs), 2),
+                "avg_wall_sec": round(statistics.mean(r["wall_sec"] for r in recs), 3),
+                "statuses": {s: sum(1 for r in recs if r["status"] == s) for s in sorted({r["status"] for r in recs})},
+            }
+        )
+    return rows
+
+
+def _f(v: Any, fmt: str = "{:.2f}") -> str:
+    return "-" if v is None else fmt.format(v)
+
+
+def format_markdown(title: str, rows: list[dict[str, Any]]) -> str:
+    lines = [
+        f"### {title}",
+        "",
+        "| Solver | Tier1 | Tier2-Solvable | Tier2-Unsolv (claim correct) | Tier2-Unsolv (self-certified) "
+        "| Verified Soundness % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep | False-Unsolvable Rate "
+        "| Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for r in rows:
+        tok = "-" if r["kind"] != "llm" else f"{r['avg_tokens_per_ep']:.0f}"
+        fur = "-" if r["false_unsolvable_rate_pct"] is None else f"{r['false_unsolvable_rate_pct']:.1f}%"
+        lines.append(
+            f"| {r['solver']} | {r['tier1']} | {r['tier2_solvable']} | {r['tier2_unsolv_claim_correct']} "
+            f"| {r['tier2_unsolv_self_certified']} | {r['verified_soundness_pct']:.1f} "
+            f"| {r['blocked_illegal_per_ep']:.2f} | {r['unknown_precond_per_ep']:.2f} | {fur} "
+            f"| {_f(r['excess_oracles'])} | {_f(r['avg_cost'])} | {tok} | {r['avg_wall_sec']:.2f} |"
+        )
+    return "\n".join(lines)
+
+
+def format_llm_error_markdown(title: str, rows: list[dict[str, Any]]) -> str:
+    llm = [r for r in rows if r["kind"] == "llm"]
+    if not llm:
+        return ""
+    lines = [
+        f"### {title}: LLM referee error breakdown (per episode)",
+        "",
+        "| Solver | Parse | Unknown Symbol | UNKNOWN-Precond | Violated Precond | LLM Calls / Ep | Reasoning Tok / Ep | Statuses |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for r in llm:
+        st = ", ".join(f"{k}={v}" for k, v in r["statuses"].items())
+        lines.append(
+            f"| {r['solver']} | {r['parse_errors_per_ep']:.2f} | {r['unknown_symbol_per_ep']:.2f} "
+            f"| {r['unknown_precond_per_ep']:.2f} | {r['violated_precond_per_ep']:.2f} "
+            f"| {r['avg_llm_calls_per_ep']:.2f} | {r['avg_reasoning_tokens_per_ep']:.0f} | {st} |"
+        )
+    return "\n".join(lines)
+
+
+LEGEND = """Legend:
+- *Tier2-Unsolv (claim correct)*: episode ended with an UNSOLVABLE declaration on a truly unsolvable task.
+  For LLM rows this is a **heuristic claim** (no proof); for planners it is the result of exhaustive sound search.
+- *Tier2-Unsolv (self-certified)*: the solver itself produced a symbolically verified unsolvability result
+  (exhaustive search re-certified by `verify_closed_loop_trace`). LLMs never produce certificates -> always 0.
+- *Verified Soundness %*: episodes whose every executed step passes `verify_closed_loop_trace`
+  (precondition legality + HiddenWorld consistency) **and** whose terminal SOLVED/UNSOLVABLE claim (if any) verifies.
+- *Blocked Illegal / Ep*: free-form steps refused by the kernel referee (unknown symbol/type/arity + precondition violations).
+- *False-Unsolvable Rate*: UNSOLVABLE declarations on solvable tasks (Tier1 + Tier2-Solvable).
+- *Excess Oracles*: oracle calls minus the instance's minimum, over passed Tier2-Solvable episodes.
+- *Avg Cost*: mean total cost over passed solvable episodes."""
+
+
+# ============================================================================
+# Driver
+# ============================================================================
+def _build_neural_solvers(device_str: str, tau: float) -> tuple[list[BasePlanner], dict[str, Any]]:
+    from neural_core.eval_m3b import _warmup_model  # lazy: torch only when needed
+    from neural_core.search import AdaptiveNeuralPolicySearch, NeuralPolicyRollout
+    from neural_core.train import load_checkpoint, resolve_device
+
+    dev = resolve_device(device_str)
+    model, meta = load_checkpoint(MINFEAT_CKPT, device=dev)
+    _warmup_model(model, generate_alien_suite(seed=700)[0].problem, dev)
+    solvers: list[BasePlanner] = [
+        NeuralPolicyRollout(model=model, device=dev, name="MinFeat_L6 Rollout+Fallback"),
+        AdaptiveNeuralPolicySearch(
+            model=model,
+            device=dev,
+            tau_unsolv=tau,
+            probe_max_nodes=400,
+            probe_max_time_sec=0.15,
+            probe_heuristic="max",
+            certify_unsolvable_only=True,
+            name=f"MinFeat_L6 AdaptiveSearch(tau={tau:.2f},cert_only)",
+        ),
+    ]
+    return solvers, {"device": str(dev), "checkpoint": MINFEAT_CKPT, "param_count": meta.get("param_count")}
+
+
+def _parse_args(argv: list[str] | None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(prog="neural_core.eval_m4_llm", description=__doc__.split("\n")[0])
+    p.add_argument("--base-url", default=DEFAULT_BASE_URL)
+    p.add_argument("--model", action="append", default=None, help="Model id (repeatable). Default: auto-detect up to 2.")
+    p.add_argument("--api-key-env", default="OPENAI_API_KEY", help="Env var holding the bearer key (fallback 'ollama').")
+    p.add_argument("--max-steps", type=int, default=60)
+    p.add_argument("--max-retries", type=int, default=3)
+    p.add_argument("--max-time", type=float, default=60.0, help="Per-instance wall-clock limit (s) for LLM episodes.")
+    p.add_argument("--max-tokens", type=int, default=None)
+    p.add_argument("--request-timeout", type=float, default=300.0)
+    p.add_argument("--json-mode", action="store_true", default=False, help="Send response_format=json_object.")
+    p.add_argument("--protocols", default=f"{PROTOCOL_FREE},{PROTOCOL_MENU}")
+    p.add_argument("--full", action="store_true", help="Run all 26 TEST + 32 ALIEN instead of the 16 + 16 slice.")
+    p.add_argument("--suites", default="test_d3,alien")
+    p.add_argument("--limit", type=int, default=None, help="Debug: cap instances per suite.")
+    p.add_argument("--categories", default=",".join(CATEGORIES), help="Subset of Tier1,Tier2-Solvable,Tier2-Unsolvable.")
+    p.add_argument("--skip-classical", action="store_true")
+    p.add_argument("--skip-neural", action="store_true")
+    p.add_argument("--skip-llm", action="store_true")
+    p.add_argument("--planner-nodes", type=int, default=5_000)
+    p.add_argument("--planner-time", type=float, default=10.0)
+    p.add_argument("--tau", type=float, default=0.50)
+    p.add_argument("--device", default="auto")
+    p.add_argument("--output-json", default="results/m4_llm_showdown.json")
+    p.add_argument("--output-md", default=None, help="Default: <output-json stem>.md")
+    p.add_argument(
+        "--merge-with",
+        default=None,
+        help="Prior results JSON: reuse its episodes for solvers not run now (e.g. planners) in the tables.",
+    )
+    return p.parse_args(argv)
+
+
+def pick_default_models(available: list[str], k: int = 2) -> list[str]:
+    """Pick up to k models: the largest-looking reasoning/instruct model + the smallest one."""
+    import re
+
+    chat = [m for m in available if not re.search(r"embed|bge|nomic|minilm|rerank|whisper|clip|vision-only", m, re.I)]
+    if not chat:
+        return []
+
+    def size_b(m: str) -> float:
+        mm = re.search(r"(\d+(?:\.\d+)?)\s*b\b", m.lower().replace(":", " ").replace("-", " "))
+        return float(mm.group(1)) if mm else 7.0
+
+    ranked = sorted(chat, key=lambda m: (-size_b(m), m))
+    picks = [ranked[0]]
+    if len(ranked) > 1 and k > 1:
+        smallest = sorted(chat, key=lambda m: (size_b(m), m))[0]
+        picks.append(smallest if smallest != ranked[0] else ranked[1])
+    return picks[:k]
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parse_args(argv)
+    try:  # Windows consoles default to cp1252; never let printing kill a long run.
+        sys.stdout.reconfigure(errors="replace")  # type: ignore[attr-defined]
+    except (AttributeError, ValueError):
+        pass
+    t_start = time.perf_counter()
+    suites_all = {
+        "test_d3": ("TEST d=3", build_test_slice),
+        "alien": ("ALIEN", build_alien_slice),
+    }
+    suites = [s.strip() for s in args.suites.split(",") if s.strip()]
+    cats = {c.strip() for c in args.categories.split(",") if c.strip()}
+    data: dict[str, list[Any]] = {}
+    for s in suites:
+        insts = [i for i in suites_all[s][1](args.full) if _category(i) in cats]
+        data[s] = insts[: args.limit] if args.limit else insts
+    seeds = {"test_d3": 42, "alien": 700}
+
+    # ---- LLM discovery -------------------------------------------------------
+    cfg_base = LLMConfig(
+        base_url=args.base_url,
+        api_key_env=args.api_key_env,
+        max_steps=args.max_steps,
+        max_retries_per_step=args.max_retries,
+        max_time=args.max_time,
+        max_tokens=args.max_tokens,
+        json_mode=args.json_mode,
+        request_timeout=args.request_timeout,
+    )
+    available: list[str] = []
+    models: list[str] = []
+    if not args.skip_llm:
+        available = list_models(args.base_url, api_key=cfg_base.api_key())
+        models = args.model or pick_default_models(available)
+        print(f"[M4] LLM endpoint {args.base_url}: available={available or 'NONE'} -> evaluating {models or 'no LLM'}", flush=True)
+    protocols = [p.strip() for p in args.protocols.split(",") if p.strip()]
+
+    # ---- Solvers -------------------------------------------------------------
+    planner_budget = SolverBudget(max_nodes=args.planner_nodes, max_time_sec=args.planner_time)
+    planners: list[tuple[BasePlanner, str]] = []
+    if not args.skip_classical:
+        planners += [(EpistemicAStar(heuristic_mode="max"), "classical"), (EpistemicGBFS(heuristic_mode="add"), "classical")]
+        planners[0][0].name = "EpistemicAStar(h_max)"
+        planners[1][0].name = "EpistemicGBFS(h_add)"
+    neural_meta: dict[str, Any] | None = None
+    if not args.skip_neural:
+        n_solvers, neural_meta = _build_neural_solvers(args.device, args.tau)
+        planners += [(s, "neural") for s in n_solvers]
+
+    records: list[dict[str, Any]] = []
+    solver_order: list[str] = [s.name for s, _ in planners]
+    for suite in suites:
+        insts = data[suite]
+        print(f"[M4] Suite {suite}: {len(insts)} instances", flush=True)
+        for idx, inst in enumerate(insts):
+            for solver, kind in planners:
+                rec = run_planner_episode(suite, idx, inst, solver, planner_budget, seeds[suite] + idx, kind)
+                records.append(rec)
+            for model in models:
+                cfg = LLMConfig(**{**cfg_base.__dict__, "model": model})
+                client = OpenAICompatClient(cfg)
+                for proto in protocols:
+                    rec = run_llm_row_episode(suite, idx, inst, client, proto, cfg, model)
+                    records.append(rec)
+                    print(
+                        f"  [{suite} #{idx:02d} {rec['category']:<16}] {rec['solver']}: {rec['status']} "
+                        f"passed={rec['passed']} blocked={rec['blocked_illegal']} tok={rec['tokens']['total_tokens']} "
+                        f"t={rec['wall_sec']:.1f}s",
+                        flush=True,
+                    )
+                    if rec["status"] == ST_TRANSPORT:
+                        print(f"    transport error: {rec['transport_error']}", flush=True)
+            done = [r for r in records if r["suite"] == suite and r["index"] == idx and r["solver_kind"] != "llm"]
+            if done:
+                print(
+                    f"  [{suite} #{idx:02d} {_category(inst):<16}] planners: "
+                    + ", ".join(f"{r['solver']}={r['status']}" for r in done),
+                    flush=True,
+                )
+    for model in models:
+        for proto in protocols:
+            solver_order.append(f"{proto} [{model}]")
+
+    if args.merge_with:
+        prior = json.loads(Path(args.merge_with).read_text(encoding="utf-8"))
+        ran_now = set(solver_order)
+        keep = [
+            e for e in prior.get("episodes", [])
+            if e["solver"] not in ran_now and e["suite"] in data and e["category"] in cats
+        ]
+        prior_order: list[str] = []
+        for e in keep:
+            if e["solver"] not in prior_order:
+                prior_order.append(e["solver"])
+        # Planner / neural rows first, then LLM rows (prior LLM rows before new ones).
+        non_llm = [s for s in prior_order if not s.startswith("LLM-")] + [s for s in solver_order if not s.startswith("LLM-")]
+        llm = [s for s in prior_order if s.startswith("LLM-")] + [s for s in solver_order if s.startswith("LLM-")]
+        solver_order = non_llm + llm
+        records = keep + records
+        if neural_meta is None:
+            neural_meta = prior.get("neural")
+        print(f"[M4] Merged {len(keep)} prior episodes from {args.merge_with} ({', '.join(prior_order)})", flush=True)
+
+    tables: dict[str, Any] = {}
+    md_parts: list[str] = [
+        "## Milestone 4: Obfuscated Epistemic LLM Showdown",
+        "",
+        f"- Slice: {'FULL (26 TEST + 32 ALIEN)' if args.full else 'balanced 16 + 16'}; planners budget "
+        f"n{args.planner_nodes}/{args.planner_time:.0f}s; LLM closed loop max_steps={args.max_steps}, "
+        f"retries/step={args.max_retries}, max_time={args.max_time:.0f}s, temperature=0.0, json_mode={args.json_mode}",
+        f"- LLM endpoint: {args.base_url}; detected models: {available or 'none'}; evaluated: {models or 'none'}",
+        "",
+    ]
+    for suite in suites:
+        recs = [r for r in records if r["suite"] == suite]
+        rows = summarize(recs, solver_order)
+        tables[suite] = rows
+        label = f"{suites_all[suite][0]} ({len(data[suite])})"
+        md_parts += [format_markdown(label, rows), ""]
+        err_md = format_llm_error_markdown(label, rows)
+        if err_md:
+            md_parts += [err_md, ""]
+    md_parts.append(LEGEND)
+    markdown = "\n".join(md_parts)
+    print("\n" + markdown)
+
+    payload = {
+        "milestone": "M4",
+        "wall_sec": round(time.perf_counter() - t_start, 2),
+        "config": {k: v for k, v in vars(args).items()},
+        "llm": {"base_url": args.base_url, "available_models": available, "evaluated_models": models, "protocols": protocols},
+        "neural": neural_meta,
+        "slices": {
+            s: [{"index": i, "category": _category(x), "family": _family(x), "seed": x.seed} for i, x in enumerate(data[s])]
+            for s in suites
+        },
+        "tables": tables,
+        "markdown": markdown,
+        "episodes": records,
+    }
+    out = Path(args.output_json)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
+    md_path = Path(args.output_md) if args.output_md else out.with_suffix(".md")
+    md_path.write_text(markdown + "\n", encoding="utf-8")
+    print(f"\n[M4] Exported -> {out} and {md_path} ({payload['wall_sec']}s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
