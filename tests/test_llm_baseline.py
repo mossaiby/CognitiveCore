@@ -423,7 +423,10 @@ def test_eval_cli_end_to_end_with_mock_server(tmp_path: Path) -> None:
     assert payload["context_windows"] == {"mock-model:8b": {"tokens": 32768, "source": "ollama /api/ps"}}
     assert srv.requests[0]["max_tokens"] == 1 and len(srv.requests[0]["messages"]) == 1  # warm-up only
     rows = {r["solver"]: r for r in payload["tables"]["alien"]}
-    assert set(rows) == {"LLM-FreeAction [mock-model:8b]", "LLM-ShieldedMenu [mock-model:8b]"}
+    assert set(rows) == {
+        "LLM-FreeAction [mock-model:8b, reasoning=default]",
+        "LLM-ShieldedMenu [mock-model:8b, reasoning=default]",
+    }
     for r in rows.values():
         assert r["episodes"] == 8
         assert r["tier1"] == "0/4" and r["tier2_solvable"] == "0/0"
@@ -431,8 +434,16 @@ def test_eval_cli_end_to_end_with_mock_server(tmp_path: Path) -> None:
         assert r["tier2_unsolv_self_certified"] == "0/4"  # heuristic claims are never certificates
         assert r["false_unsolvable_rate_pct"] == 100.0
         assert r["avg_tokens_per_ep"] == 15.0
-        assert r["verified_soundness_pct"] == 50.0  # the 4 false claims on Tier1 are unsound
+        # Soundness split: correct LLM guesses are never counted as certified proofs.
+        assert r["verified_solvable"] == "0/4"
+        assert r["certified_unsolvable"] == "0/4"
+        assert (r["unsolvable_claims_correct"], r["unsolvable_claims"]) == (4, 8)
+        assert r["unsolv_claim_precision_pct"] == 50.0 and r["unsolv_claim_recall_pct"] == 100.0
+        assert r["unsolv_claim_f1_pct"] == 66.7
+        assert r["legal_trace_pct"] == 100.0  # no step was executed, so nothing illegal
         assert r["context_warning_eps"] == 0
+    md = out.with_suffix(".md").read_text(encoding="utf-8")
+    assert "Certified Unsolvable" in md and "Verified Soundness" not in md
     eps = payload["episodes"]
     assert len(eps) == 16
     for e in eps:
@@ -549,3 +560,129 @@ def test_dropped_connection_is_a_transport_error() -> None:
         cfg = LLMConfig(base_url=srv.base_url, model="m", http_retries=0)
         with pytest.raises(LLMTransportError):
             OpenAICompatClient(cfg).complete([{"role": "user", "content": "hi"}])
+
+
+def test_eval_aborts_on_transport_error_and_resumes(tmp_path: Path) -> None:
+    """A dropped endpoint must stop the run (not be scored as model failures); --resume continues it."""
+    from neural_core import eval_m4_llm
+
+    calls = {"n": 0}
+
+    def flaky(body: dict[str, Any]) -> str:
+        calls["n"] += 1
+        if 4 <= calls["n"] <= 6:  # 1 warm-up + 2 good episodes, then the "tunnel" is down for 3 attempts
+            raise RuntimeError("connection lost")
+        user = body["messages"][-1]["content"]
+        return '{"choice": "UNSOLVABLE"}' if "MENU of currently legal" in user else '{"kind": "UNSOLVABLE"}'
+
+    out = tmp_path / "m4.json"
+    argv = [
+        "--suites", "alien", "--categories", "Tier2-Unsolvable", "--limit", "2", "--skip-neural",
+        "--skip-classical", "--output-json", str(out), "--model", "mock-model",
+    ]
+    with _MockOpenAIServer(flaky) as srv:
+        cfg_args = ["--base-url", srv.base_url, *argv]
+        assert eval_m4_llm.main(cfg_args) == eval_m4_llm.EXIT_TRANSPORT
+        ckpt = out.with_suffix(".partial.jsonl")
+        assert not out.exists() and len(ckpt.read_text(encoding="utf-8").splitlines()) == 2
+        assert eval_m4_llm.main([*cfg_args, "--resume"]) == 0
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert len(payload["episodes"]) == 2 * 2 * 1 and not ckpt.exists()
+    assert all(e["status"] == "UNSOLVABLE" for e in payload["episodes"])
+    assert calls["n"] == 1 + 2 + 3 + 1 + 2  # resumed run re-asks only the 2 unfinished episodes
+
+
+def test_shard_spec_validation() -> None:
+    import argparse
+
+    from neural_core.eval_m4_llm import _shard_spec
+
+    assert _shard_spec("0/2") == (0, 2) and _shard_spec("3/4") == (3, 4)
+    for bad in ("2/2", "-1/2", "0/0", "1", "a/b"):
+        with pytest.raises(argparse.ArgumentTypeError):
+            _shard_spec(bad)
+
+
+def test_shards_partition_the_slice_and_merge_by_resume(tmp_path: Path) -> None:
+    """--shard K/N keeps unsharded indices, the shards partition the slice, and their episodes feed a
+    final --resume run that re-asks the LLM nothing."""
+    from neural_core import eval_m4_llm
+
+    def responder(body: dict[str, Any]) -> str:
+        user = body["messages"][-1]["content"]
+        return '{"choice": "UNSOLVABLE"}' if "MENU of currently legal" in user else '{"kind": "UNSOLVABLE"}'
+
+    base = [
+        "--suites", "alien", "--categories", "Tier2-Unsolvable", "--limit", "4", "--skip-neural",
+        "--skip-classical", "--model", "mock-model", "--protocols", "LLM-FreeAction", "--context-window", "off",
+    ]
+    shard_eps: list[dict[str, Any]] = []
+    with _MockOpenAIServer(responder) as srv:
+        for k in range(2):
+            out = tmp_path / f"s{k}.json"
+            argv = ["--base-url", srv.base_url, *base, "--shard", f"{k}/2", "--output-json", str(out)]
+            assert eval_m4_llm.main(argv) == 0
+            eps = json.loads(out.read_text(encoding="utf-8"))["episodes"]
+            assert sorted(e["index"] for e in eps) == [k, k + 2]  # unsharded indices
+            shard_eps += eps
+        assert sorted(e["index"] for e in shard_eps) == [0, 1, 2, 3]
+        merged = tmp_path / "merged.jsonl"
+        merged.write_text("".join(json.dumps(e) + "\n" for e in shard_eps), encoding="utf-8")
+        n_before = len(srv.requests)
+        final = tmp_path / "final.json"
+        argv = ["--base-url", srv.base_url, *base, "--checkpoint", str(merged), "--resume", "--output-json", str(final)]
+        assert eval_m4_llm.main(argv) == 0
+        assert len(srv.requests) == n_before  # every episode came from the shards
+    payload = json.loads(final.read_text(encoding="utf-8"))
+    assert len(payload["episodes"]) == 4
+    assert payload["tables"]["alien"][0]["unsolvable_claims"] == 4
+
+
+def _fake_ep(suite: str, idx: int, solver: str, kind: str, solvable: bool, status: str, certified: bool) -> dict[str, Any]:
+    passed = (status == "SOLVED" and solvable) or (status == "UNSOLVABLE" and not solvable and (certified or kind == "llm"))
+    return {
+        "suite": suite, "index": idx, "category": "Tier1" if solvable else "Tier2-Unsolvable", "family": "f",
+        "solvable": solvable, "min_oracles": 0, "solver": solver, "solver_kind": kind, "model": "m",
+        "status": status, "passed": passed, "unsolvable_claim": status == "UNSOLVABLE",
+        "claim_correct": status == "UNSOLVABLE" and not solvable, "self_certified": certified,
+        "verify": {"valid": True, "prefix_ok": True, "sound": True, "errors": []},
+        "total_cost": 1.0, "oracle_steps": 0, "errors": {"parse_errors": 0, "unknown_symbol_errors": 0,
+        "unknown_precond_violations": 0, "violated_precond_errors": 0}, "blocked_illegal": 0, "llm_calls": 0, "warnings": [], "wall_sec": 1.0,
+        "tokens": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "reasoning_tokens": 0},
+    }
+
+
+def test_report_separates_certified_proofs_from_llm_guesses(tmp_path: Path) -> None:
+    """A planner's exact unsolvability proof counts as Certified Unsolvable; a correct LLM guess only
+    as a claim (precision/F1). --rerender rebuilds the report and adds a pooled Overall table."""
+    from neural_core import eval_m4_llm
+
+    plan, llm = "Planner", "LLM-FreeAction [m, reasoning=default]"
+    eps = []
+    for suite in ("test_d3", "alien"):
+        eps += [
+            _fake_ep(suite, 0, plan, "classical", True, "SOLVED", False),
+            _fake_ep(suite, 1, plan, "classical", False, "UNSOLVABLE", True),
+            _fake_ep(suite, 0, llm, "llm", True, "UNSOLVABLE", False),  # false claim
+            _fake_ep(suite, 1, llm, "llm", False, "UNSOLVABLE", False),  # right, but only a guess
+        ]
+    cfg = {"full": False, "planner_nodes": 1, "planner_time": 1.0, "max_steps": 1, "max_retries": 1, "max_time": 1.0,
+           "json_mode": False, "reasoning_effort": None, "max_tokens": None, "max_tokens_field": "max_tokens"}
+    payload = {
+        "config": cfg, "context_windows": {}, "llm": {"base_url": "http://x"},
+        "neural": {"device": "cuda", "device_name": "Test GPU", "checkpoint": "c.pt", "param_count": 7},
+        "slices": {"test_d3": [{}, {}], "alien": [{}, {}]}, "tables": {}, "episodes": eps,
+    }
+    path = tmp_path / "r.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert eval_m4_llm.main(["--rerender", str(path)]) == 0
+    out = json.loads(path.read_text(encoding="utf-8"))
+    rows = {r["solver"]: r for r in out["tables"]["overall"]}
+    assert rows[plan]["verified_solvable"] == "2/2" and rows[plan]["certified_unsolvable"] == "2/2"
+    assert rows[plan]["unsolv_claim_precision_pct"] == 100.0 and rows[plan]["unsolv_claim_f1_pct"] == 100.0
+    assert rows[llm]["verified_solvable"] == "0/2" and rows[llm]["certified_unsolvable"] == "0/2"
+    assert (rows[llm]["unsolvable_claims_correct"], rows[llm]["unsolvable_claims"]) == (2, 4)
+    assert rows[llm]["unsolv_claim_precision_pct"] == 50.0 and rows[llm]["unsolv_claim_f1_pct"] == 66.7
+    assert rows[llm]["false_unsolvable_rate_pct"] == 100.0
+    md = path.with_suffix(".md").read_text(encoding="utf-8")
+    assert "Overall: TEST d=3 + ALIEN (4)" in md and "**Test GPU**" in md

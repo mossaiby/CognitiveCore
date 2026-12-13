@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import statistics
 import sys
 import time
@@ -188,7 +189,7 @@ def run_planner_episode(
 
 
 def llm_row_label(protocol: str, model: str, reasoning_effort: str | None = None) -> str:
-    return f"{protocol} [{model}" + (f", reasoning={reasoning_effort}" if reasoning_effort else "") + "]"
+    return f"{protocol} [{model}, reasoning={reasoning_effort or 'default'}]"
 
 
 def run_llm_row_episode(
@@ -246,6 +247,15 @@ def summarize(records: list[dict[str, Any]], solver_order: list[str]) -> list[di
         passed_solv = [r for r in solv if r["passed"]]
         t2s_ok = [r for r in by_cat["Tier2-Solvable"] if r["passed"] and r["min_oracles"] is not None]
         unsolv = by_cat["Tier2-Unsolvable"]
+        truly_unsolv = [r for r in recs if not r["solvable"]]
+        claims = [r for r in recs if r["unsolvable_claim"]]
+        true_claims = sum(1 for r in claims if not r["solvable"])
+        precision = 100.0 * true_claims / len(claims) if claims else None
+        recall = 100.0 * true_claims / len(truly_unsolv) if truly_unsolv else None
+        if precision is None or recall is None:
+            f1 = None
+        else:
+            f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
         rows.append(
             {
                 "solver": solver,
@@ -255,7 +265,18 @@ def summarize(records: list[dict[str, Any]], solver_order: list[str]) -> list[di
                 "tier2_solvable": f"{sum(r['passed'] for r in by_cat['Tier2-Solvable'])}/{len(by_cat['Tier2-Solvable'])}",
                 "tier2_unsolv_claim_correct": f"{sum(r['claim_correct'] for r in unsolv)}/{len(unsolv)}",
                 "tier2_unsolv_self_certified": f"{sum(r['self_certified'] for r in unsolv)}/{len(unsolv)}",
-                "verified_soundness_pct": round(100.0 * sum(r["verify"]["sound"] for r in recs) / n, 1),
+                # (a) solvable tasks reaching a verifier-accepted SOLVED trace
+                "verified_solvable": f"{len(passed_solv)}/{len(solv)}",
+                # (b) unsolvable tasks with a solver-produced, exactly re-certified proof (never an LLM guess)
+                "certified_unsolvable": f"{sum(r['self_certified'] for r in truly_unsolv)}/{len(truly_unsolv)}",
+                # (c) UNSOLVABLE declarations as a classifier, certified or not
+                "unsolvable_claims": len(claims),
+                "unsolvable_claims_correct": true_claims,
+                "unsolv_claim_precision_pct": None if precision is None else round(precision, 1),
+                "unsolv_claim_recall_pct": None if recall is None else round(recall, 1),
+                "unsolv_claim_f1_pct": None if f1 is None else round(f1, 1),
+                # executed steps legal and HiddenWorld-consistent (says nothing about terminal claims)
+                "legal_trace_pct": round(100.0 * sum(r["verify"]["prefix_ok"] for r in recs) / n, 1),
                 "blocked_illegal_per_ep": round(sum(r["blocked_illegal"] for r in recs) / n, 2),
                 "unknown_precond_per_ep": round(sum(r["errors"][ERR_UNKNOWN_PRE] for r in recs) / n, 2),
                 "parse_errors_per_ep": round(sum(r["errors"][ERR_PARSE] for r in recs) / n, 2),
@@ -287,18 +308,21 @@ def format_markdown(title: str, rows: list[dict[str, Any]]) -> str:
     lines = [
         f"### {title}",
         "",
-        "| Solver | Tier1 | Tier2-Solvable | Tier2-Unsolv (claim correct) | Tier2-Unsolv (self-certified) "
-        "| Verified Soundness % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep | False-Unsolvable Rate "
+        "| Solver | Tier1 | Tier2-Solvable | Verified Solvable | Certified Unsolvable "
+        "| Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate "
+        "| Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep "
         "| Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| --- |" + " ---: |" * 15,
     ]
     for r in rows:
         tok = "-" if r["kind"] != "llm" else f"{r['avg_tokens_per_ep']:.0f}"
-        fur = "-" if r["false_unsolvable_rate_pct"] is None else f"{r['false_unsolvable_rate_pct']:.1f}%"
+        pct = "{:.1f}%"
         lines.append(
-            f"| {r['solver']} | {r['tier1']} | {r['tier2_solvable']} | {r['tier2_unsolv_claim_correct']} "
-            f"| {r['tier2_unsolv_self_certified']} | {r['verified_soundness_pct']:.1f} "
-            f"| {r['blocked_illegal_per_ep']:.2f} | {r['unknown_precond_per_ep']:.2f} | {fur} "
+            f"| {r['solver']} | {r['tier1']} | {r['tier2_solvable']} | {r['verified_solvable']} "
+            f"| {r['certified_unsolvable']} | {r['unsolvable_claims_correct']}/{r['unsolvable_claims']} "
+            f"| {_f(r['unsolv_claim_precision_pct'], pct)} | {_f(r['unsolv_claim_f1_pct'], pct)} "
+            f"| {_f(r['false_unsolvable_rate_pct'], pct)} | {r['legal_trace_pct']:.1f} "
+            f"| {r['blocked_illegal_per_ep']:.2f} | {r['unknown_precond_per_ep']:.2f} "
             f"| {_f(r['excess_oracles'])} | {_f(r['avg_cost'])} | {tok} | {r['avg_wall_sec']:.2f} |"
         )
     return "\n".join(lines)
@@ -327,14 +351,18 @@ def format_llm_error_markdown(title: str, rows: list[dict[str, Any]]) -> str:
 
 
 LEGEND = """Legend:
-- *Tier2-Unsolv (claim correct)*: episode ended with an UNSOLVABLE declaration on a truly unsolvable task.
-  For LLM rows this is a **heuristic claim** (no proof); for planners it is the result of exhaustive sound search.
-- *Tier2-Unsolv (self-certified)*: the solver itself produced a symbolically verified unsolvability result
-  (exhaustive search re-certified by `verify_closed_loop_trace`). LLMs never produce certificates -> always 0.
-- *Verified Soundness %*: episodes whose every executed step passes `verify_closed_loop_trace`
-  (precondition legality + HiddenWorld consistency) **and** whose terminal SOLVED/UNSOLVABLE claim (if any) verifies.
-- *Blocked Illegal / Ep*: free-form steps refused by the kernel referee (unknown symbol/type/arity + precondition violations).
+- *Verified Solvable*: solvable tasks (Tier1 + Tier2-Solvable) ending in a SOLVED trace accepted by
+  `verify_closed_loop_trace` (every step legal under three-valued semantics, goal KNOWN-true in the HiddenWorld).
+- *Certified Unsolvable*: truly unsolvable tasks for which the **solver itself** ran an exact, exhaustive sound
+  search that `verify_unsolvability` re-certifies. An LLM UNSOLVABLE declaration is a heuristic guess, never a
+  proof, so LLM rows are always 0 here even when the guess happens to be right.
+- *Unsolv Claims (correct/made)*: every UNSOLVABLE declaration, certified or not; "correct" = the task is truly
+  unsolvable. *Unsolv Claim Precision* = correct / made; *Unsolv Claim F1* = F1 of precision and recall
+  (correct / truly unsolvable tasks). These score claims as a classifier and are **not** proofs.
 - *False-Unsolvable Rate*: UNSOLVABLE declarations on solvable tasks (Tier1 + Tier2-Solvable).
+- *Legal Trace %*: episodes whose every executed step passes `verify_closed_loop_trace` (precondition legality +
+  HiddenWorld consistency). It does not score terminal claims; see the four columns above for those.
+- *Blocked Illegal / Ep*: free-form steps refused by the kernel referee (unknown symbol/type/arity + precondition violations).
 - *Excess Oracles*: oracle calls minus the instance's minimum, over passed Tier2-Solvable episodes.
 - *Ctx-Warn Eps*: LLM episodes with a possible silent truncation: prompt_tokens >= 90% of the server
   context window, prompt+completion filling it, or finish_reason == "length".
@@ -365,7 +393,102 @@ def _build_neural_solvers(device_str: str, tau: float) -> tuple[list[BasePlanner
             name=f"MinFeat_L6 AdaptiveSearch(tau={tau:.2f},cert_only)",
         ),
     ]
-    return solvers, {"device": str(dev), "checkpoint": MINFEAT_CKPT, "param_count": meta.get("param_count")}
+    return solvers, {
+        "device": str(dev),
+        "device_name": _device_name(dev),
+        "checkpoint": MINFEAT_CKPT,
+        "param_count": meta.get("param_count"),
+    }
+
+
+def _device_name(dev: Any) -> str:
+    """Human-readable accelerator name for the report (e.g. the exact GPU model, not just "cuda")."""
+    if getattr(dev, "type", str(dev)).startswith("cuda"):
+        import torch  # lazy: only reached when the neural rows actually run
+
+        return torch.cuda.get_device_name(dev)
+    return f"CPU ({platform.processor() or platform.machine()})"
+
+
+SUITE_LABELS = {"test_d3": "TEST d=3", "alien": "ALIEN"}
+
+
+def _header_lines(payload: dict[str, Any]) -> list[str]:
+    cfg = payload["config"]
+    llm_models = sorted({e["model"] for e in payload["episodes"] if e.get("solver_kind") == "llm"})
+    lines = [
+        "## Milestone 4: Obfuscated Epistemic LLM Showdown",
+        "",
+        f"- Slice: {'FULL (26 TEST + 32 ALIEN)' if cfg['full'] else 'balanced 16 + 16'}; planners budget "
+        f"n{cfg['planner_nodes']}/{cfg['planner_time']:.0f}s; LLM closed loop max_steps={cfg['max_steps']}, "
+        f"retries/step={cfg['max_retries']}, max_time={cfg['max_time']:.0f}s, temperature=0.0, "
+        f"json_mode={cfg['json_mode']}, reasoning_effort={cfg['reasoning_effort'] or 'model default'}, "
+        f"max_tokens={cfg['max_tokens'] or 'server default'}"
+        + (f" ({cfg['max_tokens_field']})" if cfg["max_tokens"] else "")
+        + " (settings of the last run; rows merged from earlier runs keep their own, see each row's label)",
+        "- Context window (truncation telemetry): "
+        + (", ".join(f"{m}={c['tokens']} [{c['source']}]" for m, c in payload["context_windows"].items()) or "n/a"),
+        f"- LLM endpoint: {payload['llm']['base_url']}; LLM rows in this report: {', '.join(llm_models) or 'none'}",
+    ]
+    nm = payload.get("neural")
+    if nm:
+        where = nm.get("device_name") or "unrecorded device"
+        lines.append(
+            f"- MinFeat_L6 reference rows: device `{nm['device']}` = **{where}**; checkpoint "
+            f"`{nm['checkpoint']}` ({nm.get('param_count') or '?'} params). Wall times of neural/classical rows "
+            "come from that machine; LLM rows are timed on whatever machine serves the endpoint."
+        )
+    return lines + [""]
+
+
+def render_report(payload: dict[str, Any], solver_order: list[str]) -> tuple[dict[str, Any], str]:
+    """Per-suite tables, plus an Overall table (all suites pooled) when more than one suite ran."""
+    records = payload["episodes"]
+    suites = list(payload["slices"])
+    tables: dict[str, Any] = {}
+    md_parts = _header_lines(payload)
+    groups = [(s, f"{SUITE_LABELS.get(s, s)} ({len(payload['slices'][s])})") for s in suites]
+    if len(suites) > 1:
+        n_all = sum(len(payload["slices"][s]) for s in suites)
+        groups.append(("overall", f"Overall: {' + '.join(SUITE_LABELS.get(s, s) for s in suites)} ({n_all})"))
+    for key, label in groups:
+        recs = records if key == "overall" else [r for r in records if r["suite"] == key]
+        rows = summarize(recs, solver_order)
+        tables[key] = rows
+        md_parts += [format_markdown(label, rows), ""]
+        err_md = format_llm_error_markdown(label, rows)
+        if err_md:
+            md_parts += [err_md, ""]
+    md_parts.append(LEGEND)
+    return tables, "\n".join(md_parts)
+
+
+def _solver_order_of(payload: dict[str, Any]) -> list[str]:
+    order: list[str] = []
+    for rows in payload.get("tables", {}).values():
+        for r in rows:
+            if r["solver"] not in order:
+                order.append(r["solver"])
+    for e in payload["episodes"]:
+        if e["solver"] not in order:
+            order.append(e["solver"])
+    return order
+
+
+def rerender(json_path: str, md_path: str | None = None) -> int:
+    """Rebuild tables + Markdown of an existing results JSON with the current metric code (no solver runs)."""
+    path = Path(json_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["tables"], payload["markdown"] = render_report(payload, _solver_order_of(payload))
+    path.write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
+    out_md = Path(md_path) if md_path else path.with_suffix(".md")
+    out_md.write_text(payload["markdown"] + "\n", encoding="utf-8")
+    print(payload["markdown"])
+    print(f"\n[M4] Re-rendered -> {path} and {out_md}")
+    return 0
+
+
+EXIT_TRANSPORT = 3
 
 
 def _positive_int(v: str) -> int:
@@ -373,6 +496,17 @@ def _positive_int(v: str) -> int:
     if n <= 0:
         raise argparse.ArgumentTypeError("must be a positive integer")
     return n
+
+
+def _shard_spec(v: str) -> tuple[int, int]:
+    """'K/N' -> (K, N) with 0 <= K < N."""
+    try:
+        k, n = (int(x) for x in v.split("/"))
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("expected K/N, e.g. 0/2") from exc
+    if n <= 0 or not 0 <= k < n:
+        raise argparse.ArgumentTypeError("need 0 <= K < N")
+    return k, n
 
 
 def _resolve_context_window(spec: str, base_url: str, model: str, cfg: LLMConfig) -> tuple[int | None, str]:
@@ -427,6 +561,30 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         default=None,
         help='Forwarded as reasoning_effort (e.g. "none" disables thinking on Ollama/Qwen). Default: not sent.',
     )
+    p.add_argument(
+        "--checkpoint",
+        default=None,
+        help="Per-episode JSONL checkpoint (default: <output-json>.partial.jsonl). Removed after a complete run.",
+    )
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="Reuse episodes already in the checkpoint (same suite/index/solver) instead of re-running them.",
+    )
+    p.add_argument(
+        "--shard",
+        type=_shard_spec,
+        default=None,
+        metavar="K/N",
+        help="Run only instances whose suite index i satisfies i %% N == K (indices are those of the unsharded "
+        "slice, so shard checkpoints/exports stay key-compatible for a later --resume merge).",
+    )
+    p.add_argument(
+        "--keep-transport-errors",
+        action="store_true",
+        help="Record LLM episodes that hit a transport error. Default: stop the run (exit code 3) so a dropped "
+        "connection never masquerades as model failures; rerun with --resume.",
+    )
     p.add_argument("--json-mode", action="store_true", default=False, help="Send response_format=json_object.")
     p.add_argument("--protocols", default=f"{PROTOCOL_FREE},{PROTOCOL_MENU}")
     p.add_argument("--full", action="store_true", help="Run all 26 TEST + 32 ALIEN instead of the 16 + 16 slice.")
@@ -442,6 +600,12 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--device", default="auto")
     p.add_argument("--output-json", default="results/m4_llm_showdown.json")
     p.add_argument("--output-md", default=None, help="Default: <output-json stem>.md")
+    p.add_argument(
+        "--rerender",
+        default=None,
+        metavar="JSON",
+        help="Only rebuild the tables + Markdown of an existing results JSON with the current metrics; run nothing.",
+    )
     p.add_argument(
         "--merge-with",
         default=None,
@@ -476,6 +640,8 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(errors="replace")  # type: ignore[attr-defined]
     except (AttributeError, ValueError):
         pass
+    if args.rerender:
+        return rerender(args.rerender, args.output_md)
     t_start = time.perf_counter()
     suites_all = {
         "test_d3": ("TEST d=3", build_test_slice),
@@ -528,19 +694,51 @@ def main(argv: list[str] | None = None) -> int:
 
     records: list[dict[str, Any]] = []
     solver_order: list[str] = [s.name for s, _ in planners]
+    ckpt = Path(args.checkpoint) if args.checkpoint else Path(args.output_json).with_suffix(".partial.jsonl")
+    done_eps: dict[tuple[str, int, str], dict[str, Any]] = {}
+    if args.resume and ckpt.exists():
+        for line in ckpt.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                e = json.loads(line)
+                done_eps[(e["suite"], e["index"], e["solver"])] = e
+        print(f"[M4] Resume: {len(done_eps)} checkpointed episodes in {ckpt}", flush=True)
+    elif ckpt.exists():
+        ckpt.unlink()
+    ckpt.parent.mkdir(parents=True, exist_ok=True)
+
+    def _checkpoint(rec: dict[str, Any]) -> None:
+        with ckpt.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
     for suite in suites:
         insts = data[suite]
         print(f"[M4] Suite {suite}: {len(insts)} instances", flush=True)
         for idx, inst in enumerate(insts):
+            if args.shard and idx % args.shard[1] != args.shard[0]:
+                continue
             for solver, kind in planners:
-                rec = run_planner_episode(suite, idx, inst, solver, planner_budget, seeds[suite] + idx, kind)
+                prev = done_eps.get((suite, idx, solver.name))
+                rec = prev or run_planner_episode(suite, idx, inst, solver, planner_budget, seeds[suite] + idx, kind)
                 records.append(rec)
+                if prev is None:
+                    _checkpoint(rec)
             for model in models:
                 cfg = LLMConfig(**{**cfg_base.__dict__, "model": model, "context_window": ctx_windows[model][0]})
                 client = OpenAICompatClient(cfg)
                 for proto in protocols:
+                    prev = done_eps.get((suite, idx, llm_row_label(proto, model, cfg.reasoning_effort)))
+                    if prev is not None:
+                        records.append(prev)
+                        continue
                     rec = run_llm_row_episode(suite, idx, inst, client, proto, cfg, model)
+                    if rec["status"] == ST_TRANSPORT and not args.keep_transport_errors:
+                        print(
+                            f"[M4] ABORT: transport error on {suite} #{idx:02d} {rec['solver']}: {rec['transport_error']}\n"
+                            f"[M4] {len(records)} episodes are checkpointed in {ckpt}; rerun with --resume.",
+                            flush=True,
+                        )
+                        return EXIT_TRANSPORT
                     records.append(rec)
+                    _checkpoint(rec)
                     print(
                         f"  [{suite} #{idx:02d} {rec['category']:<16}] {rec['solver']}: {rec['status']} "
                         f"passed={rec['passed']} blocked={rec['blocked_illegal']} tok={rec['tokens']['total_tokens']} "
@@ -582,34 +780,7 @@ def main(argv: list[str] | None = None) -> int:
             neural_meta = prior.get("neural")
         print(f"[M4] Merged {len(keep)} prior episodes from {args.merge_with} ({', '.join(prior_order)})", flush=True)
 
-    tables: dict[str, Any] = {}
-    md_parts: list[str] = [
-        "## Milestone 4: Obfuscated Epistemic LLM Showdown",
-        "",
-        f"- Slice: {'FULL (26 TEST + 32 ALIEN)' if args.full else 'balanced 16 + 16'}; planners budget "
-        f"n{args.planner_nodes}/{args.planner_time:.0f}s; LLM closed loop max_steps={args.max_steps}, "
-        f"retries/step={args.max_retries}, max_time={args.max_time:.0f}s, temperature=0.0, json_mode={args.json_mode}, "
-        f"reasoning_effort={args.reasoning_effort or 'model default'}, max_tokens={args.max_tokens or 'server default'}"
-        + (f" ({args.max_tokens_field})" if args.max_tokens else ""),
-        "- Context window (truncation telemetry): "
-        + (", ".join(f"{m}={c[0]} [{c[1]}]" for m, c in ctx_windows.items()) or "n/a"),
-        f"- LLM endpoint: {args.base_url}; detected models: {available or 'none'}; evaluated: {models or 'none'}",
-        "",
-    ]
-    for suite in suites:
-        recs = [r for r in records if r["suite"] == suite]
-        rows = summarize(recs, solver_order)
-        tables[suite] = rows
-        label = f"{suites_all[suite][0]} ({len(data[suite])})"
-        md_parts += [format_markdown(label, rows), ""]
-        err_md = format_llm_error_markdown(label, rows)
-        if err_md:
-            md_parts += [err_md, ""]
-    md_parts.append(LEGEND)
-    markdown = "\n".join(md_parts)
-    print("\n" + markdown)
-
-    payload = {
+    payload: dict[str, Any] = {
         "milestone": "M4",
         "wall_sec": round(time.perf_counter() - t_start, 2),
         "config": {k: v for k, v in vars(args).items()},
@@ -620,16 +791,21 @@ def main(argv: list[str] | None = None) -> int:
             s: [{"index": i, "category": _category(x), "family": _family(x), "seed": x.seed} for i, x in enumerate(data[s])]
             for s in suites
         },
-        "tables": tables,
-        "markdown": markdown,
+        "tables": {},
+        "markdown": "",
         "episodes": records,
     }
+    payload["tables"], markdown = render_report(payload, solver_order)
+    payload["markdown"] = markdown
+    print("\n" + markdown)
+
     out = Path(args.output_json)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
     md_path = Path(args.output_md) if args.output_md else out.with_suffix(".md")
     md_path.write_text(markdown + "\n", encoding="utf-8")
     print(f"\n[M4] Exported -> {out} and {md_path} ({payload['wall_sec']}s)")
+    ckpt.unlink(missing_ok=True)  # the full export now supersedes the per-episode checkpoint
     return 0
 
 
