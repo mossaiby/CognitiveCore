@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 results/*.partial.jsonl
+results/m5a_part_*

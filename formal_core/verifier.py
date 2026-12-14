@@ -3,9 +3,16 @@
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from itertools import product
+from typing import Any
+
+from formal_core.certificates import (
+    UnsolvabilityCertificate,
+    certificate_covers_instance,
+    verify_certificate,
+)
 
 from formal_core.kernel import (
     ContingentPolicyNode,
@@ -504,8 +511,21 @@ def verify_closed_loop_trace(
     trace: ExecutionTrace,
     hidden_world: HiddenWorld | None = None,
     max_unsolvable_states: int = 200_000,
+    certificate: UnsolvabilityCertificate | Mapping[str, Any] | None = None,
+    search_unsolvability: bool = True,
 ) -> VerificationResult:
-    """Independently certify a closed-loop execution trace against problem & optional HiddenWorld."""
+    """Independently certify a closed-loop execution trace against problem & optional HiddenWorld.
+
+    For an UNSOLVABLE trace, a standalone `certificate` (see `formal_core.certificates`)
+    may be supplied. It is checked without search against the trace's final state and
+    adds the check ``STANDALONE_CERTIFICATE_<kind>``; an invalid certificate makes the
+    whole verification fail. When the certificate is a FactClosure or WeakInductiveSet
+    and the trace contains no ACTION step, it also proves the instance unsolvable in
+    every world consistent with the observations (check
+    ``CERTIFICATE_COVERS_INSTANCE``), because knowledge only grows along such a prefix.
+    `search_unsolvability=False` skips the search-based re-verification of the
+    instance, so only the certificate is trusted.
+    """
     gp = ground_problem(problem)
     errors: list[str] = []
     checks: list[str] = []
@@ -712,6 +732,31 @@ def verify_closed_loop_trace(
             ]
             errors.append(f"Trace claimed SOLVED, but goal unmet: {', '.join(unmet)}")
         elif trace.status == "UNSOLVABLE":
+            if certificate is not None:
+                cert_check = verify_certificate(certificate, gp, root_state=curr_state)
+                if not cert_check.valid:
+                    errors.extend(f"Certificate rejected: {e}" for e in cert_check.errors)
+                    return VerificationResult(
+                        valid=False,
+                        errors=tuple(errors),
+                        checks_passed=tuple(checks),
+                        total_cost=computed_cost,
+                        step_count=len(trace.steps),
+                        final_state=curr_state,
+                    )
+                checks.append(f"STANDALONE_CERTIFICATE_{cert_check.kind.upper()}")
+                if certificate_covers_instance(trace, cert_check.kind):
+                    checks.append("CERTIFICATE_COVERS_INSTANCE")
+                if not search_unsolvability:
+                    return VerificationResult(
+                        valid=True,
+                        errors=(),
+                        checks_passed=tuple(checks),
+                        total_cost=computed_cost,
+                        step_count=len(trace.steps),
+                        final_state=curr_state,
+                        certificate=f"STANDALONE_{cert_check.kind.upper()}",
+                    )
             # Verify unsolvability from BOTH initial state (so solver didn't hit an avoidable trap)
             # and final state.
             unsolv_init = verify_unsolvability(

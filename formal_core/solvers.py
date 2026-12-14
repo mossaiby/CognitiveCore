@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import heapq
 import math
 import random
@@ -13,6 +14,11 @@ from enum import Enum
 from itertools import product
 from typing import Any, Literal
 
+from formal_core.certificates import (
+    CertificateBudget,
+    UnsolvabilityCertificate,
+    extract_unsolvability_certificate,
+)
 from formal_core.heuristics import EpistemicHeuristic, HAddHeuristic, HMaxHeuristic
 from formal_core.kernel import (
     ContingentPolicyNode,
@@ -120,12 +126,16 @@ class ClosedLoopResult:
     nodes_generated: int
     elapsed_sec: float
     seed: int
+    certificate: UnsolvabilityCertificate | None = None
+    certificate_emit_ms: float | None = None
 
     def to_dict(self, atoms: tuple[Atom, ...], include_timing: bool = False) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "solver_name": self.solver_name,
             "status": self.status.value,
             "total_cost": self.total_cost,
+            "certificate_kind": None if self.certificate is None else self.certificate.kind,
+            "certificate_size": None if self.certificate is None else self.certificate.size(),
             "action_steps": self.action_steps,
             "oracle_steps": self.oracle_steps,
             "replans": self.replans,
@@ -1111,7 +1121,17 @@ class ContingentClosedLoopRunner:
         planner: BasePlanner | ContingentPolicySolver,
         budget: SolverBudget | None = None,
         seed: int = 0,
+        certify_unsolvable: bool = False,
+        certificate_budget: CertificateBudget | None = None,
     ) -> ClosedLoopResult:
+        """Run `planner` closed-loop against `hidden_world`.
+
+        With `certify_unsolvable=True`, an UNSOLVABLE outcome is followed by
+        `attach_unsolvability_certificate`: a standalone certificate rooted at the final
+        observed state is extracted (outside the solver's own time budget) and stored
+        on the result, or left as None when none can be found within
+        `certificate_budget`.
+        """
         gp = ground_problem(problem)
         if not hidden_world.is_consistent_with(gp.initial_state):
             raise ValueError("HiddenWorld is inconsistent with Problem initial epistemic state.")
@@ -1120,8 +1140,12 @@ class ContingentClosedLoopRunner:
         t0 = time.perf_counter()
 
         if isinstance(planner, ContingentPolicySolver):
-            return self._run_policy(gp, hidden_world, planner, b, seed, t0)
-        return self._run_online_replan(gp, hidden_world, planner, b, seed, t0)
+            result = self._run_policy(gp, hidden_world, planner, b, seed, t0)
+        else:
+            result = self._run_online_replan(gp, hidden_world, planner, b, seed, t0)
+        if certify_unsolvable and result.status is SolverStatus.UNSOLVABLE:
+            result = attach_unsolvability_certificate(gp, result, certificate_budget)
+        return result
 
     def _run_policy(
         self,
@@ -1398,3 +1422,26 @@ class ContingentClosedLoopRunner:
             elapsed_sec=time.perf_counter() - t0,
             seed=seed,
         )
+
+
+def attach_unsolvability_certificate(
+    gp: GroundProblem,
+    result: ClosedLoopResult,
+    budget: CertificateBudget | None = None,
+) -> ClosedLoopResult:
+    """Return `result` with a certificate for its final state's unsolvability attached.
+
+    Tries a weak certificate first (FactClosure or WeakInductiveSet: no plan under any
+    world consistent with the final state), then a ContingentInductiveSet (no strong
+    policy). The extraction time is recorded in `certificate_emit_ms`.
+    """
+    t0 = time.perf_counter()
+    root = result.trace.final_state
+    cert = extract_unsolvability_certificate(gp, root, mode="weak", budget=budget)
+    if cert is None:
+        cert = extract_unsolvability_certificate(gp, root, mode="contingent", budget=budget)
+    return dataclasses.replace(
+        result,
+        certificate=cert,
+        certificate_emit_ms=(time.perf_counter() - t0) * 1000.0,
+    )
