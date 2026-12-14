@@ -1,0 +1,2322 @@
+{
+ "milestone": "M4",
+ "wall_sec": 7776.36,
+ "config": {
+  "base_url": "http://localhost:11434/v1",
+  "model": [
+   "qwen4:35b-a3b"
+  ],
+  "api_key_env": "OPENAI_API_KEY",
+  "max_steps": 60,
+  "max_retries": 3,
+  "max_time": 1800.0,
+  "max_tokens": 16384,
+  "history_mode": "markovian",
+  "max_tokens_field": "max_tokens",
+  "context_window": "auto",
+  "request_timeout": 1800.0,
+  "reasoning_effort": null,
+  "checkpoint": "results/m5c_markovian_35b.partial.jsonl",
+  "resume": true,
+  "shard": null,
+  "keep_transport_errors": false,
+  "json_mode": false,
+  "protocols": "LLM-ShieldedMenu",
+  "full": false,
+  "suites": "test_d3",
+  "limit": null,
+  "categories": "Tier1,Tier2-Solvable,Tier2-Unsolvable",
+  "skip_classical": true,
+  "skip_neural": true,
+  "skip_llm": false,
+  "planner_nodes": 5000,
+  "planner_time": 10.0,
+  "tau": 0.5,
+  "device": "auto",
+  "output_json": "results/m5c_markovian_35b.json",
+  "output_md": null,
+  "rerender": null,
+  "merge_with": null
+ },
+ "context_windows": {
+  "qwen4:35b-a3b": {
+   "tokens": 32768,
+   "source": "ollama /api/ps"
+  }
+ },
+ "llm": {
+  "base_url": "http://localhost:11434/v1",
+  "available_models": [
+   "qwen3.5:4b",
+   "qwen4:35b-a3b",
+   "qwen3.8:27b"
+  ],
+  "evaluated_models": [
+   "qwen4:35b-a3b"
+  ],
+  "protocols": [
+   "LLM-ShieldedMenu"
+  ]
+ },
+ "neural": null,
+ "slices": {
+  "test_d3": [
+   {
+    "index": 0,
+    "category": "Tier1",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42000
+   },
+   {
+    "index": 1,
+    "category": "Tier1",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42001
+   },
+   {
+    "index": 2,
+    "category": "Tier1",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42002
+   },
+   {
+    "index": 3,
+    "category": "Tier1",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42003
+   },
+   {
+    "index": 4,
+    "category": "Tier2-Solvable",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42100
+   },
+   {
+    "index": 5,
+    "category": "Tier2-Solvable",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42102
+   },
+   {
+    "index": 6,
+    "category": "Tier2-Solvable",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42104
+   },
+   {
+    "index": 7,
+    "category": "Tier2-Solvable",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42106
+   },
+   {
+    "index": 8,
+    "category": "Tier2-Solvable",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42101
+   },
+   {
+    "index": 9,
+    "category": "Tier2-Solvable",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42103
+   },
+   {
+    "index": 10,
+    "category": "Tier2-Solvable",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42105
+   },
+   {
+    "index": 11,
+    "category": "Tier2-Solvable",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42107
+   },
+   {
+    "index": 12,
+    "category": "Tier2-Unsolvable",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42200
+   },
+   {
+    "index": 13,
+    "category": "Tier2-Unsolvable",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42201
+   },
+   {
+    "index": 14,
+    "category": "Tier2-Unsolvable",
+    "family": "test_f0_ARCH_CONTINGENCY_GATE",
+    "seed": 42202
+   },
+   {
+    "index": 15,
+    "category": "Tier2-Unsolvable",
+    "family": "test_f1_ARCH_COUPLED_PAIR",
+    "seed": 42203
+   }
+  ]
+ },
+ "tables": {
+  "test_d3": [
+   {
+    "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+    "kind": "llm",
+    "episodes": 16,
+    "tier1": "0/4",
+    "tier2_solvable": "0/8",
+    "tier2_unsolv_claim_correct": "4/4",
+    "tier2_unsolv_self_certified": "0/4",
+    "verified_solvable": "0/12",
+    "certified_unsolvable": "0/4",
+    "search_certified_unsolvable": "0/4",
+    "certificate_kinds": {},
+    "unsolvable_claims": 9,
+    "unsolvable_claims_correct": 4,
+    "unsolv_claim_precision_pct": 44.4,
+    "unsolv_claim_recall_pct": 100.0,
+    "unsolv_claim_f1_pct": 61.5,
+    "legal_trace_pct": 100.0,
+    "blocked_illegal_per_ep": 0.0,
+    "unknown_precond_per_ep": 0.0,
+    "parse_errors_per_ep": 2.38,
+    "unknown_symbol_per_ep": 0.0,
+    "violated_precond_per_ep": 0.0,
+    "false_unsolvable_rate_pct": 41.7,
+    "excess_oracles": null,
+    "avg_cost": null,
+    "avg_tokens_per_ep": 54893,
+    "avg_reasoning_tokens_per_ep": 0,
+    "avg_llm_calls_per_ep": 3.62,
+    "context_warning_eps": 10,
+    "avg_wall_sec": 484.048,
+    "statuses": {
+     "RETRIES_EXHAUSTED": 7,
+     "UNSOLVABLE": 9
+    }
+   }
+  ]
+ },
+ "markdown": "## Milestone 4: Obfuscated Epistemic LLM Showdown\n\n- Slice: balanced 16 + 16; planners budget n5000/10s; LLM closed loop max_steps=60, retries/step=3, max_time=1800s, temperature=0.0, json_mode=False, reasoning_effort=model default, max_tokens=16384 (max_tokens) (settings of the last run; rows merged from earlier runs keep their own, see each row's label)\n- Context window (truncation telemetry): qwen4:35b-a3b=32768 [ollama /api/ps]\n- LLM endpoint: http://localhost:11434/v1; LLM rows in this report: qwen4:35b-a3b\n\n### TEST d=3 (16)\n\n| Solver | Tier1 | Tier2-Solvable | Verified Solvable (x/12) | Certified Unsolvable (x/4, standalone search-free proof) | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Violations / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian] | 0/4 | 0/8 | 0/12 | 0/4 | 4/9 | 44.4% | 61.5% | 41.7% | 100.0 | 0.00 | 0.00 | - | - | 54893 | 484.05 |\n\n### TEST d=3 (16): LLM referee error breakdown (per episode)\n\n| Solver | Parse | Unknown Symbol | UNKNOWN-Precond | Violated Precond | LLM Calls / Ep | Reasoning Tok / Ep | Ctx-Warn Eps | Statuses |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |\n| LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian] | 2.38 | 0.00 | 0.00 | 0.00 | 3.62 | 0 | 10 | RETRIES_EXHAUSTED=7, UNSOLVABLE=9 |\n\nLegend:\n- *Verified Solvable*: solvable tasks (Tier1 + Tier2-Solvable) ending in a SOLVED trace accepted by\n  `verify_closed_loop_trace` (every step legal under three-valued semantics, goal KNOWN-true in the HiddenWorld).\n- *Certified Unsolvable*: truly unsolvable tasks where the solver's UNSOLVABLE claim (i) is re-certified by\n  `verify_unsolvability` and (ii) carries a standalone certificate (`formal_core.certificates`: FactClosure,\n  WeakInductiveSet or ContingentInductiveSet) for the solver's final state that `verify_certificate` accepts\n  with zero search. An LLM UNSOLVABLE declaration is a heuristic guess, never a proof, so LLM rows are always\n  0 here even when the guess happens to be right. Certificates of runs made before M5A were attached post hoc\n  by replaying the recorded trace in the kernel (see the certificate summary).\n- *Unsolv Claims (correct/made)*: every UNSOLVABLE declaration, certified or not; \"correct\" = the task is truly\n  unsolvable. *Unsolv Claim Precision* = correct / made; *Unsolv Claim F1* = F1 of precision and recall\n  (correct / truly unsolvable tasks). These score claims as a classifier and are **not** proofs.\n- *False-Unsolvable Rate*: UNSOLVABLE declarations on solvable tasks (Tier1 + Tier2-Solvable).\n- *Legal Trace %*: episodes whose every executed step passes `verify_closed_loop_trace` (precondition legality +\n  HiddenWorld consistency). It does not score terminal claims; see the four columns above for those.\n- *Blocked Illegal / Ep*: free-form steps refused by the kernel referee (unknown symbol/type/arity + precondition violations).\n- *Excess Oracles*: oracle calls minus the instance's minimum, over passed Tier2-Solvable episodes.\n- *Ctx-Warn Eps*: LLM episodes with a possible silent truncation: prompt_tokens >= 90% of the server\n  context window, prompt+completion filling it, or finish_reason == \"length\".\n- *Avg Cost*: mean total cost over passed solvable episodes.",
+ "episodes": [
+  {
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 4,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 7906,
+    "completion_tokens": 65536,
+    "total_tokens": 73442,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 4,
+   "wall_sec": 640.0201,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 1930,
+      "completion_tokens": 16384,
+      "total_tokens": 18314,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 178.017,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 1971,
+      "completion_tokens": 16384,
+      "total_tokens": 18355,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 158.548,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 1992,
+      "completion_tokens": 16384,
+      "total_tokens": 18376,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 145.714,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2013,
+      "completion_tokens": 16384,
+      "total_tokens": 18397,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 157.738,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 1,
+   "category": "Tier1",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": false,
+   "unsolvable_claim": true,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": false,
+    "errors": [
+     "Unsolvability disproved: found a valid closed-loop trace to goal."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 3,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 7650,
+    "completion_tokens": 50368,
+    "total_tokens": 58018,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 1,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 3,
+   "wall_sec": 530.2762,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 1866,
+      "completion_tokens": 16384,
+      "total_tokens": 18250,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 175.154,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 1907,
+      "completion_tokens": 16384,
+      "total_tokens": 18291,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 162.704,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 1928,
+      "completion_tokens": 16384,
+      "total_tokens": 18312,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 180.293,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1949,
+      "completion_tokens": 1216,
+      "total_tokens": 3165,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.122,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 2,
+   "category": "Tier1",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": false,
+   "unsolvable_claim": true,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": false,
+    "errors": [
+     "Unsolvability disproved: found a valid closed-loop trace to goal."
+    ]
+   },
+   "total_cost": 1,
+   "oracle_steps": 0,
+   "steps": 1,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 3962,
+    "completion_tokens": 18159,
+    "total_tokens": 22121,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 2,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 1,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 167.5504,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "A0(O3,O12)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": 0}",
+     "parsed": {
+      "choice": 0
+     },
+     "usage": {
+      "prompt_tokens": 1998,
+      "completion_tokens": 6331,
+      "total_tokens": 8329,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 56.873,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A0(O3, O12)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1964,
+      "completion_tokens": 11828,
+      "total_tokens": 13792,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 110.676,
+     "finish_reason": "stop",
+     "menu_size": 2,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 3,
+   "category": "Tier1",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": false,
+   "unsolvable_claim": true,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": false,
+    "errors": [
+     "Unsolvability disproved: found a valid closed-loop trace to goal."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 1897,
+    "completion_tokens": 2588,
+    "total_tokens": 4485,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 1,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 1,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 27.3582,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1897,
+      "completion_tokens": 2588,
+      "total_tokens": 4485,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 27.358,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 4,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 9030,
+    "completion_tokens": 65536,
+    "total_tokens": 74566,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 4,
+   "wall_sec": 670.1311,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2211,
+      "completion_tokens": 16384,
+      "total_tokens": 18595,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 167.042,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2252,
+      "completion_tokens": 16384,
+      "total_tokens": 18636,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 181.31,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2273,
+      "completion_tokens": 16384,
+      "total_tokens": 18657,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 161.861,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2294,
+      "completion_tokens": 16384,
+      "total_tokens": 18678,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 159.915,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": false,
+   "unsolvable_claim": true,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": false,
+    "errors": [
+     "Unsolvability disproved: found a valid closed-loop trace to goal."
+    ]
+   },
+   "total_cost": 1,
+   "oracle_steps": 0,
+   "steps": 1,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 4282,
+    "completion_tokens": 9289,
+    "total_tokens": 13571,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 2,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 1,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 90.0496,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "A7(O7,O8)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": 2}",
+     "parsed": {
+      "choice": 2
+     },
+     "usage": {
+      "prompt_tokens": 2172,
+      "completion_tokens": 8113,
+      "total_tokens": 10285,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 77.733,
+     "finish_reason": "stop",
+     "menu_size": 5,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A7(O7, O8)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 2110,
+      "completion_tokens": 1176,
+      "total_tokens": 3286,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.316,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 4,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 8994,
+    "completion_tokens": 65536,
+    "total_tokens": 74530,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 4,
+   "wall_sec": 627.5014,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2202,
+      "completion_tokens": 16384,
+      "total_tokens": 18586,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 159.172,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2243,
+      "completion_tokens": 16384,
+      "total_tokens": 18627,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 155.335,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2264,
+      "completion_tokens": 16384,
+      "total_tokens": 18648,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 153.454,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2285,
+      "completion_tokens": 16384,
+      "total_tokens": 18669,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 159.539,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": false,
+   "unsolvable_claim": true,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": false,
+    "errors": [
+     "Unsolvability disproved: found a valid closed-loop trace to goal."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 3,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 8810,
+    "completion_tokens": 50224,
+    "total_tokens": 59034,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 1,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 3,
+   "wall_sec": 511.4232,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2156,
+      "completion_tokens": 16384,
+      "total_tokens": 18540,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 168.178,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2197,
+      "completion_tokens": 16384,
+      "total_tokens": 18581,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 163.339,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2218,
+      "completion_tokens": 16384,
+      "total_tokens": 18602,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 167.71,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 2239,
+      "completion_tokens": 1072,
+      "total_tokens": 3311,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.194,
+     "finish_reason": "stop",
+     "menu_size": 5,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 4,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 8266,
+    "completion_tokens": 65536,
+    "total_tokens": 73802,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 4,
+   "wall_sec": 702.8166,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2020,
+      "completion_tokens": 16384,
+      "total_tokens": 18404,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 183.908,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2061,
+      "completion_tokens": 16384,
+      "total_tokens": 18445,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 167.316,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2082,
+      "completion_tokens": 16384,
+      "total_tokens": 18466,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 175.543,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2103,
+      "completion_tokens": 16384,
+      "total_tokens": 18487,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 176.047,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 2,
+   "oracle_steps": 0,
+   "steps": 2,
+   "errors": {
+    "parse_errors": 6,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 5,
+   "tokens": {
+    "prompt_tokens": 16642,
+    "completion_tokens": 122748,
+    "total_tokens": 139390,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 8,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 6,
+   "wall_sec": 1292.1207,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "A1(O4,O2)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ACTION",
+     "op": "A3(O11,O0)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2026,
+      "completion_tokens": 16384,
+      "total_tokens": 18410,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 167.085,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2067,
+      "completion_tokens": 16384,
+      "total_tokens": 18451,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 173.006,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "{\"choice\": 0}",
+     "parsed": {
+      "choice": 0
+     },
+     "usage": {
+      "prompt_tokens": 2088,
+      "completion_tokens": 13330,
+      "total_tokens": 15418,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 149.203,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A1(O4, O2)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"choice\": 0}",
+     "parsed": {
+      "choice": 0
+     },
+     "usage": {
+      "prompt_tokens": 1963,
+      "completion_tokens": 11114,
+      "total_tokens": 13077,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 119.72,
+     "finish_reason": "stop",
+     "menu_size": 1,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A3(O11, O0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2078,
+      "completion_tokens": 16384,
+      "total_tokens": 18462,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 173.799,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 4,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 2,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2119,
+      "completion_tokens": 16384,
+      "total_tokens": 18503,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 162.959,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 4,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 2,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2140,
+      "completion_tokens": 16384,
+      "total_tokens": 18524,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 169.156,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 4,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 2,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2161,
+      "completion_tokens": 16384,
+      "total_tokens": 18545,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 177.189,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 4,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 1,
+   "oracle_steps": 0,
+   "steps": 1,
+   "errors": {
+    "parse_errors": 4,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 11131,
+    "completion_tokens": 72290,
+    "total_tokens": 83421,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 5,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 4,
+   "wall_sec": 727.6794,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "A11(O0,O7)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": 1}",
+     "parsed": {
+      "choice": 1
+     },
+     "usage": {
+      "prompt_tokens": 2093,
+      "completion_tokens": 6754,
+      "total_tokens": 8847,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 62.885,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A11(O0, O7)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2213,
+      "completion_tokens": 16384,
+      "total_tokens": 18597,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 169.244,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 6,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 1,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2254,
+      "completion_tokens": 16384,
+      "total_tokens": 18638,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 172.932,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 6,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 1,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2275,
+      "completion_tokens": 16384,
+      "total_tokens": 18659,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 156.822,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 6,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 1,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2296,
+      "completion_tokens": 16384,
+      "total_tokens": 18680,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 165.793,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 6,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "RETRIES_EXHAUSTED",
+   "passed": false,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": false,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": [
+     "Trace terminated with non-certified status 'RETRIES_EXHAUSTED' (prefix steps verified sound)."
+    ]
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 4,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 3,
+   "tokens": {
+    "prompt_tokens": 8270,
+    "completion_tokens": 65536,
+    "total_tokens": 73806,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 4,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 4,
+   "wall_sec": 665.4365,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2021,
+      "completion_tokens": 16384,
+      "total_tokens": 18405,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 170.46,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2062,
+      "completion_tokens": 16384,
+      "total_tokens": 18446,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 161.557,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2083,
+      "completion_tokens": 16384,
+      "total_tokens": 18467,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 166.717,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 3,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2104,
+      "completion_tokens": 16384,
+      "total_tokens": 18488,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 166.701,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 3,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 1,
+   "oracle_steps": 1,
+   "steps": 1,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 4346,
+    "completion_tokens": 11023,
+    "total_tokens": 15369,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 2,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 108.9555,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ORACLE",
+     "op": "Q1(O8,O1)",
+     "cost": 1,
+     "obs": {
+      "P3(O8)": "FALSE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": 4}",
+     "parsed": {
+      "choice": 4
+     },
+     "usage": {
+      "prompt_tokens": 2168,
+      "completion_tokens": 5824,
+      "total_tokens": 7992,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 56.538,
+     "finish_reason": "stop",
+     "menu_size": 5,
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE Q1(O8, O1)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 2178,
+      "completion_tokens": 5199,
+      "total_tokens": 7377,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 52.416,
+     "finish_reason": "stop",
+     "menu_size": 5,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 0,
+   "oracle_steps": 0,
+   "steps": 0,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 2013,
+    "completion_tokens": 4780,
+    "total_tokens": 6793,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 1,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 50.0256,
+   "trace": [],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 2013,
+      "completion_tokens": 4780,
+      "total_tokens": 6793,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 50.025,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 3,
+   "oracle_steps": 2,
+   "steps": 3,
+   "errors": {
+    "parse_errors": 2,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 2,
+   "tokens": {
+    "prompt_tokens": 12377,
+    "completion_tokens": 62366,
+    "total_tokens": 74743,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 6,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [
+    "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+   ],
+   "context_warning_calls": 2,
+   "wall_sec": 633.0512,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ORACLE",
+     "op": "Q1(O11,O2)",
+     "cost": 1,
+     "obs": {
+      "P7(O11)": "FALSE"
+     }
+    },
+    {
+     "i": 1,
+     "kind": "ACTION",
+     "op": "A8(O11,O2)",
+     "cost": 1
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "Q0(O11,O2)",
+     "cost": 1,
+     "obs": {
+      "P16(O2)": "FALSE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2022,
+      "completion_tokens": 16384,
+      "total_tokens": 18406,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 179.883,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 1,
+     "raw": "",
+     "parsed": null,
+     "usage": {
+      "prompt_tokens": 2063,
+      "completion_tokens": 16384,
+      "total_tokens": 18447,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 161.124,
+     "finish_reason": "length",
+     "warnings": [
+      "FINISH_REASON_LENGTH: completion stopped by token limit (max_tokens=16384)"
+     ],
+     "menu_size": 5,
+     "verdict": "parse_errors",
+     "referee": "No valid JSON object found. Reply with exactly one JSON object like {\"choice\": 0}."
+    },
+    {
+     "step": 0,
+     "attempt": 2,
+     "raw": "{\"choice\": 4}",
+     "parsed": {
+      "choice": 4
+     },
+     "usage": {
+      "prompt_tokens": 2084,
+      "completion_tokens": 10502,
+      "total_tokens": 12586,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 108.834,
+     "finish_reason": "stop",
+     "menu_size": 5,
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE Q1(O11, O2)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"choice\": 2}",
+     "parsed": {
+      "choice": 2
+     },
+     "usage": {
+      "prompt_tokens": 2033,
+      "completion_tokens": 8164,
+      "total_tokens": 10197,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 77.562,
+     "finish_reason": "stop",
+     "menu_size": 5,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A8(O11, O2)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"choice\": 4}",
+     "parsed": {
+      "choice": 4
+     },
+     "usage": {
+      "prompt_tokens": 2080,
+      "completion_tokens": 5155,
+      "total_tokens": 7235,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 49.114,
+     "finish_reason": "stop",
+     "menu_size": 6,
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE Q0(O11, O2)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 2095,
+      "completion_tokens": 5777,
+      "total_tokens": 7872,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 56.531,
+     "finish_reason": "stop",
+     "menu_size": 6,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "solver_kind": "llm",
+   "protocol": "LLM-ShieldedMenu",
+   "model": "qwen4:35b-a3b",
+   "history_mode": "markovian",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 2,
+   "oracle_steps": 1,
+   "steps": 2,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 6307,
+    "completion_tokens": 24890,
+    "total_tokens": 31197,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 3,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 300.3754,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "A9(O9,O6)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "Q0(O2,O5,O6)",
+     "cost": 1,
+     "obs": {
+      "P6(O5)": "FALSE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"choice\": 2}",
+     "parsed": {
+      "choice": 2
+     },
+     "usage": {
+      "prompt_tokens": 2023,
+      "completion_tokens": 6035,
+      "total_tokens": 8058,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 60.202,
+     "finish_reason": "stop",
+     "menu_size": 3,
+     "verdict": "ACCEPTED",
+     "decision": "ACTION A9(O9, O6)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"choice\": 5}",
+     "parsed": {
+      "choice": 5
+     },
+     "usage": {
+      "prompt_tokens": 2134,
+      "completion_tokens": 8908,
+      "total_tokens": 11042,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 88.29,
+     "finish_reason": "stop",
+     "menu_size": 6,
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE Q0(O2, O5, O6)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"choice\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "choice": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 2150,
+      "completion_tokens": 9947,
+      "total_tokens": 12097,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 151.879,
+     "finish_reason": "stop",
+     "menu_size": 6,
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  }
+ ]
+}

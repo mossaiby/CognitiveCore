@@ -1,0 +1,477 @@
+{
+ "milestone": "M5C",
+ "suite": "test_d3",
+ "solvers": {
+  "chat": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+  "markovian": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]"
+ },
+ "rows": {
+  "chat": {
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "kind": "llm",
+   "episodes": 16,
+   "tier1": "0/4",
+   "tier2_solvable": "0/8",
+   "tier2_unsolv_claim_correct": "4/4",
+   "tier2_unsolv_self_certified": "0/4",
+   "verified_solvable": "0/12",
+   "certified_unsolvable": "0/4",
+   "search_certified_unsolvable": "0/4",
+   "certificate_kinds": {},
+   "unsolvable_claims": 8,
+   "unsolvable_claims_correct": 4,
+   "unsolv_claim_precision_pct": 50.0,
+   "unsolv_claim_recall_pct": 100.0,
+   "unsolv_claim_f1_pct": 66.7,
+   "legal_trace_pct": 100.0,
+   "blocked_illegal_per_ep": 0.0,
+   "unknown_precond_per_ep": 0.0,
+   "parse_errors_per_ep": 3.12,
+   "unknown_symbol_per_ep": 0.0,
+   "violated_precond_per_ep": 0.0,
+   "false_unsolvable_rate_pct": 33.3,
+   "excess_oracles": null,
+   "avg_cost": null,
+   "avg_tokens_per_ep": 75672.5,
+   "avg_reasoning_tokens_per_ep": 0,
+   "avg_llm_calls_per_ep": 4.88,
+   "context_warning_eps": 11,
+   "avg_wall_sec": 864.852,
+   "statuses": {
+    "RETRIES_EXHAUSTED": 8,
+    "UNSOLVABLE": 8
+   }
+  },
+  "markovian": {
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "kind": "llm",
+   "episodes": 16,
+   "tier1": "0/4",
+   "tier2_solvable": "0/8",
+   "tier2_unsolv_claim_correct": "4/4",
+   "tier2_unsolv_self_certified": "0/4",
+   "verified_solvable": "0/12",
+   "certified_unsolvable": "0/4",
+   "search_certified_unsolvable": "0/4",
+   "certificate_kinds": {},
+   "unsolvable_claims": 9,
+   "unsolvable_claims_correct": 4,
+   "unsolv_claim_precision_pct": 44.4,
+   "unsolv_claim_recall_pct": 100.0,
+   "unsolv_claim_f1_pct": 61.5,
+   "legal_trace_pct": 100.0,
+   "blocked_illegal_per_ep": 0.0,
+   "unknown_precond_per_ep": 0.0,
+   "parse_errors_per_ep": 2.38,
+   "unknown_symbol_per_ep": 0.0,
+   "violated_precond_per_ep": 0.0,
+   "false_unsolvable_rate_pct": 41.7,
+   "excess_oracles": null,
+   "avg_cost": null,
+   "avg_tokens_per_ep": 54893,
+   "avg_reasoning_tokens_per_ep": 0,
+   "avg_llm_calls_per_ep": 3.62,
+   "context_warning_eps": 10,
+   "avg_wall_sec": 484.048,
+   "statuses": {
+    "RETRIES_EXHAUSTED": 7,
+    "UNSOLVABLE": 9
+   }
+  }
+ },
+ "tokens": {
+  "chat": {
+   "llm_calls": 78,
+   "prompt_tokens_per_call": 2171.6666666666665,
+   "completion_tokens_per_call": 13350.897435897436,
+   "length_stop_episodes": 11,
+   "warned_calls": 50
+  },
+  "markovian": {
+   "llm_calls": 58,
+   "prompt_tokens_per_call": 2101.4310344827586,
+   "completion_tokens_per_call": 13041.465517241379,
+   "length_stop_episodes": 10,
+   "warned_calls": 38
+  }
+ },
+ "pairs": [
+  {
+   "index": 0,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier1",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 1,
+    "prompt_tokens": 1950,
+    "completion_tokens": 1038,
+    "length_stop": false,
+    "wall_sec": 30.3833
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 7906,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 640.0201
+   }
+  },
+  {
+   "index": 1,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier1",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 7810,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 1163.9536
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 7650,
+    "completion_tokens": 50368,
+    "length_stop": true,
+    "wall_sec": 530.2762
+   }
+  },
+  {
+   "index": 2,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier1",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 8262,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 959.3154
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 2,
+    "prompt_tokens": 3962,
+    "completion_tokens": 18159,
+    "length_stop": false,
+    "wall_sec": 167.5504
+   }
+  },
+  {
+   "index": 3,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier1",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 7934,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 1028.0333
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 1,
+    "prompt_tokens": 1897,
+    "completion_tokens": 2588,
+    "length_stop": false,
+    "wall_sec": 27.3582
+   }
+  },
+  {
+   "index": 4,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 5,
+    "prompt_tokens": 11534,
+    "completion_tokens": 66018,
+    "length_stop": true,
+    "wall_sec": 1000.639
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 9030,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 670.1311
+   }
+  },
+  {
+   "index": 5,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 5,
+    "prompt_tokens": 10913,
+    "completion_tokens": 73958,
+    "length_stop": true,
+    "wall_sec": 1056.4258
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 2,
+    "prompt_tokens": 4282,
+    "completion_tokens": 9289,
+    "length_stop": false,
+    "wall_sec": 90.0496
+   }
+  },
+  {
+   "index": 6,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 9,
+    "prompt_tokens": 20614,
+    "completion_tokens": 119862,
+    "length_stop": true,
+    "wall_sec": 1579.565
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 8994,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 627.5014
+   }
+  },
+  {
+   "index": 7,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 8890,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 826.7118
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 8810,
+    "completion_tokens": 50224,
+    "length_stop": true,
+    "wall_sec": 511.4232
+   }
+  },
+  {
+   "index": 8,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 6,
+    "prompt_tokens": 13138,
+    "completion_tokens": 85194,
+    "length_stop": true,
+    "wall_sec": 1093.5919
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 8266,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 702.8166
+   }
+  },
+  {
+   "index": 9,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "llm_calls": 2,
+    "prompt_tokens": 4069,
+    "completion_tokens": 16559,
+    "length_stop": false,
+    "wall_sec": 232.7951
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 8,
+    "prompt_tokens": 16642,
+    "completion_tokens": 122748,
+    "length_stop": true,
+    "wall_sec": 1292.1207
+   }
+  },
+  {
+   "index": 10,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 9,
+    "prompt_tokens": 20562,
+    "completion_tokens": 129989,
+    "length_stop": true,
+    "wall_sec": 1544.2686
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 5,
+    "prompt_tokens": 11131,
+    "completion_tokens": 72290,
+    "length_stop": true,
+    "wall_sec": 727.6794
+   }
+  },
+  {
+   "index": 11,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier2-Solvable",
+   "chat": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 9,
+    "prompt_tokens": 19740,
+    "completion_tokens": 131879,
+    "length_stop": true,
+    "wall_sec": 1505.8173
+   },
+   "markovian": {
+    "status": "RETRIES_EXHAUSTED",
+    "passed": false,
+    "llm_calls": 4,
+    "prompt_tokens": 8270,
+    "completion_tokens": 65536,
+    "length_stop": true,
+    "wall_sec": 665.4365
+   }
+  },
+  {
+   "index": 12,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier2-Unsolvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 2,
+    "prompt_tokens": 4393,
+    "completion_tokens": 8118,
+    "length_stop": false,
+    "wall_sec": 97.2619
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 2,
+    "prompt_tokens": 4346,
+    "completion_tokens": 11023,
+    "length_stop": false,
+    "wall_sec": 108.9555
+   }
+  },
+  {
+   "index": 13,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier2-Unsolvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 3,
+    "prompt_tokens": 6404,
+    "completion_tokens": 30936,
+    "length_stop": false,
+    "wall_sec": 433.528
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 1,
+    "prompt_tokens": 2013,
+    "completion_tokens": 4780,
+    "length_stop": false,
+    "wall_sec": 50.0256
+   }
+  },
+  {
+   "index": 14,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "category": "Tier2-Unsolvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 8,
+    "prompt_tokens": 16739,
+    "completion_tokens": 99745,
+    "length_stop": true,
+    "wall_sec": 1089.0206
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 6,
+    "prompt_tokens": 12377,
+    "completion_tokens": 62366,
+    "length_stop": true,
+    "wall_sec": 633.0512
+   }
+  },
+  {
+   "index": 15,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "category": "Tier2-Unsolvable",
+   "chat": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 3,
+    "prompt_tokens": 6438,
+    "completion_tokens": 15930,
+    "length_stop": false,
+    "wall_sec": 196.3208
+   },
+   "markovian": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "llm_calls": 3,
+    "prompt_tokens": 6307,
+    "completion_tokens": 24890,
+    "length_stop": false,
+    "wall_sec": 300.3754
+   }
+  }
+ ],
+ "paired_solvable": {
+  "n": 12,
+  "both": 0,
+  "only_markovian": 0,
+  "only_chat": 0,
+  "neither": 12,
+  "mcnemar_exact_p": 1.0
+ },
+ "markdown": "## Milestone 5C: chat vs. markovian history, TEST d=3 (same 16 instances)\n\n- Row: `LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]` (chat, M4) vs. `LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]`. Settings (both runs): max_steps=60, retries/step=3, max_time=1800s, temperature=0.0, max_tokens=16384, reasoning_effort=model default, 32768-token context.\n- Both modes send a fresh two-message request per decision (system: rules, output schema, domain, goal).\n  Chat: verbose history of the last 16 steps + state + unmet goal literals + menu + feedback.\n  Markovian: one compact line per executed step for the whole episode + state once + menu + current-step feedback.\n\n| Metric | Chat (M4 prompt) | Markovian (M5C) |\n| --- | ---: | ---: |\n| Tier1 (x/4) | 0/4 | 0/4 |\n| Tier2-Solvable (x/8) | 0/8 | 0/8 |\n| Verified Solvable (x/12) | 0/12 | 0/12 |\n| Certified Unsolvable (x/4, standalone search-free proof) | 0/4 | 0/4 |\n| Unsolv Claims (correct/made) | 4/8 | 4/9 |\n| Unsolv Claim Precision / F1 | 50.0% / 66.7% | 44.4% / 61.5% |\n| False-Unsolvable Rate | 33.3% | 41.7% |\n| Blocked Illegal / Ep | 0.00 | 0.00 |\n| Parse Errors / Ep | 3.12 | 2.38 |\n| LLM Calls / Ep | 4.88 | 3.62 |\n| Prompt tokens / call | 2172 | 2101 |\n| Completion tokens / call | 13351 | 13041 |\n| Episodes with a max_tokens stop | 11/16 | 10/16 |\n| Calls with a context/length warning | 50 | 38 |\n| Tokens / Ep | 75672 | 54893 |\n| Wall (s) / Ep | 864.9 | 484.0 |\n| Statuses | RETRIES_EXHAUSTED=8, UNSOLVABLE=8 | RETRIES_EXHAUSTED=7, UNSOLVABLE=9 |\n\nReading: the prompt is about 2172 (chat) vs. 2101 (markovian) tokens per call, far below the 32k window, while 11/16 vs. 10/16 episodes had a call end at the max_tokens completion cap with no answer. Prompt history was not the binding limit; the completion budget is.\n\nPaired over the 12 solvable instances: both solved 0, markovian only 0, chat only 0, neither 12; exact McNemar p = 1.0000.\n\n### Per-instance outcomes\n\n| # | Category | Chat | Markovian | Calls (chat / markov) | Prompt tok (chat / markov) | Completion tok (chat / markov) | max_tokens stop (chat / markov) |\n| ---: | --- | --- | --- | ---: | ---: | ---: | --- |\n| 0 | Tier1 | UNSOLVABLE | RETRIES_EXHAUSTED | 1 / 4 | 1950 / 7906 | 1038 / 65536 | no / yes |\n| 1 | Tier1 | RETRIES_EXHAUSTED | UNSOLVABLE | 4 / 4 | 7810 / 7650 | 65536 / 50368 | yes / yes |\n| 2 | Tier1 | RETRIES_EXHAUSTED | UNSOLVABLE | 4 / 2 | 8262 / 3962 | 65536 / 18159 | yes / no |\n| 3 | Tier1 | RETRIES_EXHAUSTED | UNSOLVABLE | 4 / 1 | 7934 / 1897 | 65536 / 2588 | yes / no |\n| 4 | Tier2-Solvable | UNSOLVABLE | RETRIES_EXHAUSTED | 5 / 4 | 11534 / 9030 | 66018 / 65536 | yes / yes |\n| 5 | Tier2-Solvable | RETRIES_EXHAUSTED | UNSOLVABLE | 5 / 2 | 10913 / 4282 | 73958 / 9289 | yes / no |\n| 6 | Tier2-Solvable | UNSOLVABLE | RETRIES_EXHAUSTED | 9 / 4 | 20614 / 8994 | 119862 / 65536 | yes / yes |\n| 7 | Tier2-Solvable | RETRIES_EXHAUSTED | UNSOLVABLE | 4 / 4 | 8890 / 8810 | 65536 / 50224 | yes / yes |\n| 8 | Tier2-Solvable | RETRIES_EXHAUSTED | RETRIES_EXHAUSTED | 6 / 4 | 13138 / 8266 | 85194 / 65536 | yes / yes |\n| 9 | Tier2-Solvable | UNSOLVABLE | RETRIES_EXHAUSTED | 2 / 8 | 4069 / 16642 | 16559 / 122748 | no / yes |\n| 10 | Tier2-Solvable | RETRIES_EXHAUSTED | RETRIES_EXHAUSTED | 9 / 5 | 20562 / 11131 | 129989 / 72290 | yes / yes |\n| 11 | Tier2-Solvable | RETRIES_EXHAUSTED | RETRIES_EXHAUSTED | 9 / 4 | 19740 / 8270 | 131879 / 65536 | yes / yes |\n| 12 | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 2 / 2 | 4393 / 4346 | 8118 / 11023 | no / no |\n| 13 | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 3 / 1 | 6404 / 2013 | 30936 / 4780 | no / no |\n| 14 | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 8 / 6 | 16739 / 12377 | 99745 / 62366 | yes / yes |\n| 15 | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 3 / 3 | 6438 / 6307 | 15930 / 24890 | no / no |\n\n\u2713 = passed: a verifier-accepted SOLVED trace on a solvable instance, or an UNSOLVABLE claim on an unsolvable one\n(an LLM claim is a guess, never a proof). A max_tokens stop means at least one call ended with\nfinish_reason=length: the hidden reasoning used the whole completion budget before any JSON was emitted."
+}
