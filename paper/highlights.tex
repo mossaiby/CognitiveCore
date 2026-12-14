@@ -1,0 +1,75 @@
+% Highlights (Elsevier), submitted as a separate file.
+% Keep the preamble identical to main.tex: copy it verbatim when the manuscript preamble changes.
+\documentclass[3p,10pt,sort&compress]{elsarticle}
+
+\usepackage[lcgreekalpha]{stix2}
+\usepackage[scaled=0.95,varqu]{zi4}   % Inconsolata for \texttt, e-mail and URLs
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{lineno}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+% \usepackage{soul}          % revisions: mark changed text with \hl{...}
+\usepackage[hidelinks,colorlinks=true,citecolor=blue,linkcolor=red,urlcolor=green,pdfstartview=]{hyperref}
+
+\journal{Engineering Applications of Artificial Intelligence}
+
+% Avoid warnings when inserting PDF figures
+\pdfminorversion=7
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+
+% Remark environment
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+% Visible placeholder for missing material; remove before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Author comment macros: one per author, named by capital initials, one color each.
+% Set \commentsfalse to hide all comments (e.g. before submission).
+\newif\ifcomments \commentstrue
+\newcommand{\authorcomment}[3]{\ifcomments\marginpar{\textcolor{#1}{$\blacktriangle$}}\textcolor{#1}{#2: #3}\fi}
+\newcommand{\FM}[1]{\authorcomment{purple}{FM}{#1}}       % Farshid Mossaiby
+
+% Notation (see notation.md)
+\newcommand{\TT}{\mathsf{T}}   % known true
+\newcommand{\FF}{\mathsf{F}}   % known false
+\newcommand{\UU}{\mathsf{U}}   % unknown
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\obs}{\mathrm{obs}}
+
+\begin{document}
+
+% Title, authors and affiliations: copied verbatim from main.tex (no abstract or keywords)
+\begingroup\let\hrule\relax   % no rules around the (empty) abstract box
+\begin{frontmatter}
+
+\title{Contingent planning with diagnostic tests under a sound referee: checkable dead-end certificates and a comparison of classical, neural and LLM planners}
+
+\author[ui]{Farshid Mossaiby\corref{cor}}\ead{mossaiby@eng.ui.ac.ir}
+
+\cortext[cor]{Corresponding author}
+\address[ui]{Department of Civil Engineering, University of Isfahan, 81744-73441 Isfahan, Iran}
+
+\end{frontmatter}
+\endgroup
+
+\section*{Highlights}
+
+\begin{itemize}
+  \item A dependency-free three-valued kernel referees contingent plans with sensing
+  \item Search-free certificates verify 553 of 559 dead-end claims in milliseconds
+  \item Only a quarter of infeasible tasks admit a certificate before the planner acts
+  \item Compiled classical planning leads in coverage but wastes tests and hits dead ends
+  \item Replayed claims show reasoning LLMs mostly give up in still-solvable states
+\end{itemize}
+
+\end{document}

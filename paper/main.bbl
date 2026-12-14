@@ -1,0 +1,288 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{son2001formalizing}
+T.~C. Son, C.~Baral, Formalizing sensing actions--- {A} transition function
+  based approach, Artificial Intelligence 125~(1-2) (2001) 19--91.
+\newblock \href {https://doi.org/10.1016/s0004-3702(00)00080-1}
+  {\path{doi:10.1016/s0004-3702(00)00080-1}}.
+
+\bibitem{petrick2002knowledge}
+R.~P.~A. Petrick, F.~Bacchus, A knowledge-based approach to planning with
+  incomplete information and sensing, in: Proceedings of the Sixth
+  International Conference on Artificial Intelligence Planning Systems
+  ({AIPS}), 2002, pp. 212--221.
+
+\bibitem{bonet2000planning}
+B.~Bonet, H.~Geffner, Planning with incomplete information as heuristic search
+  in belief space, in: Proceedings of the Fifth International Conference on
+  Artificial Intelligence Planning Systems ({AIPS}), 2000, pp. 52--61.
+
+\bibitem{hoffmann2005contingent}
+J.~Hoffmann, R.~I. Brafman, Contingent planning via heuristic forward search
+  with implicit belief states, in: Proceedings of the Fifteenth International
+  Conference on Automated Planning and Scheduling ({ICAPS}), 2005, pp. 71--80.
+
+\bibitem{palacios2009compiling}
+H.~Palacios, H.~Geffner, Compiling uncertainty away in conformant planning
+  problems with bounded width, Journal of Artificial Intelligence Research 35
+  (2009) 623--675.
+\newblock \href {https://doi.org/10.1613/jair.2708}
+  {\path{doi:10.1613/jair.2708}}.
+
+\bibitem{albore2009translation}
+A.~Albore, H.~Palacios, H.~Geffner, A translation-based approach to contingent
+  planning, in: Proceedings of the Twenty-First International Joint Conference
+  on Artificial Intelligence ({IJCAI}), 2009, pp. 1623--1628.
+
+\bibitem{muise2014computing}
+C.~Muise, V.~Belle, S.~McIlraith, Computing contingent plans via fully
+  observable non-deterministic planning, Proceedings of the AAAI Conference on
+  Artificial Intelligence 28~(1) (2014).
+\newblock \href {https://doi.org/10.1609/aaai.v28i1.9049}
+  {\path{doi:10.1609/aaai.v28i1.9049}}.
+
+\bibitem{bonet2011planning}
+B.~Bonet, H.~Geffner, Planning under partial observability by classical
+  replanning: Theory and experiments, in: Proceedings of the Twenty-Second
+  International Joint Conference on Artificial Intelligence (IJCAI), 2011, pp.
+  1936--1941, tODO: verify pages against the IJCAI 2011 proceedings.
+
+\bibitem{brafman2012replanning}
+R.~I. Brafman, G.~Shani, Replanning in domains with partial information and
+  sensing actions, Journal of Artificial Intelligence Research 45 (2012)
+  565--600.
+\newblock \href {https://doi.org/10.1613/jair.3711}
+  {\path{doi:10.1613/jair.3711}}.
+
+\bibitem{eriksson2017unsolvability}
+S.~Eriksson, G.~R{\"o}ger, M.~Helmert, Unsolvability certificates for classical
+  planning, Proceedings of the International Conference on Automated Planning
+  and Scheduling 27 (2017) 88--97.
+\newblock \href {https://doi.org/10.1609/icaps.v27i1.13818}
+  {\path{doi:10.1609/icaps.v27i1.13818}}.
+
+\bibitem{eriksson2018inductive}
+S.~Eriksson, G.~R{\"o}ger, M.~Helmert, Inductive certificates of unsolvability
+  for domain-independent planning, in: Proceedings of the Twenty-Seventh
+  International Joint Conference on Artificial Intelligence, International
+  Joint Conferences on Artificial Intelligence Organization, 2018, pp.
+  5244--5248.
+\newblock \href {https://doi.org/10.24963/ijcai.2018/730}
+  {\path{doi:10.24963/ijcai.2018/730}}.
+
+\bibitem{valmeekam2022planbench}
+K.~Valmeekam, M.~Marquez, A.~Olmo, S.~Sreedharan, S.~Kambhampati, {PlanBench}:
+  An extensible benchmark for evaluating large language models on planning and
+  reasoning about change, arXiv preprint arXiv:2206.10498 (2022).
+
+\bibitem{valmeekam2023planning}
+K.~Valmeekam, M.~Marquez, S.~Sreedharan, S.~Kambhampati, On the planning
+  abilities of large language models : A critical investigation, arXiv preprint
+  arXiv:2305.15771 (2023).
+
+\bibitem{valmeekam2024llms}
+K.~Valmeekam, K.~Stechly, S.~Kambhampati, {LLMs} still can't plan; can {LRMs}?
+  a preliminary evaluation of {OpenAI's} o1 on {PlanBench}, arXiv preprint
+  arXiv:2409.13373 (2024).
+
+\bibitem{correa2025frontier}
+A.~B. Corr{\^e}a, A.~G. Pereira, J.~Seipp, Frontier large language models rival
+  state-of-the-art planners, arXiv preprint arXiv:2511.09378 (2025).
+
+\bibitem{mirolopezfeliu2026testing}
+O.~Miro-Lopez-Feliu, O.~M. L{\'o}pez-Feliu, V.~Gimenez-Abalos,
+  J.~Vazquez-Salceda, V.~C. Araruna, S.~Alvarez-Napagao, Testing the planning
+  claims of {LLM-Based} agents against formal semantics, arXiv preprint
+  arXiv:2610.22469 (2026).
+
+\bibitem{toyer2019asnets}
+S.~Toyer, F.~Trevizan, S.~Thi{\'e}baux, L.~Xie, {ASNets}: Deep learning for
+  generalised planning, arXiv preprint arXiv:1908.01362 (2019).
+
+\bibitem{stahlberg2021learning}
+S.~St{\r{a}}hlberg, B.~Bonet, H.~Geffner, Learning general optimal policies
+  with graph neural networks: Expressive power, transparency, and limits, arXiv
+  preprint arXiv:2109.10129 (2021).
+
+\bibitem{stahlberg2024learning}
+S.~St{\r{a}}hlberg, B.~Bonet, H.~Geffner, Learning more expressive general
+  policies for classical planning domains, arXiv preprint arXiv:2403.11734
+  (2024).
+
+\bibitem{chen2024return}
+D.~Z. Chen, F.~Trevizan, S.~Thi{\'e}baux, Return to tradition: Learning
+  reliable heuristics with classical machine learning, arXiv preprint
+  arXiv:2403.16508 (2024).
+
+\bibitem{hofmann2024learning}
+T.~Hofmann, H.~Geffner, Learning generalized policies for fully observable
+  non-deterministic planning domains, arXiv preprint arXiv:2404.02499 (2024).
+
+\bibitem{mangannavar2025gammazero}
+R.~Mangannavar, P.~Tadepalli, {GammaZero}: Learning to guide {POMDP} belief
+  space search with graph representations, arXiv preprint arXiv:2510.14035
+  (2025).
+
+\bibitem{mangannavar2026gadar}
+R.~Mangannavar, P.~Dugar, P.~Tadepalli, {GADAR}: Generalizing across domains
+  via action ranking for classical planning, arXiv preprint arXiv:2610.34868
+  (2026).
+
+\bibitem{belcamino2026generalization}
+V.~Belcamino, N.~Attolino, A.~Capitanelli, F.~Mastrogiovanni, On the
+  generalization gap in {LLM} planning: Tests and verifier-reward {RL}, arXiv
+  preprint arXiv:2601.14456 (2026).
+
+\bibitem{burigana2026epistemic}
+A.~Burigana, F.~Fabiano, The epistemic planning domain definition language:
+  Official guideline, arXiv preprint arXiv:2601.20969 (2026).
+
+\bibitem{bryant1986graph}
+Bryant, Graph-based algorithms for boolean function manipulation, IEEE
+  Transactions on Computers C-35~(8) (1986) 677--691.
+\newblock \href {https://doi.org/10.1109/tc.1986.1676819}
+  {\path{doi:10.1109/tc.1986.1676819}}.
+
+\bibitem{lipovetzky2016traps}
+N.~Lipovetzky, C.~Muise, H.~Geffner, Traps, invariants, and dead-ends,
+  Proceedings of the International Conference on Automated Planning and
+  Scheduling 26 (2016) 211--215.
+\newblock \href {https://doi.org/10.1609/icaps.v26i1.13774}
+  {\path{doi:10.1609/icaps.v26i1.13774}}.
+
+\bibitem{steinmetz2017state}
+M.~Steinmetz, J.~Hoffmann, State space search nogood learning: {Online}
+  refinement of critical-path dead-end detectors in planning, Artificial
+  Intelligence 245 (2017) 1--37.
+\newblock \href {https://doi.org/10.1016/j.artint.2016.12.002}
+  {\path{doi:10.1016/j.artint.2016.12.002}}.
+
+\bibitem{goebel2025can}
+K.~Goebel, P.~Zips, Can {LLM-Reasoning} models replace classical planning? a
+  benchmark study, arXiv preprint arXiv:2507.23589 (2025).
+
+\bibitem{kang2025scaling}
+J.~Kang, Scaling {LLM} planning: {NL2FLOW} for parametric problem generation
+  and rigorous evaluation, arXiv preprint arXiv:2507.02253 (2025).
+
+\bibitem{peng2025learning}
+D.~Peng, Q.~Chen, B.~Liu, J.~Guan, L.~Qin, Z.~Yan, J.~Liu, J.~Zhang, W.~Che,
+  Learning the boundary of solvability: Aligning {LLMs} to detect unsolvable
+  problems, arXiv preprint arXiv:2512.01661 (2025).
+
+\bibitem{fang2025information}
+D.~C.-J. Fang, T.-W. Ke, Information seeking for robust decision making under
+  partial observability, arXiv preprint arXiv:2510.01531 (2025).
+
+\bibitem{kambhampati2024llms}
+S.~Kambhampati, K.~Valmeekam, L.~Guan, M.~Verma, K.~Stechly, S.~Bhambri,
+  L.~Saldyt, A.~Murthy, {LLMs} can't plan, but can help planning in
+  {LLM-Modulo} frameworks, arXiv preprint arXiv:2402.01817 (2024).
+
+\bibitem{alshiekh2018safe}
+M.~Alshiekh, R.~Bloem, R.~Ehlers, B.~K{\"o}nighofer, S.~Niekum, U.~Topcu, Safe
+  reinforcement learning via shielding, Proceedings of the AAAI Conference on
+  Artificial Intelligence 32~(1) (2018).
+\newblock \href {https://doi.org/10.1609/aaai.v32i1.11797}
+  {\path{doi:10.1609/aaai.v32i1.11797}}.
+
+\bibitem{huang2026trustworthy}
+B.~Huang, B.~Wei, Y.~Cai, Z.~Wang, Trustworthy agentic lunar robotics:
+  safety-constrained contingent planning with a foundation-model planner, arXiv
+  preprint arXiv:2611.30179 (2026).
+
+\bibitem{pattipati1990application}
+K.~Pattipati, M.~Alexandridis, Application of heuristic search and information
+  theory to sequential fault diagnosis, IEEE Transactions on Systems, Man, and
+  Cybernetics 20~(4) (1990) 872--887.
+\newblock \href {https://doi.org/10.1109/21.105086}
+  {\path{doi:10.1109/21.105086}}.
+
+\bibitem{reiter1987theory}
+R.~Reiter, A theory of diagnosis from first principles, Artificial Intelligence
+  32~(1) (1987) 57--95.
+\newblock \href {https://doi.org/10.1016/0004-3702(87)90062-2}
+  {\path{doi:10.1016/0004-3702(87)90062-2}}.
+
+\bibitem{dekleer1987diagnosing}
+J.~de~Kleer, B.~C. Williams, Diagnosing multiple faults, Artificial
+  Intelligence 32~(1) (1987) 97--130.
+\newblock \href {https://doi.org/10.1016/0004-3702(87)90063-4}
+  {\path{doi:10.1016/0004-3702(87)90063-4}}.
+
+\bibitem{ramadge1987supervisory}
+P.~J. Ramadge, W.~M. Wonham, Supervisory control of a class of discrete event
+  processes, SIAM Journal on Control and Optimization 25~(1) (1987) 206--230.
+\newblock \href {https://doi.org/10.1137/0325013} {\path{doi:10.1137/0325013}}.
+
+\bibitem{gilmer2017neural}
+J.~Gilmer, S.~S. Schoenholz, P.~F. Riley, O.~Vinyals, G.~E. Dahl, Neural
+  message passing for quantum chemistry, arXiv preprint arXiv:1704.01212
+  (2017).
+
+\bibitem{schlichtkrull2017modeling}
+M.~Schlichtkrull, T.~N. Kipf, P.~Bloem, R.~v.~d. Berg, I.~Titov, M.~Welling,
+  Modeling relational data with graph convolutional networks, arXiv preprint
+  arXiv:1703.06103 (2017).
+
+\bibitem{mcnemar1947note}
+Q.~McNemar, Note on the sampling error of the difference between correlated
+  proportions or percentages, Psychometrika 12~(2) (1947) 153--157.
+\newblock \href {https://doi.org/10.1007/bf02295996}
+  {\path{doi:10.1007/bf02295996}}.
+
+\bibitem{helmert2006fast}
+M.~Helmert, The fast downward planning system, Journal of Artificial
+  Intelligence Research 26 (2006) 191--246.
+\newblock \href {https://doi.org/10.1613/jair.1705}
+  {\path{doi:10.1613/jair.1705}}.
+
+\bibitem{fastdownward2026wheel}
+{Fast Downward contributors}, Fast downward 26.6, distributed as the
+  \texttt{up-fast-downward} python wheel,
+  \url{https://pypi.org/project/up-fast-downward/}, accessed 2026-12-14 (2026).
+
+\bibitem{richter2010lama}
+S.~Richter, M.~Westphal, The {LAMA} planner: Guiding cost-based anytime
+  planning with landmarks, Journal of Artificial Intelligence Research 39
+  (2010) 127--177.
+\newblock \href {https://doi.org/10.1613/jair.2972}
+  {\path{doi:10.1613/jair.2972}}.
+
+\bibitem{hoffmann2001ff}
+J.~Hoffmann, B.~Nebel, The {FF} planning system: Fast plan generation through
+  heuristic search, Journal of Artificial Intelligence Research 14 (2001)
+  253--302.
+\newblock \href {https://doi.org/10.1613/jair.855}
+  {\path{doi:10.1613/jair.855}}.
+
+\bibitem{bonet2001planning}
+B.~Bonet, H.~Geffner, Planning as heuristic search, Artificial Intelligence
+  129~(1-2) (2001) 5--33.
+\newblock \href {https://doi.org/10.1016/s0004-3702(01)00108-4}
+  {\path{doi:10.1016/s0004-3702(01)00108-4}}.
+
+\bibitem{qwenmodels2026}
+{Qwen Team}, Qwen open-weight models: \texttt{qwen3.5:4b}, \texttt{qwen3.8:27b}
+  and \texttt{qwen4:35b-a3b} (ollama library tags),
+  \url{https://ollama.com/library}, accessed 2026-12-13; TODO: replace with the
+  model cards or technical reports and record the exact model digests (2026).
+
+\bibitem{ollama2026}
+{Ollama}, Ollama: run large language models locally, \url{https://ollama.com},
+  accessed 2026-12-13; TODO: add the server version used on the evaluation host
+  (2026).
+
+\bibitem{botea2005macro}
+A.~Botea, M.~Enzenberger, M.~Mueller, J.~Schaeffer, {Macro-FF}: Improving {AI}
+  planning with automatically learned macro-operators, Journal of Artificial
+  Intelligence Research 24 (2005) 581--621.
+\newblock \href {https://doi.org/10.1613/jair.1696}
+  {\path{doi:10.1613/jair.1696}}.
+
+\end{thebibliography}

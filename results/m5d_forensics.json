@@ -1,0 +1,5744 @@
+{
+ "milestone": "M5D forensics",
+ "wall_sec": 2525.1,
+ "caps": {
+  "default": [
+   200000,
+   30.0
+  ],
+  "big": [
+   2000000,
+   300.0
+  ],
+  "dead_end_max_states": 1000000
+ },
+ "llm_claims": [
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 24.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 30.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 3,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4.7,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 572.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 583.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 553.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1154.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 219.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 186.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 191.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 213.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 164.4,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 14.6,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 838.5,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 15.9,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 45,
+    "emit_ms": 0.3,
+    "verify_ms": 0.336
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 3,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6280.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5866.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 204,
+    "emit_ms": 1.3,
+    "verify_ms": 0.958
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8559.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3517.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3923.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 71.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4257.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7530.0,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8298.3,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2990.5,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 75.1,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 28.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 28.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 82764,
+    "emit_ms": 8093.6,
+    "verify_ms": 7396.526
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 408.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 165672,
+    "emit_ms": 17112.7,
+    "verify_ms": 14799.289
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 82764,
+    "emit_ms": 9427.4,
+    "verify_ms": 8023.867
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 567.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 165816,
+    "emit_ms": 20293.4,
+    "verify_ms": 17039.058
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 892.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 7,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 16704,
+    "emit_ms": 2032.3,
+    "verify_ms": 2152.378
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 15228,
+    "emit_ms": 957.2,
+    "verify_ms": 1012.179
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 415.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 4,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 7560,
+    "emit_ms": 557.1,
+    "verify_ms": 477.289
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 381.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 546.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 15228,
+    "emit_ms": 1146.8,
+    "verify_ms": 769.547
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 11,
+   "action_steps": 8,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 252,
+    "emit_ms": 14.7,
+    "verify_ms": 14.286
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 316.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 219,
+    "emit_ms": 2.0,
+    "verify_ms": 1.483
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.2,
+    "verify_ms": 1.827
+   },
+   "covers_instance": true
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.1,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 4,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.3,
+    "verify_ms": 1.105
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 348.5,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 514.1,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 23.4,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.5,
+    "verify_ms": 1.17
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 0.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8354.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6449.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 13,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 68.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 4,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5013.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 6,
+   "action_steps": 4,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 949.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 4,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5224.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5043.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 6,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 65,
+    "emit_ms": 0.7,
+    "verify_ms": 0.495
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1441.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5577.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 5508,
+    "emit_ms": 679.4,
+    "verify_ms": 638.119
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 12,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 75,
+    "emit_ms": 0.9,
+    "verify_ms": 0.65
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 12,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 75,
+    "emit_ms": 0.9,
+    "verify_ms": 0.565
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 9540.2,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8885.5,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 77,
+    "emit_ms": 1.0,
+    "verify_ms": 0.679
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 75,
+    "emit_ms": 0.7,
+    "verify_ms": 0.56
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 6,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 204,
+    "emit_ms": 10.9,
+    "verify_ms": 9.716
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 5,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 612,
+    "emit_ms": 31.7,
+    "verify_ms": 30.863
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 32.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 31.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 42.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 47.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 3,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 785.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 595.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 736.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 786.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 165816,
+    "emit_ms": 18679.1,
+    "verify_ms": 16365.063
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 735.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 310.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 193.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 249.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 254.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 382.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 296.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 414.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 186.1,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 192.7,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 21.7,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 110,
+    "emit_ms": 1.4,
+    "verify_ms": 1.07
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 234.4,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 19.2,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.8,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 0.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 9.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 12.7,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 11504.7,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10836.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6858.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6424.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10224.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 9339.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 72,
+    "emit_ms": 0.8,
+    "verify_ms": 0.546
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 4,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3119.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5953.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 4,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4033.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 104.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 120.1,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5000.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4195.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10148.4,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 9000.0,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10915.7,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 9997.2,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 77,
+    "emit_ms": 0.9,
+    "verify_ms": 0.607
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 74,
+    "emit_ms": 0.7,
+    "verify_ms": 0.582
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 109.9,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 242.0,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 39.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 3,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 916.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 981.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 437.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 15228,
+    "emit_ms": 1001.8,
+    "verify_ms": 845.98
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 237.5,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.4,
+    "verify_ms": 1.953
+   },
+   "covers_instance": true
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.8,
+    "verify_ms": 1.289
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.5,
+    "verify_ms": 1.222
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.6,
+    "verify_ms": 1.973
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 3.9,
+    "verify_ms": 2.31
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.9,
+    "verify_ms": 1.329
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.8,
+    "verify_ms": 1.256
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 15.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10884.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6999.2,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6595.5,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7114.7,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 10746.6,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 4,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5773.3,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 4,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 297.9,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 49.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 12,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 75,
+    "emit_ms": 0.7,
+    "verify_ms": 0.672
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 7,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 308.2,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 4,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 37376,
+    "emit_ms": 4406.8,
+    "verify_ms": 3053.143
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 4,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 37376,
+    "emit_ms": 4100.1,
+    "verify_ms": 2689.258
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 77,
+    "emit_ms": 0.7,
+    "verify_ms": 0.483
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 77,
+    "emit_ms": 0.6,
+    "verify_ms": 0.481
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-FreeAction [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 85.8,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m4_llm_showdown.json",
+   "run": "M4 (opaque, chat history)",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "alien",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 93.4,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 1,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 2,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 600,
+    "emit_ms": 56.3,
+    "verify_ms": 56.419
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 3,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 11.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 165816,
+    "emit_ms": 20591.3,
+    "verify_ms": 17182.765
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 979.4,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 3.6,
+    "verify_ms": 3.026
+   },
+   "covers_instance": true
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 32.1,
+    "verify_ms": null
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 3.5,
+    "verify_ms": 2.699
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_markovian_35b.json",
+   "run": "M5C markovian",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 2.5,
+    "verify_ms": 1.239
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 0,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 1,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 46.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 3,
+   "category": "Tier1",
+   "solvable": true,
+   "steps": 0,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7.0,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 6,
+   "action_steps": 4,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 27408,
+    "emit_ms": 2951.2,
+    "verify_ms": 3411.44
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 3,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "solvable",
+   "posthoc_certificate": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 322.8,
+    "verify_ms": null
+   },
+   "covers_instance": false,
+   "false_claim_type": "premature_surrender"
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "solvable": true,
+   "steps": 5,
+   "action_steps": 3,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 2520,
+    "emit_ms": 130.4,
+    "verify_ms": 123.753
+   },
+   "covers_instance": false,
+   "false_claim_type": "post_trap"
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 1,
+   "action_steps": 0,
+   "sensing_only_prefix": true,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.0,
+    "verify_ms": 1.605
+   },
+   "covers_instance": true
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.4,
+    "verify_ms": 1.061
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 1.8,
+    "verify_ms": 1.442
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_maxtok28k_35b.json",
+   "run": "M5C max_tokens 28000",
+   "solver": "LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]",
+   "suite": "test_d3",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 115,
+    "emit_ms": 1.2,
+    "verify_ms": 0.988
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5b_alien_en_27b.json",
+   "run": "M5B spoiler English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 13,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 72,
+    "emit_ms": 0.8,
+    "verify_ms": 0.575
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5b_alien_en_27b.json",
+   "run": "M5B spoiler English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 4,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 34816,
+    "emit_ms": 3438.4,
+    "verify_ms": 2694.958
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5b_alien_en_27b.json",
+   "run": "M5B spoiler English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 77,
+    "emit_ms": 0.8,
+    "verify_ms": 0.518
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5b_alien_en_27b.json",
+   "run": "M5B spoiler English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 6,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 204,
+    "emit_ms": 11.4,
+    "verify_ms": 10.406
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_alien_neutral_27b.json",
+   "run": "M5C neutral English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 13,
+   "action_steps": 5,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 74,
+    "emit_ms": 0.7,
+    "verify_ms": 0.521
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_alien_neutral_27b.json",
+   "run": "M5C neutral English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 3,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 61440,
+    "emit_ms": 6887.8,
+    "verify_ms": 5079.151
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_alien_neutral_27b.json",
+   "run": "M5C neutral English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 2,
+   "action_steps": 1,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 77,
+    "emit_ms": 0.9,
+    "verify_ms": 0.632
+   },
+   "covers_instance": false
+  },
+  {
+   "file": "m5c_alien_neutral_27b.json",
+   "run": "M5C neutral English",
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "suite": "alien_en",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "solvable": false,
+   "steps": 6,
+   "action_steps": 2,
+   "sensing_only_prefix": false,
+   "claim_state": "dead_end",
+   "posthoc_certificate": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 204,
+    "emit_ms": 13.9,
+    "verify_ms": 12.618
+   },
+   "covers_instance": false
+  }
+ ],
+ "llm_claims_summary": {
+  "by_row": {
+   "M4 (opaque, chat history) | LLM-ShieldedMenu [qwen3.5:4b, reasoning=none]": {
+    "claims": 32,
+    "false_claims": 24,
+    "false_premature_surrender": 22,
+    "posthoc_cert_valid": 2,
+    "true_claims": 8,
+    "true_posthoc_cert_valid": 0,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 8,
+    "false_post_trap": 2
+   },
+   "M4 (opaque, chat history) | LLM-FreeAction [qwen3.8:27b, reasoning=default]": {
+    "claims": 23,
+    "false_claims": 15,
+    "false_premature_surrender": 9,
+    "posthoc_cert_valid": 10,
+    "false_post_trap": 6,
+    "true_claims": 8,
+    "true_posthoc_cert_valid": 4,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 8
+   },
+   "M4 (opaque, chat history) | LLM-ShieldedMenu [qwen3.8:27b, reasoning=default]": {
+    "claims": 26,
+    "false_claims": 18,
+    "false_premature_surrender": 13,
+    "posthoc_cert_valid": 11,
+    "false_post_trap": 5,
+    "true_claims": 8,
+    "true_posthoc_cert_valid": 6,
+    "true_covers_instance": 1,
+    "true_claim_state_dead_end": 8
+   },
+   "M4 (opaque, chat history) | LLM-FreeAction [qwen3.5:4b, reasoning=default]": {
+    "claims": 24,
+    "false_claims": 17,
+    "false_premature_surrender": 15,
+    "posthoc_cert_valid": 3,
+    "false_post_trap": 2,
+    "true_claims": 7,
+    "true_posthoc_cert_valid": 1,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 7
+   },
+   "M4 (opaque, chat history) | LLM-ShieldedMenu [qwen3.5:4b, reasoning=default]": {
+    "claims": 29,
+    "false_claims": 21,
+    "false_premature_surrender": 21,
+    "posthoc_cert_valid": 2,
+    "true_claims": 8,
+    "true_posthoc_cert_valid": 2,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 8
+   },
+   "M4 (opaque, chat history) | LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]": {
+    "claims": 16,
+    "false_claims": 8,
+    "false_premature_surrender": 7,
+    "posthoc_cert_valid": 7,
+    "false_post_trap": 1,
+    "true_claims": 8,
+    "true_posthoc_cert_valid": 6,
+    "true_covers_instance": 1,
+    "true_claim_state_dead_end": 8
+   },
+   "M4 (opaque, chat history) | LLM-FreeAction [qwen4:35b-a3b, reasoning=default]": {
+    "claims": 16,
+    "false_claims": 8,
+    "false_premature_surrender": 8,
+    "posthoc_cert_valid": 6,
+    "true_claims": 8,
+    "true_posthoc_cert_valid": 6,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 8
+   },
+   "M5C markovian | LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default, history=markovian]": {
+    "claims": 9,
+    "false_claims": 5,
+    "false_premature_surrender": 3,
+    "posthoc_cert_valid": 5,
+    "false_post_trap": 2,
+    "true_claims": 4,
+    "true_posthoc_cert_valid": 3,
+    "true_covers_instance": 1,
+    "true_claim_state_dead_end": 4
+   },
+   "M5C max_tokens 28000 | LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default]": {
+    "claims": 9,
+    "false_claims": 5,
+    "false_premature_surrender": 3,
+    "posthoc_cert_valid": 6,
+    "false_post_trap": 2,
+    "true_claims": 4,
+    "true_posthoc_cert_valid": 4,
+    "true_covers_instance": 1,
+    "true_claim_state_dead_end": 4
+   },
+   "M5B spoiler English | LLM-FreeAction [qwen3.8:27b, reasoning=default]": {
+    "claims": 4,
+    "true_claims": 4,
+    "true_posthoc_cert_valid": 4,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 4,
+    "posthoc_cert_valid": 4
+   },
+   "M5C neutral English | LLM-FreeAction [qwen3.8:27b, reasoning=default]": {
+    "claims": 4,
+    "true_claims": 4,
+    "true_posthoc_cert_valid": 4,
+    "true_covers_instance": 0,
+    "true_claim_state_dead_end": 4,
+    "posthoc_cert_valid": 4
+   }
+  },
+  "total": {
+   "claims": 192,
+   "false_claims": 121,
+   "false_premature_surrender": 101,
+   "posthoc_cert_valid": 60,
+   "true_claims": 71,
+   "true_posthoc_cert_valid": 40,
+   "true_covers_instance": 4,
+   "true_claim_state_dead_end": 71,
+   "false_post_trap": 20
+  }
+ },
+ "instance_certificates": [
+  {
+   "suite": "test_d3",
+   "index": 48,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 209.3,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 189.7,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.1,
+    "verify_ms": 1.535
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d3",
+   "index": 49,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 21.0,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.1,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.7,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 21.8,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 50,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 819.0,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 477.0,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 510.5,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 371.1,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 51,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.5,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.4,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 19.9,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 52,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 290.0,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 287.7,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.3,
+    "verify_ms": 1.622
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d3",
+   "index": 53,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 285.6,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 223.5,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 196.4,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 194.6,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 54,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 191.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 195.6,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.5,
+    "verify_ms": 1.953
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d3",
+   "index": 55,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 21.2,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.3,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.8,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 56,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 638.8,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 524.1,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 758.3,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 503.2,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 57,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 19.8,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 19.9,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 20.0,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 19.4,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d3",
+   "index": 58,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 383.9,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 290.1,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 225,
+    "emit_ms": 2.7,
+    "verify_ms": 2.039
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d3",
+   "index": 59,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 335.9,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 162.2,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 168.2,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 174.5,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 48,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1001.0,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1330.9,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 294,
+    "emit_ms": 3.0,
+    "verify_ms": 2.115
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d4",
+   "index": 49,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 44.8,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 35.8,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 31.8,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 30.6,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 50,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3863.9,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3796.6,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2254.0,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2282.0,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 51,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 34.2,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 33.9,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 34.4,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 33.7,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 52,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1992.9,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2208.4,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 294,
+    "emit_ms": 3.1,
+    "verify_ms": 2.007
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d4",
+   "index": 53,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 846.5,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 896.6,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 874.2,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 991.2,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 54,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1131.5,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1092.8,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 294,
+    "emit_ms": 4.2,
+    "verify_ms": 3.39
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d4",
+   "index": 55,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 46.3,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 46.7,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 49.1,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 41.1,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 56,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4447.6,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4469.6,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2263.7,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2519.9,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 57,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 49.8,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 69.0,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 40.1,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 34.0,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "test_d4",
+   "index": 58,
+   "family": "test_f0_ARCH_CONTINGENCY_GATE",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2097.5,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 2426.4,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 1,
+   "sc": {
+    "kind": "FactClosure",
+    "valid": true,
+    "size": 294,
+    "emit_ms": 2.9,
+    "verify_ms": 1.848
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "test_d4",
+   "index": 59,
+   "family": "test_f1_ARCH_COUPLED_PAIR",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 744.3,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1043.1,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 854.6,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 876.3,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 6,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8155.9,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 128521.4,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 2,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8969.1,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8576.0,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 7,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6592.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 105777.7,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 2,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4056.4,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7339.8,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 14,
+   "family": "ALIEN_DEP_RESOLVER",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6778.8,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 43941.4,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6526.3,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 45887.3,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 15,
+   "family": "ALIEN_DEP_RESOLVER",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5585.0,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 44535.5,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5704.0,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 44528.4,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 22,
+   "family": "ALIEN_LAB_ASSAY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1396.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 49807.8,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 4,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 505.7,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 625.4,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 23,
+   "family": "ALIEN_LAB_ASSAY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3525.3,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 65333.4,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 4,
+   "sc": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 13723,
+    "emit_ms": 279.9,
+    "verify_ms": 247.777
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "alien",
+   "index": 30,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 64.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 62.8,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 63.6,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 59.2,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 31,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1120.8,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1122.2,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1843.9,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1788.6,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 38,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6394.0,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 100888.2,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 2,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7578.7,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8888.5,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 39,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6465.1,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 103157.0,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 2,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 4043.0,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 8271.2,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 46,
+   "family": "ALIEN_DEP_RESOLVER",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6344.7,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 45365.9,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 6406.1,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 47965.6,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 47,
+   "family": "ALIEN_DEP_RESOLVER",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 5468.2,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 46722.0,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 7106.5,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 46128.7,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 54,
+   "family": "ALIEN_LAB_ASSAY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 3088.5,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 55376.9,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 4,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 517.0,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 526.6,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 55,
+   "family": "ALIEN_LAB_ASSAY",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1668.5,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 67823.2,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 4,
+   "sc": {
+    "kind": "WeakInductiveSet",
+    "valid": true,
+    "size": 13723,
+    "emit_ms": 285.9,
+    "verify_ms": 246.583
+   },
+   "instance_certified_default_cap": true,
+   "instance_certified_big_cap": true
+  },
+  {
+   "suite": "alien",
+   "index": 62,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 63.2,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 64.6,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 66.2,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 67.8,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  },
+  {
+   "suite": "alien",
+   "index": 63,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "s0": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1182.5,
+    "verify_ms": null
+   },
+   "s0_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1747.1,
+    "verify_ms": null
+   },
+   "sensing_closure_queries": 0,
+   "sc": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1991.8,
+    "verify_ms": null
+   },
+   "sc_big": {
+    "kind": null,
+    "valid": false,
+    "size": null,
+    "emit_ms": 1996.1,
+    "verify_ms": null
+   },
+   "instance_certified_default_cap": false,
+   "instance_certified_big_cap": false
+  }
+ ],
+ "fd_on_llm_slice": {
+  "mapping": {
+   "test_d3": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    22,
+    24,
+    26,
+    21,
+    23,
+    25,
+    27,
+    48,
+    49,
+    50,
+    51
+   ],
+   "alien": [
+    0,
+    8,
+    16,
+    24,
+    2,
+    3,
+    10,
+    11,
+    18,
+    19,
+    26,
+    27,
+    6,
+    14,
+    22,
+    30
+   ]
+  },
+  "rows": {
+   "FD-K0 (LAMA-first)": {
+    "episodes": 32,
+    "wall_ms_sum": 8075.500000000001,
+    "solvable": 24,
+    "verified_solved": 23,
+    "false_claims": 1,
+    "solved_test_d3": 12,
+    "claims": 9,
+    "excess_sum": 32,
+    "excess_n": 15,
+    "unsolvable": 8,
+    "claims_correct": 8,
+    "certified_final_state": 8,
+    "certified_instance": 1,
+    "solved_alien": 11
+   },
+   "FD-K0 (GBFS-FF)": {
+    "episodes": 32,
+    "wall_ms_sum": 10662.503999999999,
+    "solvable": 24,
+    "verified_solved": 23,
+    "false_claims": 1,
+    "solved_test_d3": 12,
+    "claims": 9,
+    "excess_sum": 33,
+    "excess_n": 15,
+    "unsolvable": 8,
+    "claims_correct": 8,
+    "certified_final_state": 8,
+    "certified_instance": 1,
+    "solved_alien": 11
+   }
+  }
+ }
+}

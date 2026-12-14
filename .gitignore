@@ -4,3 +4,11 @@ __pycache__/
 .pytest_cache/
 results/*.partial.jsonl
 results/m5a_part_*
+
+# LaTeX build files
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.out
+paper/**/*.spl
+paper/**/*.blg
+paper/**/*.synctex.gz

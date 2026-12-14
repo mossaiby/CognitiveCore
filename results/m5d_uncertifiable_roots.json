@@ -1,0 +1,302 @@
+{
+ "test_d3#49": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   797
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   797
+  ]
+ },
+ "test_d3#50": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   18142
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   13333
+  ]
+ },
+ "test_d3#51": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   795
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   795
+  ]
+ },
+ "test_d3#53": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   9078
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   9078
+  ]
+ },
+ "test_d3#55": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   797
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   797
+  ]
+ },
+ "test_d3#56": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   19566
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   14177
+  ]
+ },
+ "test_d3#57": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   795
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   795
+  ]
+ },
+ "test_d3#59": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   8966
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   8966
+  ]
+ },
+ "test_d4#49": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   995
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   995
+  ]
+ },
+ "test_d4#50": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   93941
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   52910
+  ]
+ },
+ "test_d4#51": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   1004
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   1004
+  ]
+ },
+ "test_d4#53": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   27446
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   27446
+  ]
+ },
+ "test_d4#55": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   997
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   997
+  ]
+ },
+ "test_d4#56": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   93944
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   52911
+  ]
+ },
+ "test_d4#57": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   997
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   997
+  ]
+ },
+ "test_d4#59": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   27527
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   27527
+  ]
+ },
+ "alien#6": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   2082949
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   206265
+  ]
+ },
+ "alien#7": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   2114855
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   207040
+  ]
+ },
+ "alien#14": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   1007540
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   1007540
+  ]
+ },
+ "alien#15": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   1003618
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   1003618
+  ]
+ },
+ "alien#22": {
+  "s0": [
+   "cap",
+   3000003
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   37145
+  ]
+ },
+ "alien#30": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   5048
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   5048
+  ]
+ },
+ "alien#31": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   51563
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   51563
+  ]
+ },
+ "alien#38": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   2122131
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   207292
+  ]
+ },
+ "alien#39": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   2095741
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   206262
+  ]
+ },
+ "alien#46": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   996153
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   996153
+  ]
+ },
+ "alien#47": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   993107
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   993107
+  ]
+ },
+ "alien#54": {
+  "s0": [
+   "cap",
+   3000007
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   37145
+  ]
+ },
+ "alien#62": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   5098
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   5098
+  ]
+ },
+ "alien#63": {
+  "s0": [
+   "goal_reachable_in_some_world",
+   51525
+  ],
+  "sc": [
+   "goal_reachable_in_some_world",
+   51525
+  ]
+ }
+}

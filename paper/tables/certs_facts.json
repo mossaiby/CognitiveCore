@@ -1,0 +1,10 @@
+{
+ "claims": 559,
+ "claims_on_unsolvable": 549,
+ "valid": 553,
+ "pct": 98.9,
+ "median_ms": 1.984,
+ "covers": 16,
+ "sensing_only_claims": 20,
+ "valid_on_solvable": 10
+}

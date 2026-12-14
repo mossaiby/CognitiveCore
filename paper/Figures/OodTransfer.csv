@@ -1,0 +1,4 @@
+variant,test_d3_mean,test_d3_std,test_d4_mean,test_d4_std,alien_mean,alien_std
+Shallow_L1,100.00,0.00,100.00,0.00,12.50,0.00
+Full_L6,100.00,0.00,100.00,0.00,58.33,23.66
+MinFeat_L6,100.00,0.00,100.00,0.00,91.67,7.22
