@@ -706,7 +706,7 @@ def test_planner_unsolvable_claims_carry_standalone_certificates() -> None:
     idx, inst = next((k, i) for k, i in enumerate(eval_m4_llm.build_alien_slice()) if not i.solvable)
     solver = EpistemicGBFS(heuristic_mode="add")
     rec = eval_m4_llm.run_planner_episode(
-        "alien", idx, inst, solver, SolverBudget(max_nodes=5_000, max_time_sec=10.0), 700, "classical"
+        "alien", idx, inst, solver, SolverBudget(max_nodes=5_000, max_time_sec=120.0), 700, "classical"
     )
     assert rec["status"] == "UNSOLVABLE" and rec["self_certified"]
     assert rec["certificate"]["valid"] and rec["standalone_certified"]

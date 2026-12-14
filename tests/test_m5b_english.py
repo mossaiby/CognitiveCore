@@ -39,10 +39,11 @@ def test_compare_pairs_instances_and_renders(tmp_path: Path) -> None:
     eng = [_ep("alien_en", 0, True, "SOLVED", 50), _ep("alien_en", 1, True, "SOLVED", 50), _ep("alien_en", 2, False, "SOLVED", 50)]
     res = compare(obf, eng, SOLVER)
     assert res["paired_solvable"] == {
-        "n": 2, "both": 1, "only_english": 1, "only_obfuscated": 0, "neither": 0, "mcnemar_exact_p": 1.0,
+        "a": "english", "b": "obfuscated", "n": 2, "both": 1, "only_english": 1, "only_obfuscated": 0,
+        "neither": 0, "mcnemar_exact_p": 1.0,
     }
-    assert res["rows"]["alien"]["false_unsolvable_rate_pct"] == 50.0
-    assert res["rows"]["alien_en"]["false_unsolvable_rate_pct"] == 0.0
+    assert res["rows"]["obfuscated"]["false_unsolvable_rate_pct"] == 50.0
+    assert res["rows"]["english"]["false_unsolvable_rate_pct"] == 0.0
 
     cfg = {"max_steps": 60, "max_retries": 3, "max_time": 1800.0, "max_tokens": 16384, "reasoning_effort": None}
     (tmp_path / "o.json").write_text(json.dumps({"episodes": obf}), encoding="utf-8")
@@ -52,7 +53,17 @@ def test_compare_pairs_instances_and_renders(tmp_path: Path) -> None:
             "--output-json", str(out)]
     assert main(argv) == 0
     md = out.with_suffix(".md").read_text(encoding="utf-8")
-    assert "Obfuscated (M4" in md and "English (`obfuscate=False`)" in md and "McNemar" in md
+    assert "Obfuscated (M4" in md and "Neutral English (`obfuscate=False`" in md and "McNemar" in md
+    assert "Spoiler English" not in md
+
+    spoiler = [_ep("alien_en", 0, True, "SOLVED", 70), _ep("alien_en", 1, True, "UNSOLVABLE", 70),
+               _ep("alien_en", 2, False, "UNSOLVABLE", 70)]
+    (tmp_path / "s.json").write_text(json.dumps({"episodes": spoiler}), encoding="utf-8")
+    assert main([*argv, "--spoiler-english", str(tmp_path / "s.json")]) == 0
+    res3 = json.loads(out.read_text(encoding="utf-8"))
+    assert res3["conditions"] == ["obfuscated", "english", "spoiler_english"]
+    assert len(res3["paired_all"]) == 3
+    assert "Spoiler English (archived M5B" in out.with_suffix(".md").read_text(encoding="utf-8")
 
 
 def test_compare_rejects_mismatched_instances() -> None:

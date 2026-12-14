@@ -52,6 +52,8 @@ from neural_core.llm_baseline import (
     ERR_SYMBOL,
     ERR_UNKNOWN_PRE,
     ERR_VIOLATED_PRE,
+    HISTORY_CHAT,
+    HISTORY_MODES,
     MAX_TOKENS_FIELDS,
     PROTOCOL_FREE,
     PROTOCOL_MENU,
@@ -285,8 +287,12 @@ def run_planner_episode(
     return rec
 
 
-def llm_row_label(protocol: str, model: str, reasoning_effort: str | None = None) -> str:
-    return f"{protocol} [{model}, reasoning={reasoning_effort or 'default'}]"
+def llm_row_label(
+    protocol: str, model: str, reasoning_effort: str | None = None, history_mode: str = HISTORY_CHAT
+) -> str:
+    """Row label; the default chat history mode keeps the M4 labels (and checkpoint keys) unchanged."""
+    hist = "" if history_mode == HISTORY_CHAT else f", history={history_mode}"
+    return f"{protocol} [{model}, reasoning={reasoning_effort or 'default'}{hist}]"
 
 
 def run_llm_row_episode(
@@ -298,10 +304,11 @@ def run_llm_row_episode(
         ok = ep.status == ST_SOLVED and v["valid"]
     else:
         ok = ep.status == ST_UNSOLVABLE  # heuristic claim; NOT a certificate (see self_certified)
-    rec = _base_record(suite, idx, inst, llm_row_label(protocol, model, cfg.reasoning_effort), "llm")
+    rec = _base_record(suite, idx, inst, llm_row_label(protocol, model, cfg.reasoning_effort, cfg.history_mode), "llm")
     rec.update(
         protocol=protocol,
         model=model,
+        history_mode=cfg.history_mode,
         status=ep.status,
         passed=ok,
         unsolvable_claim=ep.unsolvable_claim,
@@ -693,6 +700,13 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
         "hidden thinking: e.g. 8192+ with a large --context-window.",
     )
     p.add_argument(
+        "--history-mode",
+        choices=HISTORY_MODES,
+        default=HISTORY_CHAT,
+        help="Per-decision prompt: chat = M4 prompt (last 16 steps, verbose); markovian = compact one-line-per-step "
+        "full history + state once + menu + current-step feedback. Non-chat modes are tagged in the row label.",
+    )
+    p.add_argument(
         "--max-tokens-field",
         choices=MAX_TOKENS_FIELDS,
         default="max_tokens",
@@ -817,6 +831,7 @@ def main(argv: list[str] | None = None) -> int:
         json_mode=args.json_mode,
         reasoning_effort=args.reasoning_effort,
         request_timeout=args.request_timeout,
+        history_mode=args.history_mode,
     )
     available: list[str] = []
     models: list[str] = []
@@ -875,7 +890,7 @@ def main(argv: list[str] | None = None) -> int:
                 cfg = LLMConfig(**{**cfg_base.__dict__, "model": model, "context_window": ctx_windows[model][0]})
                 client = OpenAICompatClient(cfg)
                 for proto in protocols:
-                    prev = done_eps.get((suite, idx, llm_row_label(proto, model, cfg.reasoning_effort)))
+                    prev = done_eps.get((suite, idx, llm_row_label(proto, model, cfg.reasoning_effort, cfg.history_mode)))
                     if prev is not None:
                         records.append(prev)
                         continue
@@ -908,7 +923,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
     for model in models:
         for proto in protocols:
-            solver_order.append(llm_row_label(proto, model, args.reasoning_effort))
+            solver_order.append(llm_row_label(proto, model, args.reasoning_effort, args.history_mode))
 
     if args.merge_with:
         prior = json.loads(Path(args.merge_with).read_text(encoding="utf-8"))

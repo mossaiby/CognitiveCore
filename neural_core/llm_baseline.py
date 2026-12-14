@@ -50,6 +50,17 @@ PROTOCOL_FREE = "LLM-FreeAction"
 PROTOCOL_MENU = "LLM-ShieldedMenu"
 PROTOCOLS = (PROTOCOL_FREE, PROTOCOL_MENU)
 
+# How the per-decision user message carries the past (each call is a fresh 2-message chat in
+# both modes; nothing accumulates server-side):
+#   * chat      - the M4 prompt: verbose "#i ORACLE ... -> observed ..." lines for the last
+#                 `history_window` steps, the state, the unmet goal literals, menu, feedback.
+#   * markovian - one compact line per executed step for the WHOLE episode
+#                 ("t=1: Q0(O1) -> P1(O1)=FALSE"), the state once (TRUE + UNKNOWN atoms),
+#                 the menu (ShieldedMenu) and the current step's referee feedback only.
+HISTORY_CHAT = "chat"
+HISTORY_MARKOVIAN = "markovian"
+HISTORY_MODES = (HISTORY_CHAT, HISTORY_MARKOVIAN)
+
 DEFAULT_BASE_URL = "http://localhost:11434/v1"
 
 # Episode terminal statuses (ExecutionTrace.status uses the same strings).
@@ -97,6 +108,7 @@ class LLMConfig:
     max_retries_per_step: int = 3
     max_time: float = 60.0
     history_window: int = 16
+    history_mode: str = HISTORY_CHAT
     log_chars: int = 1500
 
     def __post_init__(self) -> None:
@@ -108,6 +120,8 @@ class LLMConfig:
             raise ValueError("context_window must be positive (or None to disable context warnings).")
         if not 0.0 < self.context_warn_frac <= 1.0:
             raise ValueError("context_warn_frac must be in (0, 1].")
+        if self.history_mode not in HISTORY_MODES:
+            raise ValueError(f"history_mode must be one of {HISTORY_MODES}, got {self.history_mode!r}.")
 
     def api_key(self) -> str:
         key = os.environ.get(self.api_key_env, "") if self.api_key_env else ""
@@ -729,6 +743,44 @@ def build_turn_messages(
     ]
 
 
+def _markovian_history_line(step: TraceStep) -> str:
+    line = f"t={step.step_index}: {step.schema_name}({','.join(step.args)})"
+    if step.kind is StepKind.ORACLE:
+        line += " -> " + ", ".join(f"{_fmt_atom(a)}={v.to_str()}" for a, v in step.observations)
+    return line
+
+
+def build_markovian_messages(
+    ser: ProblemSerializer,
+    protocol: str,
+    state: EpistemicState,
+    trace_steps: list[TraceStep],
+    feedback: list[str],
+    menu: list[GroundAction | GroundOracle] | None,
+) -> list[dict[str, str]]:
+    """Markovian prompt: system = rules + output schema + domain + goal; one user message with
+    the compact executed history, the current state (once), the menu and this step's feedback."""
+    parts: list[str] = [f"HISTORY ({len(trace_steps)} executed step(s)):"]
+    parts.extend(_markovian_history_line(s) for s in trace_steps)
+    if not trace_steps:
+        parts.append("(none)")
+    parts.append("")
+    parts.append(ser.state_text(state))
+    if menu is not None:
+        parts.append("")
+        parts.append(menu_text(ser.gp, state, menu))
+    if feedback:
+        parts.append("")
+        parts.append("REFEREE: your previous answer(s) for this step were REJECTED and nothing was executed:")
+        parts.extend(f"- {fb}" for fb in feedback)
+    parts.append("")
+    parts.append("Choose the next step. Reply with exactly one JSON object.")
+    return [
+        {"role": "system", "content": ser.system_prompt(protocol)},
+        {"role": "user", "content": "\n".join(parts)},
+    ]
+
+
 def run_llm_episode(
     problem: Problem,
     hidden_world: HiddenWorld,
@@ -780,7 +832,10 @@ def run_llm_episode(
             if remaining <= 0.0:
                 status = ST_TIMEOUT
                 break
-            msgs = build_turn_messages(ser, protocol, state, steps, feedback, menu, cfg.history_window)
+            if cfg.history_mode == HISTORY_MARKOVIAN:
+                msgs = build_markovian_messages(ser, protocol, state, steps, feedback, menu)
+            else:
+                msgs = build_turn_messages(ser, protocol, state, steps, feedback, menu, cfg.history_window)
             try:
                 resp = client.complete(msgs, timeout=remaining)
             except LLMTimeoutError as e:

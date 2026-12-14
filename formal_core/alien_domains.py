@@ -368,7 +368,7 @@ def _build_alien_auth_deploy(
         cost=2,
     )
     act_fast_cutover = ActionSchema(
-        name="fast_cutover_trap",
+        name="fast_cutover",
         params=(Parameter("?s", "Service"), Parameter("?bt", "BackupToken")),
         preconditions=(
             Literal.pos(Atom("uncorrupted", ("?s",))),
@@ -672,7 +672,7 @@ def _build_alien_dep_resolver(
     # Deceptive legacy shortcut: ignores arch_supported & conflicts, sets target_ready at cost=1,
     # BUT breaks slot_clean AND consumes global cache_token_avail!
     act_install_legacy = ActionSchema(
-        name="install_legacy_trap",
+        name="install_legacy",
         params=(Parameter("?v", "LegacyPkg"), Parameter("?s", "Slot")),
         preconditions=(
             Literal.pos(Atom("belongs_to_target", ("?v", "?s"))),
@@ -690,7 +690,7 @@ def _build_alien_dep_resolver(
     )
     # Distractor experimental branch: consumes cache_token_avail so verify fails!
     act_install_exp = ActionSchema(
-        name="install_exp_trap",
+        name="install_exp",
         params=(Parameter("?v", "ExpPkg"), Parameter("?s", "Slot"), Parameter("?a", "Arch")),
         preconditions=(
             Literal.pos(Atom("belongs_to_target", ("?v", "?s"))),
@@ -1174,7 +1174,7 @@ def _build_alien_circuit_patch(
     # Risky blind live-power test: skips ping, directly powers ?v at cost=1,
     # BUT trips master breaker (`breaker_intact = FALSE`), ruining bus certification!
     act_hot_test = ActionSchema(
-        name="hot_energize_trap",
+        name="hot_energize",
         params=(Parameter("?u", "BusNode"), Parameter("?v", "BusNode"), Parameter("?r", "Relay")),
         preconditions=(
             Literal.pos(Atom("link", ("?u", "?v", "?r"))),
