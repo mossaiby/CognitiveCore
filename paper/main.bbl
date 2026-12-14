@@ -254,13 +254,17 @@ P.~J. Ramadge, W.~M. Wonham, Supervisory control of a class of discrete event
 
 \bibitem{gilmer2017neural}
 J.~Gilmer, S.~S. Schoenholz, P.~F. Riley, O.~Vinyals, G.~E. Dahl, Neural
-  message passing for quantum chemistry, arXiv preprint arXiv:1704.01212
-  (2017).
+  message passing for quantum chemistry, in: Proceedings of the 34th
+  International Conference on Machine Learning, Vol.~70 of Proceedings of
+  Machine Learning Research, PMLR, 2017, pp. 1263--1272.
 
-\bibitem{schlichtkrull2017modeling}
+\bibitem{schlichtkrull2018modeling}
 M.~Schlichtkrull, T.~N. Kipf, P.~Bloem, R.~v.~d. Berg, I.~Titov, M.~Welling,
-  Modeling relational data with graph convolutional networks, arXiv preprint
-  arXiv:1703.06103 (2017).
+  Modeling relational data with graph convolutional networks, in: The Semantic
+  Web: 15th International Conference, ESWC 2018, Vol. 10843 of Lecture Notes in
+  Computer Science, Springer, 2018, pp. 593--607.
+\newblock \href {https://doi.org/10.1007/978-3-319-93417-4_38}
+  {\path{doi:10.1007/978-3-319-93417-4_38}}.
 
 \bibitem{mcnemar1947note}
 Q.~McNemar, Note on the sampling error of the difference between correlated

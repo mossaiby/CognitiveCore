@@ -173,6 +173,23 @@ def export_scaled() -> None:
             lines.append(r"\midrule")
     write(TAB / "scaled.tex", "\n".join(lines) + "\n")
 
+    # per-suite breakdown (Tier-2 solvable passed and all instances passed)
+    lines = []
+    for solver, budget, label in SCALED_ROWS:
+        cells = [label]
+        for suite in ("test_d3", "test_d4", "alien"):
+            r = rows[(suite, solver, budget)]
+            a = r["all"]
+            cells.append(cat(r, "Tier2-Solvable"))
+            if r.get("n_seeds", 1) > 1:
+                cells.append(m(f"{a['seed_mean']:.1f} \\pm {a['seed_std']:.1f}"))
+            else:
+                cells.append(m(f"{a['pct']:.1f}"))
+        lines.append(" & ".join(cells) + r" \\")
+        if label.startswith("FD-K0 (GBFS") or label.startswith("GBFS"):
+            lines.append(r"\midrule")
+    write(TAB / "scaled_suites.tex", "\n".join(lines) + "\n")
+
     # excess oracles per suite (figure data)
     with open(FIG / "ExcessOracles.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)

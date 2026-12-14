@@ -87,3 +87,13 @@ benchmarks/diag_m5d_heldout_full.py.
 - Section 7.1/7.2 moved to Appendix C. FONDANT (arXiv 2609.35160) cited. Bib: 9 preprints -> published versions, Bryant initials, TODO notes removed.
 - Not done: sampled-decoding rerun (box busy). Miro-Lopez-Feliu "duplicate author" is not an error: arXiv lists Oriol and Oscar as two authors.
 - Reviewer misreadings: "action a" (paper uses alpha); Fig 1 clipping (not clipped in current PDF); macro 2,755 ms is over all 26 instances (3,763 ms is the Tier-2 solvable subset).
+
+## Adversarial review 3 (2026-12-15)
+
+- Fixed: Gilmer (ICML 2017, PMLR 70) and Schlichtkrull (ESWC 2018, LNCS 10843) now cite published versions (key renamed schlichtkrull2018modeling); Fig. 1 border widened to 6 pt (was not clipped; text extraction only).
+- Added Table ScaledSuites (per-suite rates; exported by export_results.py). It shows MinFeat_L6 [2 s] at 74.0% on ALIEN, below GBFS on ALIEN Tier-2 solvable; stated in RQ2.
+- RQ2: reruns explained (scaled eval logged counts, not traces). RQ3: instance-level certificate gap explained (A* acts once before the revealing test; checked locally on test_d3 #48, #52, #54).
+- RQ5: noted that keeping the "opaque identifiers" rule could only work against the English runs.
+- Already in place: Table 8 dagger; lm_factory/lm_rhw spelling; 2,755 ms matches m3b_lockin_macros.json; highlights.tex.
+- Declined: renaming alpha (distinct from a in STIX); Proposition environments (house rule; soundness argued in prose); Miro-Lopez-Feliu duplicate (arXiv lists both authors).
+- Open: sampled-decoding control (needs the box); make the GitHub repo public.
