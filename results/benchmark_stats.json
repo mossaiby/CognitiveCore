@@ -1,0 +1,1929 @@
+{
+ "test_d3|ARCH_CONTINGENCY_GATE": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 282,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    29,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    33,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": [
+    29,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 257,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 257,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 212,
+   "actions": 307,
+   "oracles": 50,
+   "unknown": 6,
+   "fd_run": null
+  }
+ ],
+ "test_d3|ARCH_COUPLED_PAIR": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    23,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    21,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    24,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    23,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": [
+    26,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 124,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 148,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 104,
+   "actions": 124,
+   "oracles": 60,
+   "unknown": 6,
+   "fd_run": null
+  }
+ ],
+ "test_d4|ARCH_CONTINGENCY_GATE": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 398,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    41,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    28,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    41,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    28,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    28,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    30,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    39,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    30,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    28,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    32,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    48,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    28,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    32,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": [
+    48,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 362,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 362,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 16,
+   "atoms": 282,
+   "actions": 434,
+   "oracles": 72,
+   "unknown": 8,
+   "fd_run": null
+  }
+ ],
+ "test_d4|ARCH_COUPLED_PAIR": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    27,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    27,
+    7
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    27,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    29,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    24,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    24,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    26,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    24,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    24,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    24,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    27,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    29,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    27,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": [
+    29,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 177,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 207,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 139,
+   "actions": 177,
+   "oracles": 90,
+   "unknown": 8,
+   "fd_run": null
+  }
+ ],
+ "alien|ALIEN_AUTH_DEPLOY": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": [
+    8,
+    7
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 89,
+   "actions": 89,
+   "oracles": 26,
+   "unknown": 14,
+   "fd_run": [
+    10,
+    10
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": [
+    8,
+    7
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 89,
+   "actions": 89,
+   "oracles": 26,
+   "unknown": 14,
+   "fd_run": [
+    10,
+    10
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": [
+    8,
+    8
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 89,
+   "actions": 89,
+   "oracles": 26,
+   "unknown": 14,
+   "fd_run": [
+    10,
+    11
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": [
+    8,
+    7
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 89,
+   "actions": 89,
+   "oracles": 26,
+   "unknown": 14,
+   "fd_run": [
+    10,
+    10
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 11,
+   "atoms": 63,
+   "actions": 55,
+   "oracles": 17,
+   "unknown": 11,
+   "fd_run": null
+  }
+ ],
+ "alien|ALIEN_DEP_RESOLVER": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    5
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    6
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    4
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    5
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": [
+    10,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 22,
+   "atoms": 183,
+   "actions": 203,
+   "oracles": 8,
+   "unknown": 8,
+   "fd_run": null
+  }
+ ],
+ "alien|ALIEN_LAB_ASSAY": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 10,
+   "atoms": 38,
+   "actions": 38,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 10,
+   "atoms": 38,
+   "actions": 38,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 50,
+   "actions": 63,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 10,
+   "atoms": 38,
+   "actions": 38,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 10,
+   "atoms": 38,
+   "actions": 38,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": [
+    9,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 13,
+   "atoms": 51,
+   "actions": 84,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 50,
+   "actions": 63,
+   "oracles": 7,
+   "unknown": 10,
+   "fd_run": null
+  }
+ ],
+ "alien|ALIEN_CIRCUIT_PATCH": [
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 12,
+   "unknown": 6,
+   "fd_run": [
+    4,
+    2
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 15,
+   "atoms": 180,
+   "actions": 398,
+   "oracles": 16,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 12,
+   "unknown": 6,
+   "fd_run": [
+    4,
+    2
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 15,
+   "atoms": 180,
+   "actions": 398,
+   "oracles": 16,
+   "unknown": 8,
+   "fd_run": [
+    5,
+    5
+   ]
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 12,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 179,
+   "actions": 270,
+   "oracles": 16,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier1-Observable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 0,
+   "unknown": 0,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 12,
+   "unknown": 6,
+   "fd_run": [
+    4,
+    2
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 15,
+   "atoms": 180,
+   "actions": 398,
+   "oracles": 16,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 12,
+   "unknown": 6,
+   "fd_run": [
+    4,
+    3
+   ]
+  },
+  {
+   "category": "Tier2-Solvable",
+   "objects": 15,
+   "atoms": 180,
+   "actions": 398,
+   "oracles": 16,
+   "unknown": 8,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 12,
+   "atoms": 94,
+   "actions": 173,
+   "oracles": 12,
+   "unknown": 6,
+   "fd_run": null
+  },
+  {
+   "category": "Tier2-Unsolvable",
+   "objects": 14,
+   "atoms": 179,
+   "actions": 270,
+   "oracles": 16,
+   "unknown": 8,
+   "fd_run": null
+  }
+ ]
+}

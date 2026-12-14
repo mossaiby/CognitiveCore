@@ -50,7 +50,7 @@ C.~Muise, V.~Belle, S.~McIlraith, Computing contingent plans via fully
 B.~Bonet, H.~Geffner, Planning under partial observability by classical
   replanning: Theory and experiments, in: Proceedings of the Twenty-Second
   International Joint Conference on Artificial Intelligence (IJCAI), 2011, pp.
-  1936--1941, tODO: verify pages against the IJCAI 2011 proceedings.
+  1936--1941.
 
 \bibitem{brafman2012replanning}
 R.~I. Brafman, G.~Shani, Replanning in domains with partial information and
@@ -75,15 +75,22 @@ S.~Eriksson, G.~R{\"o}ger, M.~Helmert, Inductive certificates of unsolvability
 \newblock \href {https://doi.org/10.24963/ijcai.2018/730}
   {\path{doi:10.24963/ijcai.2018/730}}.
 
-\bibitem{valmeekam2022planbench}
+\bibitem{valmeekam2023planbench}
 K.~Valmeekam, M.~Marquez, A.~Olmo, S.~Sreedharan, S.~Kambhampati, {PlanBench}:
   An extensible benchmark for evaluating large language models on planning and
-  reasoning about change, arXiv preprint arXiv:2206.10498 (2022).
+  reasoning about change, in: Advances in Neural Information Processing Systems
+  36, Neural Information Processing Systems Foundation, Inc. (NeurIPS), 2023,
+  pp. 38975--38987.
+\newblock \href {https://doi.org/10.52202/075280-1693}
+  {\path{doi:10.52202/075280-1693}}.
 
 \bibitem{valmeekam2023planning}
 K.~Valmeekam, M.~Marquez, S.~Sreedharan, S.~Kambhampati, On the planning
-  abilities of large language models : A critical investigation, arXiv preprint
-  arXiv:2305.15771 (2023).
+  abilities of large language models - a critical investigation, in: Advances
+  in Neural Information Processing Systems 36, Neural Information Processing
+  Systems Foundation, Inc. (NeurIPS), 2023, pp. 75993--76005.
+\newblock \href {https://doi.org/10.52202/075280-3320}
+  {\path{doi:10.52202/075280-3320}}.
 
 \bibitem{valmeekam2024llms}
 K.~Valmeekam, K.~Stechly, S.~Kambhampati, {LLMs} still can't plan; can {LRMs}?
@@ -100,28 +107,44 @@ O.~Miro-Lopez-Feliu, O.~M. L{\'o}pez-Feliu, V.~Gimenez-Abalos,
   claims of {LLM-Based} agents against formal semantics, arXiv preprint
   arXiv:2610.22469 (2026).
 
-\bibitem{toyer2019asnets}
-S.~Toyer, F.~Trevizan, S.~Thi{\'e}baux, L.~Xie, {ASNets}: Deep learning for
-  generalised planning, arXiv preprint arXiv:1908.01362 (2019).
+\bibitem{toyer2020asnets}
+S.~Toyer, S.~Thi{\'e}baux, F.~Trevizan, L.~Xie, {ASNets}: Deep learning for
+  generalised planning, Journal of Artificial Intelligence Research 68 (2020)
+  1--68.
+\newblock \href {https://doi.org/10.1613/jair.1.11633}
+  {\path{doi:10.1613/jair.1.11633}}.
 
-\bibitem{stahlberg2021learning}
+\bibitem{stahlberg2022learning}
 S.~St{\r{a}}hlberg, B.~Bonet, H.~Geffner, Learning general optimal policies
-  with graph neural networks: Expressive power, transparency, and limits, arXiv
-  preprint arXiv:2109.10129 (2021).
+  with graph neural networks: Expressive power, transparency, and limits,
+  Proceedings of the International Conference on Automated Planning and
+  Scheduling 32 (2022) 629--637.
+\newblock \href {https://doi.org/10.1609/icaps.v32i1.19851}
+  {\path{doi:10.1609/icaps.v32i1.19851}}.
 
-\bibitem{stahlberg2024learning}
+\bibitem{stahlberg2025learning}
 S.~St{\r{a}}hlberg, B.~Bonet, H.~Geffner, Learning more expressive general
-  policies for classical planning domains, arXiv preprint arXiv:2403.11734
-  (2024).
+  policies for classical planning domains, Proceedings of the AAAI Conference
+  on Artificial Intelligence 39~(25) (2025) 26697--26706.
+\newblock \href {https://doi.org/10.1609/aaai.v39i25.34872}
+  {\path{doi:10.1609/aaai.v39i25.34872}}.
 
 \bibitem{chen2024return}
 D.~Z. Chen, F.~Trevizan, S.~Thi{\'e}baux, Return to tradition: Learning
-  reliable heuristics with classical machine learning, arXiv preprint
-  arXiv:2403.16508 (2024).
+  reliable heuristics with classical machine learning, Proceedings of the
+  International Conference on Automated Planning and Scheduling 34 (2024)
+  68--76.
+\newblock \href {https://doi.org/10.1609/icaps.v34i1.31462}
+  {\path{doi:10.1609/icaps.v34i1.31462}}.
 
 \bibitem{hofmann2024learning}
 T.~Hofmann, H.~Geffner, Learning generalized policies for fully observable
-  non-deterministic planning domains, arXiv preprint arXiv:2404.02499 (2024).
+  non-deterministic planning domains, in: Proceedings of the Thirty-Third
+  International Joint Conference on Artificial Intelligence, International
+  Joint Conferences on Artificial Intelligence Organization, 2024, pp.
+  6733--6742.
+\newblock \href {https://doi.org/10.24963/ijcai.2024/744}
+  {\path{doi:10.24963/ijcai.2024/744}}.
 
 \bibitem{mangannavar2025gammazero}
 R.~Mangannavar, P.~Tadepalli, {GammaZero}: Learning to guide {POMDP} belief
@@ -135,18 +158,25 @@ R.~Mangannavar, P.~Dugar, P.~Tadepalli, {GADAR}: Generalizing across domains
 
 \bibitem{belcamino2026generalization}
 V.~Belcamino, N.~Attolino, A.~Capitanelli, F.~Mastrogiovanni, On the
-  generalization gap in {LLM} planning: Tests and verifier-reward {RL}, arXiv
-  preprint arXiv:2601.14456 (2026).
+  generalization gap in {LLM} planning: Tests and verifier-reward {RL}, in:
+  2026 IEEE/ASME International Conference on Advanced Intelligent Mechatronics
+  (AIM), IEEE, 2026, pp. 1--8.
+\newblock \href {https://doi.org/10.1109/aim65483.2026.11657905}
+  {\path{doi:10.1109/aim65483.2026.11657905}}.
 
 \bibitem{burigana2026epistemic}
 A.~Burigana, F.~Fabiano, The epistemic planning domain definition language:
   Official guideline, arXiv preprint arXiv:2601.20969 (2026).
 
 \bibitem{bryant1986graph}
-Bryant, Graph-based algorithms for boolean function manipulation, IEEE
+R.~E. Bryant, Graph-based algorithms for boolean function manipulation, IEEE
   Transactions on Computers C-35~(8) (1986) 677--691.
 \newblock \href {https://doi.org/10.1109/tc.1986.1676819}
   {\path{doi:10.1109/tc.1986.1676819}}.
+
+\bibitem{aminof2026fondant}
+B.~Aminof, T.~K. Nguyen, S.~Rubin, {FONDANT}: Strong and best-effort planning
+  via antichains, arXiv preprint arXiv:2609.35160 (2026).
 
 \bibitem{lipovetzky2016traps}
 N.~Lipovetzky, C.~Muise, H.~Geffner, Traps, invariants, and dead-ends,
@@ -181,8 +211,10 @@ D.~C.-J. Fang, T.-W. Ke, Information seeking for robust decision making under
 
 \bibitem{kambhampati2024llms}
 S.~Kambhampati, K.~Valmeekam, L.~Guan, M.~Verma, K.~Stechly, S.~Bhambri,
-  L.~Saldyt, A.~Murthy, {LLMs} can't plan, but can help planning in
-  {LLM-Modulo} frameworks, arXiv preprint arXiv:2402.01817 (2024).
+  L.~Saldyt, A.~Murthy, Position: {LLMs} can't plan, but can help planning in
+  {LLM-Modulo} frameworks, in: Proceedings of the 41st International Conference
+  on Machine Learning, Vol. 235 of Proceedings of Machine Learning Research,
+  2024.
 
 \bibitem{alshiekh2018safe}
 M.~Alshiekh, R.~Bloem, R.~Ehlers, B.~K{\"o}nighofer, S.~Niekum, U.~Topcu, Safe
@@ -270,13 +302,11 @@ B.~Bonet, H.~Geffner, Planning as heuristic search, Artificial Intelligence
 \bibitem{qwenmodels2026}
 {Qwen Team}, Qwen open-weight models: \texttt{qwen3.5:4b}, \texttt{qwen3.8:27b}
   and \texttt{qwen4:35b-a3b} (ollama library tags),
-  \url{https://ollama.com/library}, accessed 2026-12-13; TODO: replace with the
-  model cards or technical reports and record the exact model digests (2026).
+  \url{https://ollama.com/library}, accessed 2026-12-13 (2026).
 
 \bibitem{ollama2026}
-{Ollama}, Ollama: run large language models locally, \url{https://ollama.com},
-  accessed 2026-12-13; TODO: add the server version used on the evaluation host
-  (2026).
+{Ollama}, Ollama: run large language models locally, version 0.40.21,
+  \url{https://ollama.com}, accessed 2026-12-13 (2026).
 
 \bibitem{botea2005macro}
 A.~Botea, M.~Enzenberger, M.~Mueller, J.~Schaeffer, {Macro-FF}: Improving {AI}

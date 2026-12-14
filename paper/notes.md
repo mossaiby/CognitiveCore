@@ -75,3 +75,15 @@ benchmarks/diag_m5d_heldout_full.py.
 - n_min: TEST min(d,4) active unknowns (plus as many decoys); ALIEN hand-set lower bounds; no
   passed episode went below it.
 - Ollama 0.40.21, Q4_K_M; qwen3.5:4b model file was replaced after the runs (digest TODO).
+
+## Adversarial review 2 (2026-12-14): what was checked and changed
+
+- Abstract claimed English names fail on procedural tasks: never tested (TEST has opaque names only). Rewritten.
+- Table 7 used model-emitted certificates (always 0). Now referee certificates: opaque 3/4, neutral 4/4, spoiler 4/4 (m5d_forensics.json).
+- MinFeat timeouts: 100 failed solvable episodes; 88 sensing-only (world unchanged); 12 rerun x3 on the laptop GPU and replayed: all final states still solvable (results/m5e_timeouts.*). Claim upgraded: never left a solvable plant in a dead end.
+- FD-K0/GBFS trap instances (ALIEN 27, 59, 61): A*(h_max) solved all three; MinFeat solved them with 2/3 seeds at 5k nodes.
+- Added Table Stats (benchmarks/diag_benchmark_stats.py -> paper/tables/stats.tex) and training details (from results/m3*_train_*.json and neural_core/train.py).
+- ContingentInductiveSet demoted to "supported, not evaluated". Certificate root renamed s_r.
+- Section 7.1/7.2 moved to Appendix C. FONDANT (arXiv 2609.35160) cited. Bib: 9 preprints -> published versions, Bryant initials, TODO notes removed.
+- Not done: sampled-decoding rerun (box busy). Miro-Lopez-Feliu "duplicate author" is not an error: arXiv lists Oriol and Oscar as two authors.
+- Reviewer misreadings: "action a" (paper uses alpha); Fig 1 clipping (not clipped in current PDF); macro 2,755 ms is over all 26 instances (3,763 ms is the Tier-2 solvable subset).

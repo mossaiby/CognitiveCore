@@ -291,11 +291,21 @@ def export_english() -> None:
     d = load("m5b_alien_english_ablation.json")
     conds = ("obfuscated", "english", "spoiler_english")
     R = d["rows"]
+    # M5D: referee (post-hoc) certificates on the correct claims, as in Table llm; the model emits none
+    f = load("m5d_forensics.json")
+    run_of = {"obfuscated": ("M4 (opaque, chat history)", "alien"),
+              "english": ("M5C neutral English", "alien_en"),
+              "spoiler_english": ("M5B spoiler English", "alien_en")}
+    posthoc = {k: sum(1 for c in f["llm_claims"]
+                      if c["run"] == run and c["suite"] == suite and not c["solvable"]
+                      and c["solver"] == "LLM-FreeAction [qwen3.8:27b, reasoning=default]"
+                      and c["posthoc_certificate"]["valid"])
+               for k, (run, suite) in run_of.items()}
     spec = [
         ("verified solved (of 12)", lambda k: m(R[k]["verified_solvable"].split("/")[0])),
         ("UNSOLVABLE claims, correct/made", lambda k: m(f"{R[k]['unsolvable_claims_correct']}/{R[k]['unsolvable_claims']}")),
         ("false-unsolvable rate [\\%]", lambda k: num(R[k]["false_unsolvable_rate_pct"], 1)),
-        ("certified UNSOLVABLE (of 4)", lambda k: m(R[k]["certified_unsolvable"].split("/")[0])),
+        ("certified UNSOLVABLE$^{\\dagger}$ (of 4)", lambda k: m(str(posthoc[k]))),
         ("excess oracle calls", lambda k: num(R[k]["excess_oracles"])),
         ("LLM calls per episode", lambda k: num(R[k]["avg_llm_calls_per_ep"])),
         ("tokens per episode", lambda k: thousands(R[k]["avg_tokens_per_ep"])),
