@@ -4,7 +4,8 @@ STRICT SCIENTIFIC INTEGRITY INVARIANT:
 This module has ZERO imports from `formal_core.generator` and shares zero builder/trap
 helpers with the synthetic training archetypes. It uses Python standard library + core
 `formal_core` kernel/schema primitives only, and applies standalone deterministic
-alpha-renaming (`T*/P*/O*/A*/Q*/V*`) before returning benchmark instances.
+alpha-renaming (`T*/P*/O*/A*/Q*/V*`) before returning benchmark instances
+(`obfuscate=False` keeps the English names, for the M5B ablation only).
 """
 
 from __future__ import annotations
@@ -195,6 +196,23 @@ def _anonymize_problem(
     return anon_domain, anon_prob, anon_world
 
 
+def _maybe_anonymize(
+    domain: Domain,
+    problem: Problem,
+    hidden_world: HiddenWorld,
+    anon_seed: int,
+    obfuscate: bool,
+) -> tuple[Domain, Problem, HiddenWorld]:
+    """Alpha-rename (the frozen default), or return the original English instance unchanged.
+
+    `obfuscate=False` is an ablation only: the two outputs are isomorphic, since the
+    obfuscated instance is exactly `_anonymize_problem` applied to the English one.
+    """
+    if obfuscate:
+        return _anonymize_problem(domain, problem, hidden_world, seed=anon_seed)
+    return domain, problem, hidden_world
+
+
 def _finalize_init_and_world(
     domain: Domain,
     objects: tuple[Object, ...],
@@ -272,6 +290,7 @@ def _build_alien_auth_deploy(
     tier: int,
     solvable: bool,
     variant_idx: int,
+    obfuscate: bool = True,
 ) -> AlienInstance:
     rng = random.Random(seed)
     types = (
@@ -535,7 +554,7 @@ def _build_alien_auth_deploy(
         tier=tier,
         prob_name=f"alien_auth_{seed}",
     )
-    ad, ap, aw = _anonymize_problem(domain, raw_prob, raw_world, seed=seed + 10000)
+    ad, ap, aw = _maybe_anonymize(domain, raw_prob, raw_world, seed + 10000, obfuscate)
     return AlienInstance(
         domain=ad,
         problem=ap,
@@ -556,6 +575,7 @@ def _build_alien_dep_resolver(
     tier: int,
     solvable: bool,
     variant_idx: int,
+    obfuscate: bool = True,
 ) -> AlienInstance:
     rng = random.Random(seed)
     types = (
@@ -805,7 +825,7 @@ def _build_alien_dep_resolver(
         tier=tier,
         prob_name=f"alien_dep_{seed}",
     )
-    ad, ap, aw = _anonymize_problem(domain, raw_prob, raw_world, seed=seed + 20000)
+    ad, ap, aw = _maybe_anonymize(domain, raw_prob, raw_world, seed + 20000, obfuscate)
     return AlienInstance(
         domain=ad,
         problem=ap,
@@ -826,6 +846,7 @@ def _build_alien_lab_assay(
     tier: int,
     solvable: bool,
     variant_idx: int,
+    obfuscate: bool = True,
 ) -> AlienInstance:
     rng = random.Random(seed)
     types = (
@@ -1047,7 +1068,7 @@ def _build_alien_lab_assay(
         tier=tier,
         prob_name=f"alien_assay_{seed}",
     )
-    ad, ap, aw = _anonymize_problem(domain, raw_prob, raw_world, seed=seed + 30000)
+    ad, ap, aw = _maybe_anonymize(domain, raw_prob, raw_world, seed + 30000, obfuscate)
     return AlienInstance(
         domain=ad,
         problem=ap,
@@ -1068,6 +1089,7 @@ def _build_alien_circuit_patch(
     tier: int,
     solvable: bool,
     variant_idx: int,
+    obfuscate: bool = True,
 ) -> AlienInstance:
     rng = random.Random(seed)
     types = (Type("BusNode"), Type("Relay"), Type("SpareFuse"), Type("ProbePin"))
@@ -1321,7 +1343,7 @@ def _build_alien_circuit_patch(
         tier=tier,
         prob_name=f"alien_circuit_{seed}",
     )
-    ad, ap, aw = _anonymize_problem(domain, raw_prob, raw_world, seed=seed + 40000)
+    ad, ap, aw = _maybe_anonymize(domain, raw_prob, raw_world, seed + 40000, obfuscate)
     return AlienInstance(
         domain=ad,
         problem=ap,
@@ -1342,10 +1364,12 @@ _BUILDERS = {
 }
 
 
-def generate_alien_suite(seed: int = 700) -> tuple[AlienInstance, ...]:
+def generate_alien_suite(seed: int = 700, obfuscate: bool = True) -> tuple[AlienInstance, ...]:
     """Generate the frozen 32-instance Alien anti-shortcut suite (8 per domain).
 
     Per domain: 2 Tier-1 observable + 4 Tier-2 solvable + 2 Tier-2 provably unsolvable.
+    `obfuscate=False` (ablation only) skips the alpha-renaming and keeps the original
+    English type/predicate/object/action/oracle names; the default output is unchanged.
     """
     instances: list[AlienInstance] = []
     for d_idx, dom_name in enumerate(ALIEN_DOMAIN_NAMES):
@@ -1353,11 +1377,11 @@ def generate_alien_suite(seed: int = 700) -> tuple[AlienInstance, ...]:
         base = seed + d_idx * 100
         # 2 Tier-1 observable
         for i in range(2):
-            instances.append(builder(base + i, 1, True, i))
+            instances.append(builder(base + i, 1, True, i, obfuscate))
         # 4 Tier-2 solvable
         for i in range(4):
-            instances.append(builder(base + 20 + i, 2, True, i))
+            instances.append(builder(base + 20 + i, 2, True, i, obfuscate))
         # 2 Tier-2 unsolvable
         for i in range(2):
-            instances.append(builder(base + 50 + i, 2, False, i))
+            instances.append(builder(base + 50 + i, 2, False, i, obfuscate))
     return tuple(instances)

@@ -638,9 +638,15 @@ def test_shards_partition_the_slice_and_merge_by_resume(tmp_path: Path) -> None:
     assert payload["tables"]["alien"][0]["unsolvable_claims"] == 4
 
 
-def _fake_ep(suite: str, idx: int, solver: str, kind: str, solvable: bool, status: str, certified: bool) -> dict[str, Any]:
+def _fake_ep(
+    suite: str, idx: int, solver: str, kind: str, solvable: bool, status: str, certified: bool, cert_valid: bool = True
+) -> dict[str, Any]:
     passed = (status == "SOLVED" and solvable) or (status == "UNSOLVABLE" and not solvable and (certified or kind == "llm"))
-    return {
+    cert = {}
+    if kind != "llm" and status == "UNSOLVABLE":
+        cert = {"certificate": {"kind": "FactClosure", "size": 3, "valid": cert_valid, "verify_ms": 1.0,
+                                "emit_ms": 1.0, "covers_instance": False}}
+    return {**cert,
         "suite": suite, "index": idx, "category": "Tier1" if solvable else "Tier2-Unsolvable", "family": "f",
         "solvable": solvable, "min_oracles": 0, "solver": solver, "solver_kind": kind, "model": "m",
         "status": status, "passed": passed, "unsolvable_claim": status == "UNSOLVABLE",
@@ -657,10 +663,11 @@ def test_report_separates_certified_proofs_from_llm_guesses(tmp_path: Path) -> N
     as a claim (precision/F1). --rerender rebuilds the report and adds a pooled Overall table."""
     from neural_core import eval_m4_llm
 
-    plan, llm = "Planner", "LLM-FreeAction [m, reasoning=default]"
+    plan, llm, nocert = "Planner", "LLM-FreeAction [m, reasoning=default]", "Planner-NoCert"
     eps = []
     for suite in ("test_d3", "alien"):
         eps += [
+            _fake_ep(suite, 1, nocert, "classical", False, "UNSOLVABLE", True, cert_valid=False),
             _fake_ep(suite, 0, plan, "classical", True, "SOLVED", False),
             _fake_ep(suite, 1, plan, "classical", False, "UNSOLVABLE", True),
             _fake_ep(suite, 0, llm, "llm", True, "UNSOLVABLE", False),  # false claim
@@ -684,5 +691,60 @@ def test_report_separates_certified_proofs_from_llm_guesses(tmp_path: Path) -> N
     assert (rows[llm]["unsolvable_claims_correct"], rows[llm]["unsolvable_claims"]) == (2, 4)
     assert rows[llm]["unsolv_claim_precision_pct"] == 50.0 and rows[llm]["unsolv_claim_f1_pct"] == 66.7
     assert rows[llm]["false_unsolvable_rate_pct"] == 100.0
+    # search-verified but without a checkable standalone certificate: not a standalone proof
+    assert rows[nocert]["search_certified_unsolvable"] == "2/2" and rows[nocert]["certified_unsolvable"] == "0/2"
     md = path.with_suffix(".md").read_text(encoding="utf-8")
     assert "Overall: TEST d=3 + ALIEN (4)" in md and "**Test GPU**" in md
+    assert "Verified Solvable (x/2)" in md and "Certified Unsolvable (x/2, standalone search-free proof)" in md
+    assert "Standalone unsolvability certificates" in md
+
+
+def test_planner_unsolvable_claims_carry_standalone_certificates() -> None:
+    """Live planner episodes attach a search-free certificate; trace replay reproduces it post hoc."""
+    from neural_core import eval_m4_llm
+
+    idx, inst = next((k, i) for k, i in enumerate(eval_m4_llm.build_alien_slice()) if not i.solvable)
+    solver = EpistemicGBFS(heuristic_mode="add")
+    rec = eval_m4_llm.run_planner_episode(
+        "alien", idx, inst, solver, SolverBudget(max_nodes=5_000, max_time_sec=10.0), 700, "classical"
+    )
+    assert rec["status"] == "UNSOLVABLE" and rec["self_certified"]
+    assert rec["certificate"]["valid"] and rec["standalone_certified"]
+    replayed = eval_m4_llm.certify_planner_episode(inst, rec)
+    assert replayed["valid"] and replayed["kind"] == rec["certificate"]["kind"]
+    assert replayed["size"] == rec["certificate"]["size"]
+
+    payload = {"config": {"full": False}, "episodes": [{k: v for k, v in rec.items() if k != "certificate"}]}
+    assert eval_m4_llm.ensure_certificates(payload) == 1
+    assert payload["episodes"][0]["certificate"]["valid"] and payload["episodes"][0]["standalone_certified"]
+    assert eval_m4_llm.ensure_certificates(payload) == 0  # idempotent
+
+
+def test_alien_english_suite_runs_same_instances(tmp_path: Path) -> None:
+    """--suites alien_en evaluates the same ALIEN slice with English (non-obfuscated) symbols."""
+    from neural_core import eval_m4_llm
+
+    en, obf = eval_m4_llm.build_alien_english_slice(), eval_m4_llm.build_alien_slice()
+    assert [(i.seed, i.tier, i.solvable, i.domain_family) for i in en] == [
+        (i.seed, i.tier, i.solvable, i.domain_family) for i in obf
+    ]
+    prompts: list[str] = []
+
+    def responder(body: dict[str, Any]) -> str:
+        prompts.append(body["messages"][0]["content"])
+        return '{"kind": "UNSOLVABLE"}'
+
+    out = tmp_path / "en.json"
+    argv = [
+        "--suites", "alien_en", "--categories", "Tier2-Unsolvable", "--limit", "1", "--skip-neural",
+        "--skip-classical", "--model", "mock-model", "--protocols", "LLM-FreeAction", "--context-window", "off",
+        "--output-json", str(out),
+    ]
+    with _MockOpenAIServer(responder) as srv:
+        assert eval_m4_llm.main(["--base-url", srv.base_url, *argv]) == 0
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    assert [e["suite"] for e in payload["episodes"]] == ["alien_en"]
+    sys_prompt = next(p for p in prompts if "symbolic world" in p)
+    english = [a.name for a in en[[i for i, x in enumerate(en) if not x.solvable][0]].domain.actions]
+    assert any(name in sys_prompt for name in english)
+    assert "ALIEN English (obfuscate=False)" in payload["markdown"]

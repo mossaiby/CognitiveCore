@@ -1,0 +1,393 @@
+{
+ "milestone": "M5B",
+ "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+ "rows": {
+  "alien": {
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "kind": "llm",
+   "episodes": 16,
+   "tier1": "3/4",
+   "tier2_solvable": "3/8",
+   "tier2_unsolv_claim_correct": "4/4",
+   "tier2_unsolv_self_certified": "0/4",
+   "verified_solvable": "6/12",
+   "certified_unsolvable": "0/4",
+   "search_certified_unsolvable": "0/4",
+   "certificate_kinds": {},
+   "unsolvable_claims": 10,
+   "unsolvable_claims_correct": 4,
+   "unsolv_claim_precision_pct": 40.0,
+   "unsolv_claim_recall_pct": 100.0,
+   "unsolv_claim_f1_pct": 57.1,
+   "legal_trace_pct": 100.0,
+   "blocked_illegal_per_ep": 0.38,
+   "unknown_precond_per_ep": 0.0,
+   "parse_errors_per_ep": 0.0,
+   "unknown_symbol_per_ep": 0.0,
+   "violated_precond_per_ep": 0.38,
+   "false_unsolvable_rate_pct": 50.0,
+   "excess_oracles": 1.67,
+   "avg_cost": 11.33,
+   "avg_tokens_per_ep": 35092.4,
+   "avg_reasoning_tokens_per_ep": 0,
+   "avg_llm_calls_per_ep": 7.19,
+   "context_warning_eps": 0,
+   "avg_wall_sec": 235.108,
+   "statuses": {
+    "SOLVED": 6,
+    "UNSOLVABLE": 10
+   }
+  },
+  "alien_en": {
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "kind": "llm",
+   "episodes": 16,
+   "tier1": "4/4",
+   "tier2_solvable": "8/8",
+   "tier2_unsolv_claim_correct": "4/4",
+   "tier2_unsolv_self_certified": "0/4",
+   "verified_solvable": "12/12",
+   "certified_unsolvable": "0/4",
+   "search_certified_unsolvable": "0/4",
+   "certificate_kinds": {},
+   "unsolvable_claims": 4,
+   "unsolvable_claims_correct": 4,
+   "unsolv_claim_precision_pct": 100.0,
+   "unsolv_claim_recall_pct": 100.0,
+   "unsolv_claim_f1_pct": 100.0,
+   "legal_trace_pct": 100.0,
+   "blocked_illegal_per_ep": 0.0,
+   "unknown_precond_per_ep": 0.0,
+   "parse_errors_per_ep": 0.0,
+   "unknown_symbol_per_ep": 0.0,
+   "violated_precond_per_ep": 0.0,
+   "false_unsolvable_rate_pct": 0.0,
+   "excess_oracles": 1.62,
+   "avg_cost": 14,
+   "avg_tokens_per_ep": 27044.6,
+   "avg_reasoning_tokens_per_ep": 0,
+   "avg_llm_calls_per_ep": 10.12,
+   "context_warning_eps": 0,
+   "avg_wall_sec": 114.012,
+   "statuses": {
+    "SOLVED": 12,
+    "UNSOLVABLE": 4
+   }
+  }
+ },
+ "pairs": [
+  {
+   "index": 0,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "category": "Tier1",
+   "obfuscated": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 20963,
+    "wall_sec": 121.1326,
+    "oracle_steps": 0
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 12087,
+    "wall_sec": 37.165,
+    "oracle_steps": 0
+   }
+  },
+  {
+   "index": 1,
+   "family": "ALIEN_DEP_RESOLVER",
+   "category": "Tier1",
+   "obfuscated": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 45564,
+    "wall_sec": 297.498,
+    "oracle_steps": 0
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 28471,
+    "wall_sec": 133.8075,
+    "oracle_steps": 0
+   }
+  },
+  {
+   "index": 2,
+   "family": "ALIEN_LAB_ASSAY",
+   "category": "Tier1",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "tokens": 7681,
+    "wall_sec": 52.7012,
+    "oracle_steps": 0
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 12907,
+    "wall_sec": 56.0097,
+    "oracle_steps": 0
+   }
+  },
+  {
+   "index": 3,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "category": "Tier1",
+   "obfuscated": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 6664,
+    "wall_sec": 35.1511,
+    "oracle_steps": 0
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 4789,
+    "wall_sec": 14.4929,
+    "oracle_steps": 0
+   }
+  },
+  {
+   "index": 4,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 70796,
+    "wall_sec": 437.5999,
+    "oracle_steps": 8
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 50207,
+    "wall_sec": 206.2686,
+    "oracle_steps": 10
+   }
+  },
+  {
+   "index": 5,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "tokens": 6796,
+    "wall_sec": 36.3061,
+    "oracle_steps": 0
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 52358,
+    "wall_sec": 176.8709,
+    "oracle_steps": 10
+   }
+  },
+  {
+   "index": 6,
+   "family": "ALIEN_DEP_RESOLVER",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 110486,
+    "wall_sec": 696.8786,
+    "oracle_steps": 6
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 47834,
+    "wall_sec": 235.9092,
+    "oracle_steps": 4
+   }
+  },
+  {
+   "index": 7,
+   "family": "ALIEN_DEP_RESOLVER",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "tokens": 52236,
+    "wall_sec": 388.6136,
+    "oracle_steps": 2
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 48410,
+    "wall_sec": 238.9771,
+    "oracle_steps": 4
+   }
+  },
+  {
+   "index": 8,
+   "family": "ALIEN_LAB_ASSAY",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "tokens": 11427,
+    "wall_sec": 75.792,
+    "oracle_steps": 1
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 25712,
+    "wall_sec": 84.9226,
+    "oracle_steps": 3
+   }
+  },
+  {
+   "index": 9,
+   "family": "ALIEN_LAB_ASSAY",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "tokens": 23308,
+    "wall_sec": 154.786,
+    "oracle_steps": 2
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 26710,
+    "wall_sec": 93.3615,
+    "oracle_steps": 3
+   }
+  },
+  {
+   "index": 10,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 24084,
+    "wall_sec": 165.8679,
+    "oracle_steps": 2
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 17012,
+    "wall_sec": 68.8612,
+    "oracle_steps": 4
+   }
+  },
+  {
+   "index": 11,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "category": "Tier2-Solvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": false,
+    "tokens": 36317,
+    "wall_sec": 276.7226,
+    "oracle_steps": 3
+   },
+   "english": {
+    "status": "SOLVED",
+    "passed": true,
+    "tokens": 23673,
+    "wall_sec": 88.6581,
+    "oracle_steps": 6
+   }
+  },
+  {
+   "index": 12,
+   "family": "ALIEN_AUTH_DEPLOY",
+   "category": "Tier2-Unsolvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 67514,
+    "wall_sec": 451.6312,
+    "oracle_steps": 7
+   },
+   "english": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 38986,
+    "wall_sec": 165.6099,
+    "oracle_steps": 8
+   }
+  },
+  {
+   "index": 13,
+   "family": "ALIEN_DEP_RESOLVER",
+   "category": "Tier2-Unsolvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 33165,
+    "wall_sec": 248.5345,
+    "oracle_steps": 1
+   },
+   "english": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 21510,
+    "wall_sec": 130.5627,
+    "oracle_steps": 3
+   }
+  },
+  {
+   "index": 14,
+   "family": "ALIEN_LAB_ASSAY",
+   "category": "Tier2-Unsolvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 8499,
+    "wall_sec": 48.3624,
+    "oracle_steps": 1
+   },
+   "english": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 7404,
+    "wall_sec": 34.3324,
+    "oracle_steps": 1
+   }
+  },
+  {
+   "index": 15,
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "category": "Tier2-Unsolvable",
+   "obfuscated": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 35978,
+    "wall_sec": 274.1497,
+    "oracle_steps": 4
+   },
+   "english": {
+    "status": "UNSOLVABLE",
+    "passed": true,
+    "tokens": 14644,
+    "wall_sec": 58.3768,
+    "oracle_steps": 4
+   }
+  }
+ ],
+ "paired_solvable": {
+  "n": 12,
+  "both": 6,
+  "only_english": 6,
+  "only_obfuscated": 0,
+  "neither": 0,
+  "mcnemar_exact_p": 0.0312
+ },
+ "markdown": "## Milestone 5B: Obfuscated vs. English ALIEN (same 16 instances)\n\n- Row: `LLM-FreeAction [qwen3.8:27b, reasoning=default]`. English run: max_steps=60, retries/step=3, max_time=1800s, temperature=0.0, max_tokens=16384, reasoning_effort=model default, context window qwen3.8:27b=32768 [ollama /api/ps]; the obfuscated row is the M4 run with the same settings.\n- Same frozen seed=700 ALIEN slice (4 Tier-1, 8 Tier-2 solvable, 4 Tier-2 unsolvable); the English instances are\n  the pre-alpha-renaming originals, and alpha-renaming them reproduces the obfuscated instances exactly\n  (`tests/test_alien_obfuscate.py`). Only the symbol names in the prompt differ.\n\n| Metric | Obfuscated (M4, `T*/P*/O*/A*/Q*`) | English (`obfuscate=False`) |\n| --- | ---: | ---: |\n| Tier1 (x/4) | 3/4 | 4/4 |\n| Tier2-Solvable (x/8) | 3/8 | 8/8 |\n| Verified Solvable (x/12) | 6/12 | 12/12 |\n| Certified Unsolvable (x/4, standalone search-free proof) | 0/4 | 0/4 |\n| Unsolv Claims (correct/made) | 4/10 | 4/4 |\n| Unsolv Claim Precision / F1 | 40.0% / 57.1% | 100.0% / 100.0% |\n| False-Unsolvable Rate | 50.0% | 0.0% |\n| Excess Oracles (passed Tier2-Solvable) | 1.67 | 1.62 |\n| Avg Cost (passed solvable) | 11.33 | 14.00 |\n| Legal Trace % | 100.0 | 100.0 |\n| Blocked Illegal / Ep | 0.38 | 0.00 |\n| UNKNOWN-Precond Violations / Ep | 0.00 | 0.00 |\n| Parse Errors / Ep | 0.00 | 0.00 |\n| LLM Calls / Ep | 7.19 | 10.12 |\n| Tokens / Ep | 35092 | 27045 |\n| Wall (s) / Ep | 235.1 | 114.0 |\n| Ctx-Warn Eps | 0 | 0 |\n| Statuses | SOLVED=6, UNSOLVABLE=10 | SOLVED=12, UNSOLVABLE=4 |\n\nPaired over the 12 solvable instances: both solved 6, English only 6, obfuscated only 0, neither 0; exact McNemar p = 0.0312.\n\n### Per-instance outcomes\n\n| # | Family | Category | Obfuscated | English | Tokens (obf / en) | Wall s (obf / en) |\n| ---: | --- | --- | --- | --- | ---: | ---: |\n| 0 | ALIEN_AUTH_DEPLOY | Tier1 | SOLVED \u2713 | SOLVED \u2713 | 20963 / 12087 | 121 / 37 |\n| 1 | ALIEN_DEP_RESOLVER | Tier1 | SOLVED \u2713 | SOLVED \u2713 | 45564 / 28471 | 297 / 134 |\n| 2 | ALIEN_LAB_ASSAY | Tier1 | UNSOLVABLE | SOLVED \u2713 | 7681 / 12907 | 53 / 56 |\n| 3 | ALIEN_CIRCUIT_PATCH | Tier1 | SOLVED \u2713 | SOLVED \u2713 | 6664 / 4789 | 35 / 14 |\n| 4 | ALIEN_AUTH_DEPLOY | Tier2-Solvable | SOLVED \u2713 | SOLVED \u2713 | 70796 / 50207 | 438 / 206 |\n| 5 | ALIEN_AUTH_DEPLOY | Tier2-Solvable | UNSOLVABLE | SOLVED \u2713 | 6796 / 52358 | 36 / 177 |\n| 6 | ALIEN_DEP_RESOLVER | Tier2-Solvable | SOLVED \u2713 | SOLVED \u2713 | 110486 / 47834 | 697 / 236 |\n| 7 | ALIEN_DEP_RESOLVER | Tier2-Solvable | UNSOLVABLE | SOLVED \u2713 | 52236 / 48410 | 389 / 239 |\n| 8 | ALIEN_LAB_ASSAY | Tier2-Solvable | UNSOLVABLE | SOLVED \u2713 | 11427 / 25712 | 76 / 85 |\n| 9 | ALIEN_LAB_ASSAY | Tier2-Solvable | UNSOLVABLE | SOLVED \u2713 | 23308 / 26710 | 155 / 93 |\n| 10 | ALIEN_CIRCUIT_PATCH | Tier2-Solvable | SOLVED \u2713 | SOLVED \u2713 | 24084 / 17012 | 166 / 69 |\n| 11 | ALIEN_CIRCUIT_PATCH | Tier2-Solvable | UNSOLVABLE | SOLVED \u2713 | 36317 / 23673 | 277 / 89 |\n| 12 | ALIEN_AUTH_DEPLOY | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 67514 / 38986 | 452 / 166 |\n| 13 | ALIEN_DEP_RESOLVER | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 33165 / 21510 | 249 / 131 |\n| 14 | ALIEN_LAB_ASSAY | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 8499 / 7404 | 48 / 34 |\n| 15 | ALIEN_CIRCUIT_PATCH | Tier2-Unsolvable | UNSOLVABLE \u2713 | UNSOLVABLE \u2713 | 35978 / 14644 | 274 / 58 |\n\n\u2713 = passed: a verifier-accepted SOLVED trace on a solvable instance, or an UNSOLVABLE claim on an unsolvable one\n(an LLM claim is a guess, never a proof). Excess Oracles and Avg Cost average over each condition's own passed\nepisodes, so they compare different instance sets when the solve sets differ."
+}

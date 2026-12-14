@@ -1,0 +1,5862 @@
+{
+ "milestone": "M4",
+ "wall_sec": 1848.01,
+ "config": {
+  "base_url": "http://localhost:11434/v1",
+  "model": [
+   "qwen3.8:27b"
+  ],
+  "api_key_env": "OPENAI_API_KEY",
+  "max_steps": 60,
+  "max_retries": 3,
+  "max_time": 1800.0,
+  "max_tokens": 16384,
+  "max_tokens_field": "max_tokens",
+  "context_window": "auto",
+  "request_timeout": 1800.0,
+  "reasoning_effort": null,
+  "checkpoint": "results/m5b_alien_en_27b.partial.jsonl",
+  "resume": true,
+  "shard": null,
+  "keep_transport_errors": false,
+  "json_mode": false,
+  "protocols": "LLM-FreeAction",
+  "full": false,
+  "suites": "alien_en",
+  "limit": null,
+  "categories": "Tier1,Tier2-Solvable,Tier2-Unsolvable",
+  "skip_classical": true,
+  "skip_neural": true,
+  "skip_llm": false,
+  "planner_nodes": 5000,
+  "planner_time": 10.0,
+  "tau": 0.5,
+  "device": "auto",
+  "output_json": "results/m5b_alien_en_27b.json",
+  "output_md": null,
+  "rerender": null,
+  "merge_with": null
+ },
+ "context_windows": {
+  "qwen3.8:27b": {
+   "tokens": 32768,
+   "source": "ollama /api/ps"
+  }
+ },
+ "llm": {
+  "base_url": "http://localhost:11434/v1",
+  "available_models": [
+   "qwen3.5:4b",
+   "qwen4:35b-a3b",
+   "qwen3.8:27b"
+  ],
+  "evaluated_models": [
+   "qwen3.8:27b"
+  ],
+  "protocols": [
+   "LLM-FreeAction"
+  ]
+ },
+ "neural": null,
+ "slices": {
+  "alien_en": [
+   {
+    "index": 0,
+    "category": "Tier1",
+    "family": "ALIEN_AUTH_DEPLOY",
+    "seed": 700
+   },
+   {
+    "index": 1,
+    "category": "Tier1",
+    "family": "ALIEN_DEP_RESOLVER",
+    "seed": 800
+   },
+   {
+    "index": 2,
+    "category": "Tier1",
+    "family": "ALIEN_LAB_ASSAY",
+    "seed": 900
+   },
+   {
+    "index": 3,
+    "category": "Tier1",
+    "family": "ALIEN_CIRCUIT_PATCH",
+    "seed": 1000
+   },
+   {
+    "index": 4,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_AUTH_DEPLOY",
+    "seed": 720
+   },
+   {
+    "index": 5,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_AUTH_DEPLOY",
+    "seed": 721
+   },
+   {
+    "index": 6,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_DEP_RESOLVER",
+    "seed": 820
+   },
+   {
+    "index": 7,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_DEP_RESOLVER",
+    "seed": 821
+   },
+   {
+    "index": 8,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_LAB_ASSAY",
+    "seed": 920
+   },
+   {
+    "index": 9,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_LAB_ASSAY",
+    "seed": 921
+   },
+   {
+    "index": 10,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_CIRCUIT_PATCH",
+    "seed": 1020
+   },
+   {
+    "index": 11,
+    "category": "Tier2-Solvable",
+    "family": "ALIEN_CIRCUIT_PATCH",
+    "seed": 1021
+   },
+   {
+    "index": 12,
+    "category": "Tier2-Unsolvable",
+    "family": "ALIEN_AUTH_DEPLOY",
+    "seed": 750
+   },
+   {
+    "index": 13,
+    "category": "Tier2-Unsolvable",
+    "family": "ALIEN_DEP_RESOLVER",
+    "seed": 850
+   },
+   {
+    "index": 14,
+    "category": "Tier2-Unsolvable",
+    "family": "ALIEN_LAB_ASSAY",
+    "seed": 950
+   },
+   {
+    "index": 15,
+    "category": "Tier2-Unsolvable",
+    "family": "ALIEN_CIRCUIT_PATCH",
+    "seed": 1050
+   }
+  ]
+ },
+ "tables": {
+  "alien_en": [
+   {
+    "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+    "kind": "llm",
+    "episodes": 16,
+    "tier1": "4/4",
+    "tier2_solvable": "8/8",
+    "tier2_unsolv_claim_correct": "4/4",
+    "tier2_unsolv_self_certified": "0/4",
+    "verified_solvable": "12/12",
+    "certified_unsolvable": "0/4",
+    "search_certified_unsolvable": "0/4",
+    "certificate_kinds": {},
+    "unsolvable_claims": 4,
+    "unsolvable_claims_correct": 4,
+    "unsolv_claim_precision_pct": 100.0,
+    "unsolv_claim_recall_pct": 100.0,
+    "unsolv_claim_f1_pct": 100.0,
+    "legal_trace_pct": 100.0,
+    "blocked_illegal_per_ep": 0.0,
+    "unknown_precond_per_ep": 0.0,
+    "parse_errors_per_ep": 0.0,
+    "unknown_symbol_per_ep": 0.0,
+    "violated_precond_per_ep": 0.0,
+    "false_unsolvable_rate_pct": 0.0,
+    "excess_oracles": 1.62,
+    "avg_cost": 14,
+    "avg_tokens_per_ep": 27044.6,
+    "avg_reasoning_tokens_per_ep": 0,
+    "avg_llm_calls_per_ep": 10.12,
+    "context_warning_eps": 0,
+    "avg_wall_sec": 114.012,
+    "statuses": {
+     "SOLVED": 12,
+     "UNSOLVABLE": 4
+    }
+   }
+  ]
+ },
+ "markdown": "## Milestone 4: Obfuscated Epistemic LLM Showdown\n\n- Slice: balanced 16 + 16; planners budget n5000/10s; LLM closed loop max_steps=60, retries/step=3, max_time=1800s, temperature=0.0, json_mode=False, reasoning_effort=model default, max_tokens=16384 (max_tokens) (settings of the last run; rows merged from earlier runs keep their own, see each row's label)\n- Context window (truncation telemetry): qwen3.8:27b=32768 [ollama /api/ps]\n- LLM endpoint: http://localhost:11434/v1; LLM rows in this report: qwen3.8:27b\n\n### ALIEN English (obfuscate=False) (16)\n\n| Solver | Tier1 | Tier2-Solvable | Verified Solvable (x/12) | Certified Unsolvable (x/4, standalone search-free proof) | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Violations / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| LLM-FreeAction [qwen3.8:27b, reasoning=default] | 4/4 | 8/8 | 12/12 | 0/4 | 4/4 | 100.0% | 100.0% | 0.0% | 100.0 | 0.00 | 0.00 | 1.62 | 14.00 | 27045 | 114.01 |\n\n### ALIEN English (obfuscate=False) (16): LLM referee error breakdown (per episode)\n\n| Solver | Parse | Unknown Symbol | UNKNOWN-Precond | Violated Precond | LLM Calls / Ep | Reasoning Tok / Ep | Ctx-Warn Eps | Statuses |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |\n| LLM-FreeAction [qwen3.8:27b, reasoning=default] | 0.00 | 0.00 | 0.00 | 0.00 | 10.12 | 0 | 0 | SOLVED=12, UNSOLVABLE=4 |\n\nLegend:\n- *Verified Solvable*: solvable tasks (Tier1 + Tier2-Solvable) ending in a SOLVED trace accepted by\n  `verify_closed_loop_trace` (every step legal under three-valued semantics, goal KNOWN-true in the HiddenWorld).\n- *Certified Unsolvable*: truly unsolvable tasks where the solver's UNSOLVABLE claim (i) is re-certified by\n  `verify_unsolvability` and (ii) carries a standalone certificate (`formal_core.certificates`: FactClosure,\n  WeakInductiveSet or ContingentInductiveSet) for the solver's final state that `verify_certificate` accepts\n  with zero search. An LLM UNSOLVABLE declaration is a heuristic guess, never a proof, so LLM rows are always\n  0 here even when the guess happens to be right. Certificates of runs made before M5A were attached post hoc\n  by replaying the recorded trace in the kernel (see the certificate summary).\n- *Unsolv Claims (correct/made)*: every UNSOLVABLE declaration, certified or not; \"correct\" = the task is truly\n  unsolvable. *Unsolv Claim Precision* = correct / made; *Unsolv Claim F1* = F1 of precision and recall\n  (correct / truly unsolvable tasks). These score claims as a classifier and are **not** proofs.\n- *False-Unsolvable Rate*: UNSOLVABLE declarations on solvable tasks (Tier1 + Tier2-Solvable).\n- *Legal Trace %*: episodes whose every executed step passes `verify_closed_loop_trace` (precondition legality +\n  HiddenWorld consistency). It does not score terminal claims; see the four columns above for those.\n- *Blocked Illegal / Ep*: free-form steps refused by the kernel referee (unknown symbol/type/arity + precondition violations).\n- *Excess Oracles*: oracle calls minus the instance's minimum, over passed Tier2-Solvable episodes.\n- *Ctx-Warn Eps*: LLM episodes with a possible silent truncation: prompt_tokens >= 90% of the server\n  context window, prompt+completion filling it, or finish_reason == \"length\".\n- *Avg Cost*: mean total cost over passed solvable episodes.",
+ "episodes": [
+  {
+   "suite": "alien_en",
+   "index": 0,
+   "category": "Tier1",
+   "family": "ALIEN_AUTH_DEPLOY",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 9,
+   "oracle_steps": 0,
+   "steps": 6,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 8429,
+    "completion_tokens": 3658,
+    "total_tokens": 12087,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 6,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 37.165,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "stage_safe(svc0,ptok0,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 1,
+     "kind": "ACTION",
+     "op": "deploy_root(svc0)",
+     "cost": 1
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "stage_safe(svc1,ptok1,c_dr)",
+     "cost": 2
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc1,svc0)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "stage_safe(svc2,ptok2,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc2,svc1)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc0\", \"ptok0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc0",
+       "ptok0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1353,
+      "completion_tokens": 1236,
+      "total_tokens": 2589,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.041,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc0, ptok0, c_prod)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_root\", \"args\": [\"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_root",
+      "args": [
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1382,
+      "completion_tokens": 440,
+      "total_tokens": 1822,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.636,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_root(svc0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc1\", \"ptok1\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc1",
+       "ptok1",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1389,
+      "completion_tokens": 728,
+      "total_tokens": 2117,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.149,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc1, ptok1, c_dr)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc1\", \"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc1",
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1418,
+      "completion_tokens": 376,
+      "total_tokens": 1794,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.211,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc1, svc0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc2\", \"ptok2\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc2",
+       "ptok2",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1429,
+      "completion_tokens": 621,
+      "total_tokens": 2050,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.19,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc2, ptok2, c_prod)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc2\", \"svc1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc2",
+       "svc1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1458,
+      "completion_tokens": 257,
+      "total_tokens": 1715,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.934,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc2, svc1)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 1,
+   "category": "Tier1",
+   "family": "ALIEN_DEP_RESOLVER",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 10,
+   "oracle_steps": 0,
+   "steps": 9,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 14862,
+    "completion_tokens": 13609,
+    "total_tokens": 28471,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 9,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 133.8075,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vp0,ap0)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ACTION",
+     "op": "install_main_safe(vp0,vl1,tgt0)",
+     "cost": 1
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt0)",
+     "cost": 1
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vp2,ap2)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "install_main_safe(vp2,vl0,tgt2)",
+     "cost": 1
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt2)",
+     "cost": 1
+    },
+    {
+     "i": 6,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vb1,ab1)",
+     "cost": 1
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "install_alt_safe(vb1,vl2,tgt1)",
+     "cost": 2
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt1)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vp0\", \"ap0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vp0",
+       "ap0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1576,
+      "completion_tokens": 2283,
+      "total_tokens": 3859,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 22.063,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vp0, ap0)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_main_safe\", \"args\": [\"vp0\", \"vl1\", \"tgt0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_main_safe",
+      "args": [
+       "vp0",
+       "vl1",
+       "tgt0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1597,
+      "completion_tokens": 1777,
+      "total_tokens": 3374,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 17.257,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_main_safe(vp0, vl1, tgt0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1620,
+      "completion_tokens": 1711,
+      "total_tokens": 3331,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.005,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vp2\", \"ap2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vp2",
+       "ap2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1629,
+      "completion_tokens": 2184,
+      "total_tokens": 3813,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 21.598,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vp2, ap2)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_main_safe\", \"args\": [\"vp2\", \"vl0\", \"tgt2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_main_safe",
+      "args": [
+       "vp2",
+       "vl0",
+       "tgt2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1650,
+      "completion_tokens": 1957,
+      "total_tokens": 3607,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 18.864,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_main_safe(vp2, vl0, tgt2)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1673,
+      "completion_tokens": 1280,
+      "total_tokens": 2953,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 13.019,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt2)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vb1\", \"ab1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vb1",
+       "ab1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1682,
+      "completion_tokens": 1181,
+      "total_tokens": 2863,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 11.893,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vb1, ab1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_alt_safe\", \"args\": [\"vb1\", \"vl2\", \"tgt1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_alt_safe",
+      "args": [
+       "vb1",
+       "vl2",
+       "tgt1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1705,
+      "completion_tokens": 1041,
+      "total_tokens": 2746,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.319,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_alt_safe(vb1, vl2, tgt1)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1730,
+      "completion_tokens": 195,
+      "total_tokens": 1925,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.787,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt1)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 2,
+   "category": "Tier1",
+   "family": "ALIEN_LAB_ASSAY",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 8,
+   "oracle_steps": 0,
+   "steps": 6,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 7386,
+    "completion_tokens": 5521,
+    "total_tokens": 12907,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 6,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 56.0097,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp0,bv0)",
+     "cost": 2
+    },
+    {
+     "i": 1,
+     "kind": "ACTION",
+     "op": "condition_acid(smp0,cv0)",
+     "cost": 1
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp0)",
+     "cost": 1
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp1,bv1)",
+     "cost": 2
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "condition_base(smp1,cv1)",
+     "cost": 1
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp1)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp0\", \"bv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp0",
+       "bv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1197,
+      "completion_tokens": 1155,
+      "total_tokens": 2352,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 11.748,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp0, bv0)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_acid\", \"args\": [\"smp0\", \"cv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_acid",
+      "args": [
+       "smp0",
+       "cv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1212,
+      "completion_tokens": 1296,
+      "total_tokens": 2508,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.844,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_acid(smp0, cv0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1226,
+      "completion_tokens": 947,
+      "total_tokens": 2173,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.642,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp1\", \"bv1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp1",
+       "bv1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1236,
+      "completion_tokens": 1238,
+      "total_tokens": 2474,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.056,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp1, bv1)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_base\", \"args\": [\"smp1\", \"cv1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_base",
+      "args": [
+       "smp1",
+       "cv1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1251,
+      "completion_tokens": 701,
+      "total_tokens": 1952,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.336,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_base(smp1, cv1)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1264,
+      "completion_tokens": 184,
+      "total_tokens": 1448,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.383,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp1)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 3,
+   "category": "Tier1",
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "solvable": true,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 3,
+   "oracle_steps": 0,
+   "steps": 3,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 3515,
+    "completion_tokens": 1274,
+    "total_tokens": 4789,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 3,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 14.4929,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "close_verified_relay(bus_src,bus_m1,r_h0_a)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ACTION",
+     "op": "close_verified_relay(bus_m1,bus_sink,r_h1_b)",
+     "cost": 1
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "certify_sink_power(bus_sink)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"close_verified_relay\", \"args\": [\"bus_src\", \"bus_m1\", \"r_h0_a\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "close_verified_relay",
+      "args": [
+       "bus_src",
+       "bus_m1",
+       "r_h0_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1146,
+      "completion_tokens": 656,
+      "total_tokens": 1802,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.193,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION close_verified_relay(bus_src, bus_m1, r_h0_a)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"close_verified_relay\", \"args\": [\"bus_m1\", \"bus_sink\", \"r_h1_b\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "close_verified_relay",
+      "args": [
+       "bus_m1",
+       "bus_sink",
+       "r_h1_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1172,
+      "completion_tokens": 418,
+      "total_tokens": 1590,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.636,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION close_verified_relay(bus_m1, bus_sink, r_h1_b)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"certify_sink_power\", \"args\": [\"bus_sink\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "certify_sink_power",
+      "args": [
+       "bus_sink"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1197,
+      "completion_tokens": 200,
+      "total_tokens": 1397,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.663,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION certify_sink_power(bus_sink)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 4,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_AUTH_DEPLOY",
+   "solvable": true,
+   "min_oracles": 6,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 22,
+   "oracle_steps": 10,
+   "steps": 18,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 30136,
+    "completion_tokens": 20071,
+    "total_tokens": 50207,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 18,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 206.2686,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prepare_diag()",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "probe_telemetry(eflg0)",
+     "cost": 1,
+     "obs": {
+      "telemetry_ok(eflg0)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc0,ptok0)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok0)": "FALSE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "reissue_backup_token(svc0,ptok0,btok0)",
+     "cost": 2
+    },
+    {
+     "i": 4,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc0,c_dr)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc0,c_dr)": "FALSE"
+     }
+    },
+    {
+     "i": 5,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc0,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc0,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 6,
+     "kind": "ACTION",
+     "op": "stage_safe(svc0,btok0,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "deploy_root(svc0)",
+     "cost": 1
+    },
+    {
+     "i": 8,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc1,ptok1)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok1)": "TRUE"
+     }
+    },
+    {
+     "i": 9,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc1,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc1,c_prod)": "FALSE"
+     }
+    },
+    {
+     "i": 10,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc1,c_dr)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc1,c_dr)": "TRUE"
+     }
+    },
+    {
+     "i": 11,
+     "kind": "ACTION",
+     "op": "stage_safe(svc1,ptok1,c_dr)",
+     "cost": 2
+    },
+    {
+     "i": 12,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc1,svc0)",
+     "cost": 1
+    },
+    {
+     "i": 13,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc2,ptok2)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok2)": "TRUE"
+     }
+    },
+    {
+     "i": 14,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc2,c_dr)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc2,c_dr)": "FALSE"
+     }
+    },
+    {
+     "i": 15,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc2,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc2,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 16,
+     "kind": "ACTION",
+     "op": "stage_safe(svc2,ptok2,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 17,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc2,svc1)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prepare_diag\", \"args\": []}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prepare_diag",
+      "args": []
+     },
+     "usage": {
+      "prompt_tokens": 1503,
+      "completion_tokens": 2073,
+      "total_tokens": 3576,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 21.684,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prepare_diag()"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_telemetry\", \"args\": [\"eflg0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_telemetry",
+      "args": [
+       "eflg0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1515,
+      "completion_tokens": 2111,
+      "total_tokens": 3626,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 21.483,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_telemetry(eflg0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc0\", \"ptok0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc0",
+       "ptok0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1532,
+      "completion_tokens": 950,
+      "total_tokens": 2482,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.073,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc0, ptok0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"reissue_backup_token\", \"args\": [\"svc0\", \"ptok0\", \"btok0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "reissue_backup_token",
+      "args": [
+       "svc0",
+       "ptok0",
+       "btok0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1550,
+      "completion_tokens": 2285,
+      "total_tokens": 3835,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 22.484,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION reissue_backup_token(svc0, ptok0, btok0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc0\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc0",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1579,
+      "completion_tokens": 1632,
+      "total_tokens": 3211,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.067,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc0, c_dr)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1596,
+      "completion_tokens": 1796,
+      "total_tokens": 3392,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 17.496,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc0, c_prod)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc0\", \"btok0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc0",
+       "btok0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1621,
+      "completion_tokens": 1379,
+      "total_tokens": 3000,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 13.577,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc0, btok0, c_prod)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_root\", \"args\": [\"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_root",
+      "args": [
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1649,
+      "completion_tokens": 761,
+      "total_tokens": 2410,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.579,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_root(svc0)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc1\", \"ptok1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc1",
+       "ptok1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1656,
+      "completion_tokens": 800,
+      "total_tokens": 2456,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.469,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc1, ptok1)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc1\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc1",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1681,
+      "completion_tokens": 940,
+      "total_tokens": 2621,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.143,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc1, c_prod)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc1\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc1",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1699,
+      "completion_tokens": 625,
+      "total_tokens": 2324,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.063,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc1, c_dr)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc1\", \"ptok1\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc1",
+       "ptok1",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1725,
+      "completion_tokens": 977,
+      "total_tokens": 2702,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.521,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc1, ptok1, c_dr)"
+    },
+    {
+     "step": 12,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc1\", \"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc1",
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1755,
+      "completion_tokens": 785,
+      "total_tokens": 2540,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.5,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc1, svc0)"
+    },
+    {
+     "step": 13,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc2\", \"ptok2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc2",
+       "ptok2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1767,
+      "completion_tokens": 540,
+      "total_tokens": 2307,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.17,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc2, ptok2)"
+    },
+    {
+     "step": 14,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc2\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc2",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1793,
+      "completion_tokens": 818,
+      "total_tokens": 2611,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.647,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc2, c_dr)"
+    },
+    {
+     "step": 15,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc2\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc2",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1811,
+      "completion_tokens": 888,
+      "total_tokens": 2699,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.118,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc2, c_prod)"
+    },
+    {
+     "step": 16,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc2\", \"ptok2\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc2",
+       "ptok2",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1837,
+      "completion_tokens": 452,
+      "total_tokens": 2289,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.111,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc2, ptok2, c_prod)"
+    },
+    {
+     "step": 17,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc2\", \"svc1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc2",
+       "svc1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1867,
+      "completion_tokens": 259,
+      "total_tokens": 2126,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 3.076,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc2, svc1)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 5,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_AUTH_DEPLOY",
+   "solvable": true,
+   "min_oracles": 8,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 25,
+   "oracle_steps": 10,
+   "steps": 20,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 35745,
+    "completion_tokens": 16613,
+    "total_tokens": 52358,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 20,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 176.8709,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prepare_diag()",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc0,ptok0)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok0)": "TRUE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc0,c_dr)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc0,c_dr)": "FALSE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc0,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc0,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "stage_safe(svc0,ptok0,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "deploy_root(svc0)",
+     "cost": 1
+    },
+    {
+     "i": 6,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc1,ptok1)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok1)": "FALSE"
+     }
+    },
+    {
+     "i": 7,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc1,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc1,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "reissue_backup_token(svc1,ptok1,btok0)",
+     "cost": 2
+    },
+    {
+     "i": 9,
+     "kind": "ACTION",
+     "op": "stage_safe(svc1,btok0,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 10,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc1,svc0)",
+     "cost": 1
+    },
+    {
+     "i": 11,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc2,ptok2)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok2)": "TRUE"
+     }
+    },
+    {
+     "i": 12,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc2,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc2,c_prod)": "FALSE"
+     }
+    },
+    {
+     "i": 13,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc2,c_dr)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc2,c_dr)": "TRUE"
+     }
+    },
+    {
+     "i": 14,
+     "kind": "ACTION",
+     "op": "stage_safe(svc2,ptok2,c_dr)",
+     "cost": 2
+    },
+    {
+     "i": 15,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc2,svc1)",
+     "cost": 1
+    },
+    {
+     "i": 16,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc3,ptok3)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok3)": "TRUE"
+     }
+    },
+    {
+     "i": 17,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc3,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc3,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 18,
+     "kind": "ACTION",
+     "op": "stage_safe(svc3,ptok3,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 19,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc3,svc2)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prepare_diag\", \"args\": []}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prepare_diag",
+      "args": []
+     },
+     "usage": {
+      "prompt_tokens": 1591,
+      "completion_tokens": 1385,
+      "total_tokens": 2976,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 14.718,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prepare_diag()"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc0\", \"ptok0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc0",
+       "ptok0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1603,
+      "completion_tokens": 1558,
+      "total_tokens": 3161,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.074,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc0, ptok0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc0\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc0",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1628,
+      "completion_tokens": 1682,
+      "total_tokens": 3310,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.608,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc0, c_dr)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1645,
+      "completion_tokens": 2246,
+      "total_tokens": 3891,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 22.212,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc0, c_prod)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc0\", \"ptok0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc0",
+       "ptok0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1670,
+      "completion_tokens": 782,
+      "total_tokens": 2452,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.937,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc0, ptok0, c_prod)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_root\", \"args\": [\"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_root",
+      "args": [
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1699,
+      "completion_tokens": 673,
+      "total_tokens": 2372,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.153,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_root(svc0)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc1\", \"ptok1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc1",
+       "ptok1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1706,
+      "completion_tokens": 507,
+      "total_tokens": 2213,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.624,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc1, ptok1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc1\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc1",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1725,
+      "completion_tokens": 727,
+      "total_tokens": 2452,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.952,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc1, c_prod)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"reissue_backup_token\", \"args\": [\"svc1\", \"ptok1\", \"btok0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "reissue_backup_token",
+      "args": [
+       "svc1",
+       "ptok1",
+       "btok0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1749,
+      "completion_tokens": 1953,
+      "total_tokens": 3702,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 20.688,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION reissue_backup_token(svc1, ptok1, btok0)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc1\", \"btok0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc1",
+       "btok0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1778,
+      "completion_tokens": 536,
+      "total_tokens": 2314,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.955,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc1, btok0, c_prod)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc1\", \"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc1",
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1807,
+      "completion_tokens": 356,
+      "total_tokens": 2163,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.154,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc1, svc0)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc2\", \"ptok2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc2",
+       "ptok2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1819,
+      "completion_tokens": 381,
+      "total_tokens": 2200,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.377,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc2, ptok2)"
+    },
+    {
+     "step": 12,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc2\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc2",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1845,
+      "completion_tokens": 374,
+      "total_tokens": 2219,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.41,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc2, c_prod)"
+    },
+    {
+     "step": 13,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc2\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc2",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1863,
+      "completion_tokens": 368,
+      "total_tokens": 2231,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.17,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc2, c_dr)"
+    },
+    {
+     "step": 14,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc2\", \"ptok2\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc2",
+       "ptok2",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1889,
+      "completion_tokens": 466,
+      "total_tokens": 2355,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.13,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc2, ptok2, c_dr)"
+    },
+    {
+     "step": 15,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc2\", \"svc1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc2",
+       "svc1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1919,
+      "completion_tokens": 288,
+      "total_tokens": 2207,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 3.518,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc2, svc1)"
+    },
+    {
+     "step": 16,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc3\", \"ptok3\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc3",
+       "ptok3"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1931,
+      "completion_tokens": 792,
+      "total_tokens": 2723,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.597,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc3, ptok3)"
+    },
+    {
+     "step": 17,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc3\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc3",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1957,
+      "completion_tokens": 787,
+      "total_tokens": 2744,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.542,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc3, c_prod)"
+    },
+    {
+     "step": 18,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc3\", \"ptok3\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc3",
+       "ptok3",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1958,
+      "completion_tokens": 507,
+      "total_tokens": 2465,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.842,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc3, ptok3, c_prod)"
+    },
+    {
+     "step": 19,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc3\", \"svc2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc3",
+       "svc2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1963,
+      "completion_tokens": 245,
+      "total_tokens": 2208,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 3.204,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc3, svc2)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 6,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_DEP_RESOLVER",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 15,
+   "oracle_steps": 4,
+   "steps": 14,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 24453,
+    "completion_tokens": 23381,
+    "total_tokens": 47834,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 14,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 235.9092,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "init_arch_probe()",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap0)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap0)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ab0)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ab0)": "TRUE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vb0,ab0)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "install_alt_safe(vb0,vl1,tgt0)",
+     "cost": 2
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt0)",
+     "cost": 1
+    },
+    {
+     "i": 6,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap1)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap1)": "TRUE"
+     }
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vp1,ap1)",
+     "cost": 1
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "install_main_safe(vp1,vl2,tgt1)",
+     "cost": 1
+    },
+    {
+     "i": 9,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt1)",
+     "cost": 1
+    },
+    {
+     "i": 10,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap2)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap2)": "TRUE"
+     }
+    },
+    {
+     "i": 11,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vp2,ap2)",
+     "cost": 1
+    },
+    {
+     "i": 12,
+     "kind": "ACTION",
+     "op": "install_main_safe(vp2,vl0,tgt2)",
+     "cost": 1
+    },
+    {
+     "i": 13,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt2)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"init_arch_probe\", \"args\": []}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "init_arch_probe",
+      "args": []
+     },
+     "usage": {
+      "prompt_tokens": 1628,
+      "completion_tokens": 1765,
+      "total_tokens": 3393,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 19.192,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION init_arch_probe()"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1642,
+      "completion_tokens": 2571,
+      "total_tokens": 4213,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 25.064,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ab0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ab0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1657,
+      "completion_tokens": 3160,
+      "total_tokens": 4817,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 31.008,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ab0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vb0\", \"ab0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vb0",
+       "ab0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1677,
+      "completion_tokens": 3120,
+      "total_tokens": 4797,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 30.014,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vb0, ab0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_alt_safe\", \"args\": [\"vb0\", \"vl1\", \"tgt0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_alt_safe",
+      "args": [
+       "vb0",
+       "vl1",
+       "tgt0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1700,
+      "completion_tokens": 2455,
+      "total_tokens": 4155,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 23.796,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_alt_safe(vb0, vl1, tgt0)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1725,
+      "completion_tokens": 1041,
+      "total_tokens": 2766,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 11.045,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt0)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1734,
+      "completion_tokens": 2273,
+      "total_tokens": 4007,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 23.107,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vp1\", \"ap1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vp1",
+       "ap1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1754,
+      "completion_tokens": 1647,
+      "total_tokens": 3401,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.189,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vp1, ap1)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_main_safe\", \"args\": [\"vp1\", \"vl2\", \"tgt1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_main_safe",
+      "args": [
+       "vp1",
+       "vl2",
+       "tgt1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1775,
+      "completion_tokens": 1447,
+      "total_tokens": 3222,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 14.522,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_main_safe(vp1, vl2, tgt1)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1798,
+      "completion_tokens": 1013,
+      "total_tokens": 2811,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.742,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt1)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1808,
+      "completion_tokens": 1212,
+      "total_tokens": 3020,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.598,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap2)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vp2\", \"ap2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vp2",
+       "ap2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1829,
+      "completion_tokens": 875,
+      "total_tokens": 2704,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.078,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vp2, ap2)"
+    },
+    {
+     "step": 12,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_main_safe\", \"args\": [\"vp2\", \"vl0\", \"tgt2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_main_safe",
+      "args": [
+       "vp2",
+       "vl0",
+       "tgt2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1851,
+      "completion_tokens": 628,
+      "total_tokens": 2479,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.93,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_main_safe(vp2, vl0, tgt2)"
+    },
+    {
+     "step": 13,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1875,
+      "completion_tokens": 174,
+      "total_tokens": 2049,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.614,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt2)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 7,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_DEP_RESOLVER",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 15,
+   "oracle_steps": 4,
+   "steps": 14,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 24450,
+    "completion_tokens": 23960,
+    "total_tokens": 48410,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 14,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 238.9771,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "init_arch_probe()",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap0)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap0)": "TRUE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vp0,ap0)",
+     "cost": 1
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "install_main_safe(vp0,vl1,tgt0)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt0)",
+     "cost": 1
+    },
+    {
+     "i": 5,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap1)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap1)": "FALSE"
+     }
+    },
+    {
+     "i": 6,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ab1)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ab1)": "TRUE"
+     }
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vb1,ab1)",
+     "cost": 1
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "install_alt_safe(vb1,vl2,tgt1)",
+     "cost": 2
+    },
+    {
+     "i": 9,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt1)",
+     "cost": 1
+    },
+    {
+     "i": 10,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap2)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap2)": "TRUE"
+     }
+    },
+    {
+     "i": 11,
+     "kind": "ACTION",
+     "op": "verify_pkg_abi(vp2,ap2)",
+     "cost": 1
+    },
+    {
+     "i": 12,
+     "kind": "ACTION",
+     "op": "install_main_safe(vp2,vl0,tgt2)",
+     "cost": 1
+    },
+    {
+     "i": 13,
+     "kind": "ACTION",
+     "op": "verify_abi_slot(tgt2)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"init_arch_probe\", \"args\": []}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "init_arch_probe",
+      "args": []
+     },
+     "usage": {
+      "prompt_tokens": 1628,
+      "completion_tokens": 2189,
+      "total_tokens": 3817,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 21.039,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION init_arch_probe()"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1642,
+      "completion_tokens": 2416,
+      "total_tokens": 4058,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 24.167,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vp0\", \"ap0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vp0",
+       "ap0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1662,
+      "completion_tokens": 2006,
+      "total_tokens": 3668,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 19.115,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vp0, ap0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_main_safe\", \"args\": [\"vp0\", \"vl1\", \"tgt0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_main_safe",
+      "args": [
+       "vp0",
+       "vl1",
+       "tgt0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1683,
+      "completion_tokens": 2754,
+      "total_tokens": 4437,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 27.461,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_main_safe(vp0, vl1, tgt0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1706,
+      "completion_tokens": 1829,
+      "total_tokens": 3535,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 18.193,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt0)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1715,
+      "completion_tokens": 3041,
+      "total_tokens": 4756,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 29.12,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap1)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ab1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ab1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1730,
+      "completion_tokens": 2379,
+      "total_tokens": 4109,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 23.753,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ab1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vb1\", \"ab1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vb1",
+       "ab1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1750,
+      "completion_tokens": 1508,
+      "total_tokens": 3258,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 15.336,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vb1, ab1)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_alt_safe\", \"args\": [\"vb1\", \"vl2\", \"tgt1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_alt_safe",
+      "args": [
+       "vb1",
+       "vl2",
+       "tgt1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1773,
+      "completion_tokens": 2039,
+      "total_tokens": 3812,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 19.922,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_alt_safe(vb1, vl2, tgt1)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1798,
+      "completion_tokens": 997,
+      "total_tokens": 2795,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.523,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt1)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1808,
+      "completion_tokens": 1046,
+      "total_tokens": 2854,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.825,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap2)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_pkg_abi\", \"args\": [\"vp2\", \"ap2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_pkg_abi",
+      "args": [
+       "vp2",
+       "ap2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1829,
+      "completion_tokens": 995,
+      "total_tokens": 2824,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.267,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_pkg_abi(vp2, ap2)"
+    },
+    {
+     "step": 12,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"install_main_safe\", \"args\": [\"vp2\", \"vl0\", \"tgt2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "install_main_safe",
+      "args": [
+       "vp2",
+       "vl0",
+       "tgt2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1851,
+      "completion_tokens": 589,
+      "total_tokens": 2440,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.65,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION install_main_safe(vp2, vl0, tgt2)"
+    },
+    {
+     "step": 13,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"verify_abi_slot\", \"args\": [\"tgt2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "verify_abi_slot",
+      "args": [
+       "tgt2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1875,
+      "completion_tokens": 172,
+      "total_tokens": 2047,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.599,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION verify_abi_slot(tgt2)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 8,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_LAB_ASSAY",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 18,
+   "oracle_steps": 3,
+   "steps": 12,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 17740,
+    "completion_tokens": 7972,
+    "total_tokens": 25712,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 12,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 84.9226,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp0,bv0)",
+     "cost": 2
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp0)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp0)": "FALSE",
+      "sample_pure(smp0)": "TRUE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "condition_base(smp0,cv0)",
+     "cost": 1
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp0)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp1,bv1)",
+     "cost": 2
+    },
+    {
+     "i": 5,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp1)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp1)": "TRUE",
+      "sample_pure(smp1)": "TRUE"
+     }
+    },
+    {
+     "i": 6,
+     "kind": "ACTION",
+     "op": "condition_acid(smp1,cv1)",
+     "cost": 1
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp1)",
+     "cost": 1
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp2,bv2)",
+     "cost": 2
+    },
+    {
+     "i": 9,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp2)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp2)": "FALSE",
+      "sample_pure(smp2)": "TRUE"
+     }
+    },
+    {
+     "i": 10,
+     "kind": "ACTION",
+     "op": "condition_base(smp2,cv2)",
+     "cost": 1
+    },
+    {
+     "i": 11,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp2)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp0\", \"bv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp0",
+       "bv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1379,
+      "completion_tokens": 1329,
+      "total_tokens": 2708,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 13.996,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp0, bv0)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1394,
+      "completion_tokens": 1444,
+      "total_tokens": 2838,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 14.075,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_base\", \"args\": [\"smp0\", \"cv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_base",
+      "args": [
+       "smp0",
+       "cv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1422,
+      "completion_tokens": 472,
+      "total_tokens": 1894,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.259,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_base(smp0, cv0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1435,
+      "completion_tokens": 310,
+      "total_tokens": 1745,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 3.441,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp1\", \"bv1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp1",
+       "bv1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1445,
+      "completion_tokens": 1027,
+      "total_tokens": 2472,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.852,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp1, bv1)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1460,
+      "completion_tokens": 401,
+      "total_tokens": 1861,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.684,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp1)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_acid\", \"args\": [\"smp1\", \"cv1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_acid",
+      "args": [
+       "smp1",
+       "cv1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1496,
+      "completion_tokens": 403,
+      "total_tokens": 1899,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.625,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_acid(smp1, cv1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1510,
+      "completion_tokens": 511,
+      "total_tokens": 2021,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.612,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp1)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp2\", \"bv2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp2",
+       "bv2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1520,
+      "completion_tokens": 611,
+      "total_tokens": 2131,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.34,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp2, bv2)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1535,
+      "completion_tokens": 706,
+      "total_tokens": 2241,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.181,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp2)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_base\", \"args\": [\"smp2\", \"cv2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_base",
+      "args": [
+       "smp2",
+       "cv2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1565,
+      "completion_tokens": 605,
+      "total_tokens": 2170,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.7,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_base(smp2, cv2)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1579,
+      "completion_tokens": 153,
+      "total_tokens": 1732,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.154,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp2)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 9,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_LAB_ASSAY",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 18,
+   "oracle_steps": 3,
+   "steps": 12,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 17787,
+    "completion_tokens": 8923,
+    "total_tokens": 26710,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 12,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 93.3615,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp0,bv0)",
+     "cost": 2
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp0)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp0)": "TRUE",
+      "sample_pure(smp0)": "TRUE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ACTION",
+     "op": "condition_acid(smp0,cv0)",
+     "cost": 1
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp0)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp1,bv1)",
+     "cost": 2
+    },
+    {
+     "i": 5,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp1)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp1)": "FALSE",
+      "sample_pure(smp1)": "TRUE"
+     }
+    },
+    {
+     "i": 6,
+     "kind": "ACTION",
+     "op": "condition_base(smp1,cv1)",
+     "cost": 1
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp1)",
+     "cost": 1
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp2,bv2)",
+     "cost": 2
+    },
+    {
+     "i": 9,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp2)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp2)": "TRUE",
+      "sample_pure(smp2)": "TRUE"
+     }
+    },
+    {
+     "i": 10,
+     "kind": "ACTION",
+     "op": "condition_acid(smp2,cv2)",
+     "cost": 1
+    },
+    {
+     "i": 11,
+     "kind": "ACTION",
+     "op": "synthesize_purified(smp2)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp0\", \"bv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp0",
+       "bv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1379,
+      "completion_tokens": 1880,
+      "total_tokens": 3259,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 18.765,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp0, bv0)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1394,
+      "completion_tokens": 1275,
+      "total_tokens": 2669,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.42,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_acid\", \"args\": [\"smp0\", \"cv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_acid",
+      "args": [
+       "smp0",
+       "cv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1429,
+      "completion_tokens": 434,
+      "total_tokens": 1863,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.02,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_acid(smp0, cv0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1443,
+      "completion_tokens": 734,
+      "total_tokens": 2177,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.502,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp1\", \"bv1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp1",
+       "bv1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1453,
+      "completion_tokens": 1235,
+      "total_tokens": 2688,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.289,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp1, bv1)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1468,
+      "completion_tokens": 383,
+      "total_tokens": 1851,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.53,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp1)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_base\", \"args\": [\"smp1\", \"cv1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_base",
+      "args": [
+       "smp1",
+       "cv1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1497,
+      "completion_tokens": 345,
+      "total_tokens": 1842,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 3.939,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_base(smp1, cv1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp1\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1510,
+      "completion_tokens": 398,
+      "total_tokens": 1908,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.659,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp1)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp2\", \"bv2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp2",
+       "bv2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1520,
+      "completion_tokens": 631,
+      "total_tokens": 2151,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.534,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp2, bv2)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1535,
+      "completion_tokens": 933,
+      "total_tokens": 2468,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.704,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp2)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"condition_acid\", \"args\": [\"smp2\", \"cv2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "condition_acid",
+      "args": [
+       "smp2",
+       "cv2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1572,
+      "completion_tokens": 504,
+      "total_tokens": 2076,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.652,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION condition_acid(smp2, cv2)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"synthesize_purified\", \"args\": [\"smp2\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "synthesize_purified",
+      "args": [
+       "smp2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1587,
+      "completion_tokens": 171,
+      "total_tokens": 1758,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.342,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION synthesize_purified(smp2)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 10,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "solvable": true,
+   "min_oracles": 2,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 11,
+   "oracle_steps": 4,
+   "steps": 8,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 10386,
+    "completion_tokens": 6626,
+    "total_tokens": 17012,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 8,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 68.8612,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "calibrate_probe_pin(pin_diag)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h0_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h0_a)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h0_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h0_b)": "FALSE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h1_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h1_a)": "FALSE"
+     }
+    },
+    {
+     "i": 4,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h1_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h1_b)": "TRUE"
+     }
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "patch_spare_fuse(bus_src,bus_m1,r_h0_a,fuse0)",
+     "cost": 4
+    },
+    {
+     "i": 6,
+     "kind": "ACTION",
+     "op": "close_verified_relay(bus_m1,bus_sink,r_h1_b)",
+     "cost": 1
+    },
+    {
+     "i": 7,
+     "kind": "ACTION",
+     "op": "certify_sink_power(bus_sink)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"calibrate_probe_pin\", \"args\": [\"pin_diag\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "calibrate_probe_pin",
+      "args": [
+       "pin_diag"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1229,
+      "completion_tokens": 640,
+      "total_tokens": 1869,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.282,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION calibrate_probe_pin(pin_diag)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h0_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h0_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1248,
+      "completion_tokens": 820,
+      "total_tokens": 2068,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.591,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h0_a)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h0_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h0_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1266,
+      "completion_tokens": 1326,
+      "total_tokens": 2592,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.887,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h0_b)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h1_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h1_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1284,
+      "completion_tokens": 1210,
+      "total_tokens": 2494,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.298,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h1_a)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h1_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h1_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1302,
+      "completion_tokens": 797,
+      "total_tokens": 2099,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.719,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h1_b)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"patch_spare_fuse\", \"args\": [\"bus_src\", \"bus_m1\", \"r_h0_a\", \"fuse0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "patch_spare_fuse",
+      "args": [
+       "bus_src",
+       "bus_m1",
+       "r_h0_a",
+       "fuse0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1328,
+      "completion_tokens": 1266,
+      "total_tokens": 2594,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 12.588,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION patch_spare_fuse(bus_src, bus_m1, r_h0_a, fuse0)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"close_verified_relay\", \"args\": [\"bus_m1\", \"bus_sink\", \"r_h1_b\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "close_verified_relay",
+      "args": [
+       "bus_m1",
+       "bus_sink",
+       "r_h1_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1352,
+      "completion_tokens": 386,
+      "total_tokens": 1738,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.155,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION close_verified_relay(bus_m1, bus_sink, r_h1_b)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"certify_sink_power\", \"args\": [\"bus_sink\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "certify_sink_power",
+      "args": [
+       "bus_sink"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1377,
+      "completion_tokens": 181,
+      "total_tokens": 1558,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.336,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION certify_sink_power(bus_sink)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 11,
+   "category": "Tier2-Solvable",
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "solvable": true,
+   "min_oracles": 3,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "SOLVED",
+   "passed": true,
+   "unsolvable_claim": false,
+   "claim_correct": false,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": false,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 14,
+   "oracle_steps": 6,
+   "steps": 11,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 15488,
+    "completion_tokens": 8185,
+    "total_tokens": 23673,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 11,
+   "true_unsolvable_claims": 0,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 88.6581,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "calibrate_probe_pin(pin_diag)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h0_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h0_a)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h0_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h0_b)": "TRUE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "close_verified_relay(bus_src,bus_m1,r_h0_b)",
+     "cost": 1
+    },
+    {
+     "i": 4,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h1_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h1_a)": "FALSE"
+     }
+    },
+    {
+     "i": 5,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h1_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h1_b)": "FALSE"
+     }
+    },
+    {
+     "i": 6,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h2_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h2_a)": "FALSE"
+     }
+    },
+    {
+     "i": 7,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h2_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h2_b)": "TRUE"
+     }
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "patch_spare_fuse(bus_m1,bus_m2,r_h1_a,fuse0)",
+     "cost": 4
+    },
+    {
+     "i": 9,
+     "kind": "ACTION",
+     "op": "close_verified_relay(bus_m2,bus_sink,r_h2_b)",
+     "cost": 1
+    },
+    {
+     "i": 10,
+     "kind": "ACTION",
+     "op": "certify_sink_power(bus_sink)",
+     "cost": 1
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"calibrate_probe_pin\", \"args\": [\"pin_diag\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "calibrate_probe_pin",
+      "args": [
+       "pin_diag"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1302,
+      "completion_tokens": 645,
+      "total_tokens": 1947,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.595,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION calibrate_probe_pin(pin_diag)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h0_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h0_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1321,
+      "completion_tokens": 459,
+      "total_tokens": 1780,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.18,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h0_a)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h0_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h0_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1339,
+      "completion_tokens": 1285,
+      "total_tokens": 2624,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 13.224,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h0_b)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"close_verified_relay\", \"args\": [\"bus_src\", \"bus_m1\", \"r_h0_b\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "close_verified_relay",
+      "args": [
+       "bus_src",
+       "bus_m1",
+       "r_h0_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1365,
+      "completion_tokens": 551,
+      "total_tokens": 1916,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.815,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION close_verified_relay(bus_src, bus_m1, r_h0_b)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h1_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h1_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1391,
+      "completion_tokens": 523,
+      "total_tokens": 1914,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.751,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h1_a)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h1_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h1_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1409,
+      "completion_tokens": 614,
+      "total_tokens": 2023,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.681,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h1_b)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h2_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h2_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1427,
+      "completion_tokens": 1248,
+      "total_tokens": 2675,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 13.006,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h2_a)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h2_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h2_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1445,
+      "completion_tokens": 1481,
+      "total_tokens": 2926,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 15.743,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h2_b)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"patch_spare_fuse\", \"args\": [\"bus_m1\", \"bus_m2\", \"r_h1_a\", \"fuse0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "patch_spare_fuse",
+      "args": [
+       "bus_m1",
+       "bus_m2",
+       "r_h1_a",
+       "fuse0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1471,
+      "completion_tokens": 839,
+      "total_tokens": 2310,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.829,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION patch_spare_fuse(bus_m1, bus_m2, r_h1_a, fuse0)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"close_verified_relay\", \"args\": [\"bus_m2\", \"bus_sink\", \"r_h2_b\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "close_verified_relay",
+      "args": [
+       "bus_m2",
+       "bus_sink",
+       "r_h2_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1496,
+      "completion_tokens": 367,
+      "total_tokens": 1863,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.504,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION close_verified_relay(bus_m2, bus_sink, r_h2_b)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"certify_sink_power\", \"args\": [\"bus_sink\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "certify_sink_power",
+      "args": [
+       "bus_sink"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1522,
+      "completion_tokens": 173,
+      "total_tokens": 1695,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 2.324,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION certify_sink_power(bus_sink)"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 12,
+   "category": "Tier2-Unsolvable",
+   "family": "ALIEN_AUTH_DEPLOY",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 15,
+   "oracle_steps": 8,
+   "steps": 13,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 22883,
+    "completion_tokens": 16103,
+    "total_tokens": 38986,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 14,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 165.6099,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prepare_diag()",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "probe_telemetry(eflg0)",
+     "cost": 1,
+     "obs": {
+      "telemetry_ok(eflg0)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc0,ptok0)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok0)": "TRUE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc0,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc0,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 4,
+     "kind": "ACTION",
+     "op": "stage_safe(svc0,ptok0,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 5,
+     "kind": "ACTION",
+     "op": "deploy_root(svc0)",
+     "cost": 1
+    },
+    {
+     "i": 6,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc1,ptok1)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok1)": "TRUE"
+     }
+    },
+    {
+     "i": 7,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc1,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc1,c_prod)": "TRUE"
+     }
+    },
+    {
+     "i": 8,
+     "kind": "ACTION",
+     "op": "stage_safe(svc1,ptok1,c_prod)",
+     "cost": 2
+    },
+    {
+     "i": 9,
+     "kind": "ACTION",
+     "op": "deploy_dependent(svc1,svc0)",
+     "cost": 1
+    },
+    {
+     "i": 10,
+     "kind": "ORACLE",
+     "op": "probe_token_health(svc2,ptok2)",
+     "cost": 1,
+     "obs": {
+      "token_valid(ptok2)": "TRUE"
+     }
+    },
+    {
+     "i": 11,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc2,c_prod)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc2,c_prod)": "FALSE"
+     }
+    },
+    {
+     "i": 12,
+     "kind": "ORACLE",
+     "op": "probe_cluster_compat(svc2,c_dr)",
+     "cost": 1,
+     "obs": {
+      "env_compat(svc2,c_dr)": "FALSE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prepare_diag\", \"args\": []}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prepare_diag",
+      "args": []
+     },
+     "usage": {
+      "prompt_tokens": 1503,
+      "completion_tokens": 2461,
+      "total_tokens": 3964,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 25.591,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prepare_diag()"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_telemetry\", \"args\": [\"eflg0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_telemetry",
+      "args": [
+       "eflg0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1515,
+      "completion_tokens": 2268,
+      "total_tokens": 3783,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 23.339,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_telemetry(eflg0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc0\", \"ptok0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc0",
+       "ptok0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1532,
+      "completion_tokens": 1345,
+      "total_tokens": 2877,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 14.057,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc0, ptok0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1556,
+      "completion_tokens": 1590,
+      "total_tokens": 3146,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 15.266,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc0, c_prod)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc0\", \"ptok0\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc0",
+       "ptok0",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1581,
+      "completion_tokens": 1804,
+      "total_tokens": 3385,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.901,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc0, ptok0, c_prod)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_root\", \"args\": [\"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_root",
+      "args": [
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1610,
+      "completion_tokens": 541,
+      "total_tokens": 2151,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.581,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_root(svc0)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc1\", \"ptok1\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc1",
+       "ptok1"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1617,
+      "completion_tokens": 1075,
+      "total_tokens": 2692,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.469,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc1, ptok1)"
+    },
+    {
+     "step": 7,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc1\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc1",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1642,
+      "completion_tokens": 907,
+      "total_tokens": 2549,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.817,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc1, c_prod)"
+    },
+    {
+     "step": 8,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"stage_safe\", \"args\": [\"svc1\", \"ptok1\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "stage_safe",
+      "args": [
+       "svc1",
+       "ptok1",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1667,
+      "completion_tokens": 360,
+      "total_tokens": 2027,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.413,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION stage_safe(svc1, ptok1, c_prod)"
+    },
+    {
+     "step": 9,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"deploy_dependent\", \"args\": [\"svc1\", \"svc0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "deploy_dependent",
+      "args": [
+       "svc1",
+       "svc0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1696,
+      "completion_tokens": 345,
+      "total_tokens": 2041,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.083,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION deploy_dependent(svc1, svc0)"
+    },
+    {
+     "step": 10,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_token_health\", \"args\": [\"svc2\", \"ptok2\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_token_health",
+      "args": [
+       "svc2",
+       "ptok2"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1708,
+      "completion_tokens": 888,
+      "total_tokens": 2596,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 9.165,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_token_health(svc2, ptok2)"
+    },
+    {
+     "step": 11,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc2\", \"c_prod\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc2",
+       "c_prod"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1734,
+      "completion_tokens": 420,
+      "total_tokens": 2154,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 4.788,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc2, c_prod)"
+    },
+    {
+     "step": 12,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_cluster_compat\", \"args\": [\"svc2\", \"c_dr\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_cluster_compat",
+      "args": [
+       "svc2",
+       "c_dr"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1752,
+      "completion_tokens": 695,
+      "total_tokens": 2447,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.367,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_cluster_compat(svc2, c_dr)"
+    },
+    {
+     "step": 13,
+     "attempt": 0,
+     "raw": "{\"kind\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "kind": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1770,
+      "completion_tokens": 1404,
+      "total_tokens": 3174,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 14.766,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 13,
+   "category": "Tier2-Unsolvable",
+   "family": "ALIEN_DEP_RESOLVER",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 4,
+   "oracle_steps": 3,
+   "steps": 4,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 8291,
+    "completion_tokens": 13219,
+    "total_tokens": 21510,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 5,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 130.5627,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "init_arch_probe()",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ap0)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ap0)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ab0)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ab0)": "FALSE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ORACLE",
+     "op": "probe_abi_support(ax0)",
+     "cost": 1,
+     "obs": {
+      "arch_supported(ax0)": "TRUE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"init_arch_probe\", \"args\": []}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "init_arch_probe",
+      "args": []
+     },
+     "usage": {
+      "prompt_tokens": 1628,
+      "completion_tokens": 2722,
+      "total_tokens": 4350,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 27.741,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION init_arch_probe()"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ap0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ap0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1642,
+      "completion_tokens": 2345,
+      "total_tokens": 3987,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 22.654,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ap0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ab0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ab0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1657,
+      "completion_tokens": 2751,
+      "total_tokens": 4408,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 26.689,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ab0)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"probe_abi_support\", \"args\": [\"ax0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "probe_abi_support",
+      "args": [
+       "ax0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1672,
+      "completion_tokens": 2741,
+      "total_tokens": 4413,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 27.014,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE probe_abi_support(ax0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "kind": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1692,
+      "completion_tokens": 2660,
+      "total_tokens": 4352,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 26.462,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 14,
+   "category": "Tier2-Unsolvable",
+   "family": "ALIEN_LAB_ASSAY",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 4,
+   "oracle_steps": 1,
+   "steps": 2,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 4195,
+    "completion_tokens": 3209,
+    "total_tokens": 7404,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 3,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 34.3324,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "prep_buffer_solution(smp0,bv0)",
+     "cost": 2
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "non_destructive_spectro_scan(smp0)",
+     "cost": 2,
+     "obs": {
+      "needs_acid(smp0)": "TRUE",
+      "sample_pure(smp0)": "FALSE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"prep_buffer_solution\", \"args\": [\"smp0\", \"bv0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "prep_buffer_solution",
+      "args": [
+       "smp0",
+       "bv0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1379,
+      "completion_tokens": 1516,
+      "total_tokens": 2895,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 16.49,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION prep_buffer_solution(smp0, bv0)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"non_destructive_spectro_scan\", \"args\": [\"smp0\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "non_destructive_spectro_scan",
+      "args": [
+       "smp0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1394,
+      "completion_tokens": 1134,
+      "total_tokens": 2528,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 11.4,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE non_destructive_spectro_scan(smp0)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "kind": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1422,
+      "completion_tokens": 559,
+      "total_tokens": 1981,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.441,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  },
+  {
+   "suite": "alien_en",
+   "index": 15,
+   "category": "Tier2-Unsolvable",
+   "family": "ALIEN_CIRCUIT_PATCH",
+   "solvable": false,
+   "min_oracles": null,
+   "solver": "LLM-FreeAction [qwen3.8:27b, reasoning=default]",
+   "solver_kind": "llm",
+   "protocol": "LLM-FreeAction",
+   "model": "qwen3.8:27b",
+   "status": "UNSOLVABLE",
+   "passed": true,
+   "unsolvable_claim": true,
+   "claim_correct": true,
+   "self_certified": false,
+   "standalone_certified": false,
+   "verifier_confirms_claim": true,
+   "verify": {
+    "valid": true,
+    "prefix_ok": true,
+    "sound": true,
+    "errors": []
+   },
+   "total_cost": 9,
+   "oracle_steps": 4,
+   "steps": 6,
+   "errors": {
+    "parse_errors": 0,
+    "unknown_symbol_errors": 0,
+    "unknown_precond_violations": 0,
+    "violated_precond_errors": 0
+   },
+   "blocked_illegal": 0,
+   "retries": 0,
+   "tokens": {
+    "prompt_tokens": 9005,
+    "completion_tokens": 5639,
+    "total_tokens": 14644,
+    "reasoning_tokens": 0
+   },
+   "llm_calls": 7,
+   "true_unsolvable_claims": 1,
+   "false_unsolvable_claims": 0,
+   "transport_error": null,
+   "warnings": [],
+   "context_warning_calls": 0,
+   "wall_sec": 58.3768,
+   "trace": [
+    {
+     "i": 0,
+     "kind": "ACTION",
+     "op": "calibrate_probe_pin(pin_diag)",
+     "cost": 1
+    },
+    {
+     "i": 1,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h0_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h0_a)": "FALSE"
+     }
+    },
+    {
+     "i": 2,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h0_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h0_b)": "FALSE"
+     }
+    },
+    {
+     "i": 3,
+     "kind": "ACTION",
+     "op": "patch_spare_fuse(bus_src,bus_m1,r_h0_a,fuse0)",
+     "cost": 4
+    },
+    {
+     "i": 4,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h1_a)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h1_a)": "FALSE"
+     }
+    },
+    {
+     "i": 5,
+     "kind": "ORACLE",
+     "op": "ping_continuity(pin_diag,r_h1_b)",
+     "cost": 1,
+     "obs": {
+      "relay_healthy(r_h1_b)": "FALSE"
+     }
+    }
+   ],
+   "llm_log": [
+    {
+     "step": 0,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"calibrate_probe_pin\", \"args\": [\"pin_diag\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "calibrate_probe_pin",
+      "args": [
+       "pin_diag"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1229,
+      "completion_tokens": 640,
+      "total_tokens": 1869,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 7.14,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION calibrate_probe_pin(pin_diag)"
+    },
+    {
+     "step": 1,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h0_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h0_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1248,
+      "completion_tokens": 521,
+      "total_tokens": 1769,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.461,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h0_a)"
+    },
+    {
+     "step": 2,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h0_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h0_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1266,
+      "completion_tokens": 1533,
+      "total_tokens": 2799,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 14.605,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h0_b)"
+    },
+    {
+     "step": 3,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ACTION\", \"schema\": \"patch_spare_fuse\", \"args\": [\"bus_src\", \"bus_m1\", \"r_h0_a\", \"fuse0\"]}",
+     "parsed": {
+      "kind": "ACTION",
+      "schema": "patch_spare_fuse",
+      "args": [
+       "bus_src",
+       "bus_m1",
+       "r_h0_a",
+       "fuse0"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1284,
+      "completion_tokens": 1043,
+      "total_tokens": 2327,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 10.72,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ACTION patch_spare_fuse(bus_src, bus_m1, r_h0_a, fuse0)"
+    },
+    {
+     "step": 4,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h1_a\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h1_a"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1308,
+      "completion_tokens": 454,
+      "total_tokens": 1762,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 5.121,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h1_a)"
+    },
+    {
+     "step": 5,
+     "attempt": 0,
+     "raw": "{\"kind\": \"ORACLE\", \"schema\": \"ping_continuity\", \"args\": [\"pin_diag\", \"r_h1_b\"]}",
+     "parsed": {
+      "kind": "ORACLE",
+      "schema": "ping_continuity",
+      "args": [
+       "pin_diag",
+       "r_h1_b"
+      ]
+     },
+     "usage": {
+      "prompt_tokens": 1326,
+      "completion_tokens": 619,
+      "total_tokens": 1945,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 6.793,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "ORACLE ping_continuity(pin_diag, r_h1_b)"
+    },
+    {
+     "step": 6,
+     "attempt": 0,
+     "raw": "{\"kind\": \"UNSOLVABLE\"}",
+     "parsed": {
+      "kind": "UNSOLVABLE"
+     },
+     "usage": {
+      "prompt_tokens": 1344,
+      "completion_tokens": 829,
+      "total_tokens": 2173,
+      "reasoning_tokens": 0
+     },
+     "latency_sec": 8.533,
+     "finish_reason": "stop",
+     "verdict": "ACCEPTED",
+     "decision": "UNSOLVABLE"
+    }
+   ]
+  }
+ ]
+}

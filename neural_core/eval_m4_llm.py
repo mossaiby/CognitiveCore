@@ -21,11 +21,19 @@ import platform
 import statistics
 import sys
 import time
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from formal_core.alien_domains import ALIEN_DOMAIN_NAMES, generate_alien_suite
+from formal_core.certificates import (
+    KIND_FACT_CLOSURE,
+    KIND_WEAK_INDUCTIVE,
+    CertificateBudget,
+    extract_unsolvability_certificate,
+    verify_certificate,
+)
 from formal_core.generator import BenchmarkGenerator, Split
 from formal_core.solvers import (
     BasePlanner,
@@ -34,7 +42,9 @@ from formal_core.solvers import (
     EpistemicGBFS,
     SolverBudget,
     SolverStatus,
+    attach_unsolvability_certificate,
 )
+from formal_core.kernel import StepKind, apply_world_action, ground_problem, query_oracle, transition
 from formal_core.verifier import verify_closed_loop_trace, verify_unsolvability
 from neural_core.llm_baseline import (
     DEFAULT_BASE_URL,
@@ -90,9 +100,11 @@ def build_test_slice(full: bool = False) -> list[Any]:
     return [*t1, *t2s, *t2u]
 
 
-def build_alien_slice(full: bool = False) -> list[Any]:
-    """ALIEN seed=700 (32). Slice per domain: 1 T1, 2 T2S, 1 T2U."""
-    insts = generate_alien_suite(seed=700)
+def build_alien_slice(full: bool = False, obfuscate: bool = True) -> list[Any]:
+    """ALIEN seed=700 (32). Slice per domain: 1 T1, 2 T2S, 1 T2U.
+
+    `obfuscate=False` (M5B ablation) gives the same instances with their English names."""
+    insts = generate_alien_suite(seed=700, obfuscate=obfuscate)
     if full:
         return list(insts)
     out: list[Any] = []
@@ -100,6 +112,19 @@ def build_alien_slice(full: bool = False) -> list[Any]:
         for dom in ALIEN_DOMAIN_NAMES:
             out.extend([i for i in insts if i.domain_family == dom and _category(i) == cat][:k])
     return out
+
+
+def build_alien_english_slice(full: bool = False) -> list[Any]:
+    """The ALIEN slice with `obfuscate=False` (identical instances, English names)."""
+    return build_alien_slice(full, obfuscate=False)
+
+
+SUITE_BUILDERS = {
+    "test_d3": build_test_slice,
+    "alien": build_alien_slice,
+    "alien_en": build_alien_english_slice,
+}
+SUITE_SEEDS = {"test_d3": 42, "alien": 700, "alien_en": 700}
 
 
 # ============================================================================
@@ -146,6 +171,70 @@ def _verify(inst: Any, trace: Any) -> dict[str, Any]:
     return {"valid": valid, "prefix_ok": prefix_ok, "sound": sound, "errors": errors}
 
 
+CERT_BUDGET = CertificateBudget(max_states=200_000, max_time_sec=30.0)
+
+
+def _certificate_record(gp: Any, cert: Any, final_state: Any, only_oracles: bool, emit_ms: float | None) -> dict[str, Any]:
+    """Check a standalone certificate with zero search and summarize it for the report."""
+    if cert is None:
+        return {"kind": None, "size": None, "valid": False, "verify_ms": None, "emit_ms": emit_ms, "covers_instance": False}
+    chk = verify_certificate(cert, gp, root_state=final_state)
+    return {
+        "kind": cert.kind,
+        "size": cert.size(),
+        "valid": chk.valid,
+        "verify_ms": round(chk.elapsed_ms, 3),
+        "emit_ms": None if emit_ms is None else round(emit_ms, 3),
+        # FactClosure / WeakInductiveSet after an oracle-only prefix also prove the instance itself
+        "covers_instance": chk.valid and only_oracles and cert.kind in (KIND_FACT_CLOSURE, KIND_WEAK_INDUCTIVE),
+    }
+
+
+def replay_final_state(inst: Any, steps: list[dict[str, Any]]) -> tuple[Any, Any]:
+    """Re-execute a `compact_trace` step list in the kernel; return (ground problem, final state)."""
+    gp = ground_problem(inst.problem)
+    state, world = gp.initial_state, inst.hidden_world
+    for st in steps:
+        name, _, rest = st["op"].partition("(")
+        args = tuple(a for a in rest.rstrip(")").split(",") if a)
+        if st["kind"] == StepKind.ACTION.value:
+            act = gp.get_action(name, args)
+            state, world = transition(state, act), apply_world_action(world, act)
+        else:
+            state = query_oracle(state, gp.get_oracle(name, args), world)
+    return gp, state
+
+
+def certify_planner_episode(inst: Any, rec: dict[str, Any]) -> dict[str, Any]:
+    """Post-hoc standalone certificate for a recorded planner UNSOLVABLE claim (replays its trace)."""
+    gp, final = replay_final_state(inst, rec["trace"])
+    t0 = time.perf_counter()
+    cert = extract_unsolvability_certificate(gp, final, mode="weak", budget=CERT_BUDGET)
+    if cert is None:
+        cert = extract_unsolvability_certificate(gp, final, mode="contingent", budget=CERT_BUDGET)
+    emit_ms = (time.perf_counter() - t0) * 1000.0
+    only_oracles = all(st["kind"] == StepKind.ORACLE.value for st in rec["trace"])
+    return _certificate_record(gp, cert, final, only_oracles, emit_ms)
+
+
+def ensure_certificates(payload: dict[str, Any]) -> int:
+    """Attach a standalone certificate to every planner UNSOLVABLE episode lacking one. Returns # added."""
+    todo = [
+        e for e in payload["episodes"]
+        if e["solver_kind"] != "llm" and e["status"] == SolverStatus.UNSOLVABLE.value and "certificate" not in e
+    ]
+    if not todo:
+        return 0
+    full = bool(payload.get("config", {}).get("full"))
+    slices: dict[str, list[Any]] = {}
+    for e in todo:
+        if e["suite"] not in slices:
+            slices[e["suite"]] = SUITE_BUILDERS[e["suite"]](full)
+        e["certificate"] = certify_planner_episode(slices[e["suite"]][e["index"]], e)
+        e["standalone_certified"] = bool(e["self_certified"] and e["certificate"]["valid"])
+    return len(todo)
+
+
 def _base_record(suite: str, idx: int, inst: Any, solver: str, kind: str) -> dict[str, Any]:
     return {
         "suite": suite,
@@ -163,6 +252,12 @@ def run_planner_episode(
     suite: str, idx: int, inst: Any, solver: BasePlanner, budget: SolverBudget, seed: int, kind: str
 ) -> dict[str, Any]:
     res = ContingentClosedLoopRunner().run(inst.problem, inst.hidden_world, solver, budget=budget, seed=seed)
+    cert_rec = None
+    if res.status is SolverStatus.UNSOLVABLE:
+        gp = ground_problem(inst.problem)
+        res = attach_unsolvability_certificate(gp, res, CERT_BUDGET)
+        only_oracles = all(st.kind is StepKind.ORACLE for st in res.trace.steps)
+        cert_rec = _certificate_record(gp, res.certificate, res.trace.final_state, only_oracles, res.certificate_emit_ms)
     expected = SolverStatus.SOLVED if inst.solvable else SolverStatus.UNSOLVABLE
     v = _verify(inst, res.trace)  # budget/timeout traces: executed prefix is still verified
     ok = res.status is expected and v["valid"]
@@ -173,6 +268,8 @@ def run_planner_episode(
         unsolvable_claim=res.status is SolverStatus.UNSOLVABLE,
         claim_correct=res.status is SolverStatus.UNSOLVABLE and not inst.solvable,
         self_certified=res.status is SolverStatus.UNSOLVABLE and v["valid"],
+        standalone_certified=bool(res.status is SolverStatus.UNSOLVABLE and v["valid"] and cert_rec and cert_rec["valid"]),
+        **({"certificate": cert_rec} if cert_rec is not None else {}),
         verify=v,
         total_cost=res.total_cost,
         oracle_steps=res.oracle_steps,
@@ -210,6 +307,7 @@ def run_llm_row_episode(
         unsolvable_claim=ep.unsolvable_claim,
         claim_correct=ep.true_unsolvable_claims == 1,
         self_certified=False,  # an LLM never emits a symbolic unsolvability certificate
+        standalone_certified=False,
         verifier_confirms_claim=bool(ep.unsolvable_claim and v["valid"]),
         verify=v,
         total_cost=ep.total_cost,
@@ -235,6 +333,12 @@ def run_llm_row_episode(
 # ============================================================================
 # Aggregation & Markdown
 # ============================================================================
+def _standalone(r: dict[str, Any]) -> bool:
+    if "standalone_certified" in r:
+        return bool(r["standalone_certified"])
+    return bool(r["self_certified"] and r.get("certificate", {}).get("valid"))
+
+
 def summarize(records: list[dict[str, Any]], solver_order: list[str]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for solver in solver_order:
@@ -268,7 +372,12 @@ def summarize(records: list[dict[str, Any]], solver_order: list[str]) -> list[di
                 # (a) solvable tasks reaching a verifier-accepted SOLVED trace
                 "verified_solvable": f"{len(passed_solv)}/{len(solv)}",
                 # (b) unsolvable tasks with a solver-produced, exactly re-certified proof (never an LLM guess)
-                "certified_unsolvable": f"{sum(r['self_certified'] for r in truly_unsolv)}/{len(truly_unsolv)}",
+                # that also carries a standalone certificate accepted by `verify_certificate` (zero search)
+                "certified_unsolvable": f"{sum(_standalone(r) for r in truly_unsolv)}/{len(truly_unsolv)}",
+                "search_certified_unsolvable": f"{sum(r['self_certified'] for r in truly_unsolv)}/{len(truly_unsolv)}",
+                "certificate_kinds": dict(
+                    sorted(Counter(r["certificate"]["kind"] for r in recs if r.get("certificate") and r["certificate"]["valid"]).items())
+                ),
                 # (c) UNSOLVABLE declarations as a classifier, certified or not
                 "unsolvable_claims": len(claims),
                 "unsolvable_claims_correct": true_claims,
@@ -305,12 +414,15 @@ def _f(v: Any, fmt: str = "{:.2f}") -> str:
 
 
 def format_markdown(title: str, rows: list[dict[str, Any]]) -> str:
+    n_solv = max((int(r["verified_solvable"].split("/")[1]) for r in rows), default="?")
+    n_unsolv = max((int(r["certified_unsolvable"].split("/")[1]) for r in rows), default="?")
     lines = [
         f"### {title}",
         "",
-        "| Solver | Tier1 | Tier2-Solvable | Verified Solvable | Certified Unsolvable "
+        f"| Solver | Tier1 | Tier2-Solvable | Verified Solvable (x/{n_solv}) "
+        f"| Certified Unsolvable (x/{n_unsolv}, standalone search-free proof) "
         "| Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate "
-        "| Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep "
+        "| Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Violations / Ep "
         "| Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |",
         "| --- |" + " ---: |" * 15,
     ]
@@ -353,9 +465,12 @@ def format_llm_error_markdown(title: str, rows: list[dict[str, Any]]) -> str:
 LEGEND = """Legend:
 - *Verified Solvable*: solvable tasks (Tier1 + Tier2-Solvable) ending in a SOLVED trace accepted by
   `verify_closed_loop_trace` (every step legal under three-valued semantics, goal KNOWN-true in the HiddenWorld).
-- *Certified Unsolvable*: truly unsolvable tasks for which the **solver itself** ran an exact, exhaustive sound
-  search that `verify_unsolvability` re-certifies. An LLM UNSOLVABLE declaration is a heuristic guess, never a
-  proof, so LLM rows are always 0 here even when the guess happens to be right.
+- *Certified Unsolvable*: truly unsolvable tasks where the solver's UNSOLVABLE claim (i) is re-certified by
+  `verify_unsolvability` and (ii) carries a standalone certificate (`formal_core.certificates`: FactClosure,
+  WeakInductiveSet or ContingentInductiveSet) for the solver's final state that `verify_certificate` accepts
+  with zero search. An LLM UNSOLVABLE declaration is a heuristic guess, never a proof, so LLM rows are always
+  0 here even when the guess happens to be right. Certificates of runs made before M5A were attached post hoc
+  by replaying the recorded trace in the kernel (see the certificate summary).
 - *Unsolv Claims (correct/made)*: every UNSOLVABLE declaration, certified or not; "correct" = the task is truly
   unsolvable. *Unsolv Claim Precision* = correct / made; *Unsolv Claim F1* = F1 of precision and recall
   (correct / truly unsolvable tasks). These score claims as a classifier and are **not** proofs.
@@ -410,7 +525,7 @@ def _device_name(dev: Any) -> str:
     return f"CPU ({platform.processor() or platform.machine()})"
 
 
-SUITE_LABELS = {"test_d3": "TEST d=3", "alien": "ALIEN"}
+SUITE_LABELS = {"test_d3": "TEST d=3", "alien": "ALIEN", "alien_en": "ALIEN English (obfuscate=False)"}
 
 
 def _header_lines(payload: dict[str, Any]) -> list[str]:
@@ -459,8 +574,39 @@ def render_report(payload: dict[str, Any], solver_order: list[str]) -> tuple[dic
         err_md = format_llm_error_markdown(label, rows)
         if err_md:
             md_parts += [err_md, ""]
+    cert_md = format_certificate_markdown(records)
+    if cert_md:
+        md_parts += [cert_md, ""]
     md_parts.append(LEGEND)
     return tables, "\n".join(md_parts)
+
+
+def format_certificate_markdown(records: list[dict[str, Any]]) -> str:
+    """Per-solver stats of the standalone certificates attached to planner UNSOLVABLE claims."""
+    by_solver: dict[str, list[dict[str, Any]]] = {}
+    for r in records:
+        if r.get("certificate"):
+            by_solver.setdefault(r["solver"], []).append(r["certificate"])
+    if not by_solver:
+        return ""
+    lines = [
+        "### Standalone unsolvability certificates (all suites; planner UNSOLVABLE claims)",
+        "",
+        "| Solver | Claims | Valid certs | FactClosure | WeakInductiveSet | ContingentInductiveSet "
+        "| Cover instance | Avg size | Avg verify (ms) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for solver, certs in by_solver.items():
+        ok = [c for c in certs if c["valid"]]
+        kinds = Counter(c["kind"] for c in ok)
+        lines.append(
+            f"| {solver} | {len(certs)} | {len(ok)} | {kinds.get(KIND_FACT_CLOSURE, 0)} "
+            f"| {kinds.get(KIND_WEAK_INDUCTIVE, 0)} | {kinds.get('ContingentInductiveSet', 0)} "
+            f"| {sum(c['covers_instance'] for c in ok)} "
+            f"| {_f(statistics.mean(c['size'] for c in ok) if ok else None, '{:.1f}')} "
+            f"| {_f(statistics.mean(c['verify_ms'] for c in ok) if ok else None)} |"
+        )
+    return "\n".join(lines)
 
 
 def _solver_order_of(payload: dict[str, Any]) -> list[str]:
@@ -479,6 +625,9 @@ def rerender(json_path: str, md_path: str | None = None) -> int:
     """Rebuild tables + Markdown of an existing results JSON with the current metric code (no solver runs)."""
     path = Path(json_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
+    added = ensure_certificates(payload)
+    if added:
+        print(f"[M4] Attached standalone certificates to {added} planner UNSOLVABLE episodes (trace replay)", flush=True)
     payload["tables"], payload["markdown"] = render_report(payload, _solver_order_of(payload))
     path.write_text(json.dumps(payload, indent=1, default=str), encoding="utf-8")
     out_md = Path(md_path) if md_path else path.with_suffix(".md")
@@ -588,7 +737,11 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--json-mode", action="store_true", default=False, help="Send response_format=json_object.")
     p.add_argument("--protocols", default=f"{PROTOCOL_FREE},{PROTOCOL_MENU}")
     p.add_argument("--full", action="store_true", help="Run all 26 TEST + 32 ALIEN instead of the 16 + 16 slice.")
-    p.add_argument("--suites", default="test_d3,alien")
+    p.add_argument(
+        "--suites",
+        default="test_d3,alien",
+        help="Comma list of test_d3, alien, alien_en (M5B: the ALIEN slice with English names, obfuscate=False).",
+    )
     p.add_argument("--limit", type=int, default=None, help="Debug: cap instances per suite.")
     p.add_argument("--categories", default=",".join(CATEGORIES), help="Subset of Tier1,Tier2-Solvable,Tier2-Unsolvable.")
     p.add_argument("--skip-classical", action="store_true")
@@ -643,17 +796,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.rerender:
         return rerender(args.rerender, args.output_md)
     t_start = time.perf_counter()
-    suites_all = {
-        "test_d3": ("TEST d=3", build_test_slice),
-        "alien": ("ALIEN", build_alien_slice),
-    }
+    suites_all = {k: (SUITE_LABELS[k], b) for k, b in SUITE_BUILDERS.items()}
     suites = [s.strip() for s in args.suites.split(",") if s.strip()]
     cats = {c.strip() for c in args.categories.split(",") if c.strip()}
     data: dict[str, list[Any]] = {}
     for s in suites:
         insts = [i for i in suites_all[s][1](args.full) if _category(i) in cats]
         data[s] = insts[: args.limit] if args.limit else insts
-    seeds = {"test_d3": 42, "alien": 700}
+    seeds = SUITE_SEEDS
 
     # ---- LLM discovery -------------------------------------------------------
     cfg_base = LLMConfig(

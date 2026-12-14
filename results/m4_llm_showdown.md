@@ -7,7 +7,7 @@
 
 ### TEST d=3 (16)
 
-| Solver | Tier1 | Tier2-Solvable | Verified Solvable | Certified Unsolvable | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |
+| Solver | Tier1 | Tier2-Solvable | Verified Solvable (x/12) | Certified Unsolvable (x/4, standalone search-free proof) | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Violations / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | EpistemicAStar(h_max) | 4/4 | 4/8 | 8/12 | 4/4 | 4/4 | 100.0% | 100.0% | 0.0% | 100.0 | 0.00 | 0.00 | 3.00 | 33.75 | - | 0.60 |
 | EpistemicGBFS(h_add) | 4/4 | 2/8 | 6/12 | 3/4 | 3/3 | 100.0% | 85.7% | 0.0% | 100.0 | 0.00 | 0.00 | 2.00 | 31.33 | - | 0.59 |
@@ -37,7 +37,7 @@
 
 ### ALIEN (16)
 
-| Solver | Tier1 | Tier2-Solvable | Verified Solvable | Certified Unsolvable | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |
+| Solver | Tier1 | Tier2-Solvable | Verified Solvable (x/12) | Certified Unsolvable (x/4, standalone search-free proof) | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Violations / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | EpistemicAStar(h_max) | 4/4 | 2/8 | 6/12 | 1/4 | 1/1 | 100.0% | 40.0% | 0.0% | 100.0 | 0.00 | 0.00 | 2.00 | 9.00 | - | 2.58 |
 | EpistemicGBFS(h_add) | 4/4 | 7/8 | 11/12 | 4/4 | 4/5 | 80.0% | 88.9% | 8.3% | 100.0 | 0.00 | 0.00 | 1.00 | 13.73 | - | 0.11 |
@@ -67,7 +67,7 @@
 
 ### Overall: TEST d=3 + ALIEN (32)
 
-| Solver | Tier1 | Tier2-Solvable | Verified Solvable | Certified Unsolvable | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Viol. / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |
+| Solver | Tier1 | Tier2-Solvable | Verified Solvable (x/24) | Certified Unsolvable (x/8, standalone search-free proof) | Unsolv Claims (correct/made) | Unsolv Claim Precision | Unsolv Claim F1 | False-Unsolvable Rate | Legal Trace % | Blocked Illegal / Ep | UNKNOWN-Precond Violations / Ep | Excess Oracles | Avg Cost | Avg Tokens / Ep | Avg Wall (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | EpistemicAStar(h_max) | 8/8 | 6/16 | 14/24 | 5/8 | 5/5 | 100.0% | 76.9% | 0.0% | 100.0 | 0.00 | 0.00 | 2.67 | 23.14 | - | 1.59 |
 | EpistemicGBFS(h_add) | 8/8 | 9/16 | 17/24 | 7/8 | 7/8 | 87.5% | 87.5% | 4.2% | 100.0 | 0.00 | 0.00 | 1.22 | 19.94 | - | 0.35 |
@@ -95,12 +95,24 @@
 | LLM-FreeAction [qwen4:35b-a3b, reasoning=default] | 1.62 | 0.00 | 0.00 | 0.03 | 5.28 | 0 | 13 | RETRIES_EXHAUSTED=10, SOLVED=6, UNSOLVABLE=16 |
 | LLM-ShieldedMenu [qwen4:35b-a3b, reasoning=default] | 1.56 | 0.00 | 0.00 | 0.00 | 5.81 | 0 | 11 | RETRIES_EXHAUSTED=8, SOLVED=8, UNSOLVABLE=16 |
 
+### Standalone unsolvability certificates (all suites; planner UNSOLVABLE claims)
+
+| Solver | Claims | Valid certs | FactClosure | WeakInductiveSet | ContingentInductiveSet | Cover instance | Avg size | Avg verify (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| EpistemicAStar(h_max) | 5 | 5 | 4 | 1 | 0 | 0 | 186.8 | 3.09 |
+| EpistemicGBFS(h_add) | 8 | 8 | 5 | 3 | 0 | 0 | 1030.1 | 68.44 |
+| MinFeat_L6 Rollout+Fallback | 7 | 7 | 5 | 2 | 0 | 0 | 128.1 | 2.40 |
+| MinFeat_L6 AdaptiveSearch(tau=0.50,cert_only) | 7 | 7 | 5 | 2 | 0 | 0 | 128.1 | 2.46 |
+
 Legend:
 - *Verified Solvable*: solvable tasks (Tier1 + Tier2-Solvable) ending in a SOLVED trace accepted by
   `verify_closed_loop_trace` (every step legal under three-valued semantics, goal KNOWN-true in the HiddenWorld).
-- *Certified Unsolvable*: truly unsolvable tasks for which the **solver itself** ran an exact, exhaustive sound
-  search that `verify_unsolvability` re-certifies. An LLM UNSOLVABLE declaration is a heuristic guess, never a
-  proof, so LLM rows are always 0 here even when the guess happens to be right.
+- *Certified Unsolvable*: truly unsolvable tasks where the solver's UNSOLVABLE claim (i) is re-certified by
+  `verify_unsolvability` and (ii) carries a standalone certificate (`formal_core.certificates`: FactClosure,
+  WeakInductiveSet or ContingentInductiveSet) for the solver's final state that `verify_certificate` accepts
+  with zero search. An LLM UNSOLVABLE declaration is a heuristic guess, never a proof, so LLM rows are always
+  0 here even when the guess happens to be right. Certificates of runs made before M5A were attached post hoc
+  by replaying the recorded trace in the kernel (see the certificate summary).
 - *Unsolv Claims (correct/made)*: every UNSOLVABLE declaration, certified or not; "correct" = the task is truly
   unsolvable. *Unsolv Claim Precision* = correct / made; *Unsolv Claim F1* = F1 of precision and recall
   (correct / truly unsolvable tasks). These score claims as a classifier and are **not** proofs.
