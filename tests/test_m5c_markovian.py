@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from neural_core.eval_m5c_markovian import compare, main
+from neural_core.eval_m5c_markovian import call_budget, compare, main
 from neural_core.eval_m4_llm import llm_row_label
 from neural_core.llm_baseline import PROTOCOL_MENU
 
@@ -49,8 +49,35 @@ def test_markovian_comparison_end_to_end(tmp_path: Path) -> None:
                  "--output-json", str(out)]) == 0
     md = out.with_suffix(".md").read_text(encoding="utf-8")
     assert "Markovian (M5C)" in md and "max_tokens stop" in md and "McNemar" in md
+    assert "28000" not in md
+
+    big = [_ep("chat", 0, True, "SOLVED", False), _ep("chat", 1, False, "UNSOLVABLE", False)]
+    cfg28 = {**cfg, "max_tokens": 28000, "max_time": 3600.0}
+    (tmp_path / "b.json").write_text(json.dumps({"episodes": big, "config": cfg28}), encoding="utf-8")
+    assert main(["--chat", str(tmp_path / "c.json"), "--markovian", str(tmp_path / "m.json"), "--model", MODEL,
+                 "--chat-28k", str(tmp_path / "b.json"), "--output-json", str(out)]) == 0
+    res3 = json.loads(out.read_text(encoding="utf-8"))
+    assert res3["conditions"] == ["chat", "markovian", "chat_28k"]
+    assert [ps["a"] for ps in res3["paired_vs_chat"]] == ["markovian", "chat_28k"]
+    assert res3["paired_vs_chat"][1]["only_chat_28k"] == 1
+    md3 = out.with_suffix(".md").read_text(encoding="utf-8")
+    assert "Chat, max_tokens 28000 (M5C)" in md3 and "max_tokens=28000, max_time=3600s" in md3
 
 
 def test_markovian_comparison_rejects_mismatch() -> None:
     with pytest.raises(ValueError):
         compare([_ep("chat", 0, True, "SOLVED", False)], [_ep("markovian", 1, True, "SOLVED", False)], SOLVERS)
+
+
+def test_call_budget_separates_max_tokens_from_context_saturation() -> None:
+    ep = _ep("chat", 6, True, "UNSOLVABLE", True)
+    ep["llm_log"] = [
+        {"step": 0, "attempt": 0, "usage": {"prompt_tokens": 2223, "completion_tokens": 28000}, "finish_reason": "length"},
+        {"step": 0, "attempt": 1, "usage": {"prompt_tokens": 2264, "completion_tokens": 9000}, "finish_reason": "stop"},
+        {"step": 1, "attempt": 0, "usage": {"prompt_tokens": 4768, "completion_tokens": 28000}, "finish_reason": "length"},
+    ]
+    b = call_budget([ep], 28000)
+    assert b["calls_logged"] == 3 and b["prompt_max"] == 4768
+    assert b["length_calls"] == 2 and b["length_calls_at_max_tokens"] == 2
+    assert b["total_max"] == 32768 and b["min_headroom"] == 0 and b["calls_at_context_window"] == 1
+    assert call_budget([_ep("chat", 0, True, "SOLVED", False)], 28000) == {"calls_logged": 0}
