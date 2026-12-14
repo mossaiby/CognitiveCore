@@ -12,3 +12,7 @@ paper/**/*.out
 paper/**/*.spl
 paper/**/*.blg
 paper/**/*.synctex.gz
+
+# Local working material, never committed
+reports/
+research_notes/
