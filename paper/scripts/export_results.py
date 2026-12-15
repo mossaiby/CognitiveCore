@@ -251,7 +251,15 @@ def export_llm() -> None:
     d = load("m4_llm_showdown.json")
     f = load("m5d_forensics.json")
     rows = d["tables"]["overall"]
-    order = [r for r in rows if r["kind"] != "llm"] + [r for r in rows if r["kind"] == "llm"]
+    # LLM rows by model size, then no thinking before thinking, then free before menu
+    size = {"qwen3.5:4b": 0, "qwen3.8:27b": 1, "qwen4:35b-a3b": 2}
+
+    def llm_key(r: dict) -> tuple:
+        mm = re.match(r"LLM-(\w+) \[([^,\]]+), reasoning=(\w+)", r["solver"])
+        proto, model, reasoning = mm.groups()
+        return (size.get(model, 9), reasoning != "none", proto == "ShieldedMenu")
+    order = ([r for r in rows if r["kind"] != "llm"]
+             + sorted((r for r in rows if r["kind"] == "llm"), key=llm_key))
     # M5D: per LLM row, false claims split by the claim state, and post-hoc certificates on true claims
     split: dict[str, dict[str, int]] = {}
     for c in f["llm_claims"]:

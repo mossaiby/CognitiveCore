@@ -97,3 +97,10 @@ benchmarks/diag_m5d_heldout_full.py.
 - Already in place: Table 8 dagger; lm_factory/lm_rhw spelling; 2,755 ms matches m3b_lockin_macros.json; highlights.tex.
 - Declined: renaming alpha (distinct from a in STIX); Proposition environments (house rule; soundness argued in prose); Miro-Lopez-Feliu duplicate (arXiv lists both authors).
 - Open: sampled-decoding control (needs the box); make the GitHub repo public.
+
+## Adversarial review 4 (2026-12-15)
+
+- Fixed: LLM rows of the RQ4 table ordered by model size (export_results.py); Fig. 1 last label rewrapped.
+- Fixed: the dead-end claim for MinFeat_L6 is now scoped to the episodes we could check (88 sensing-only + 36 reruns); the final states of the 12 stored action-executing episodes are unknown. Abstract, introduction, RQ2, deployment table and text, conclusions.
+- Already in place: Table 9 dagger is on the row label; "pro problem" is a PDF hyphenation artifact, not in the source.
+- Kept: Miro-Lopez-Feliu entry (arXiv 2610.22469 lists Oriol Miro-Lopez-Feliu and Oscar Miró López-Feliu as separate authors).
