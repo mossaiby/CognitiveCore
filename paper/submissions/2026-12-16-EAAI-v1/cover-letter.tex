@@ -1,0 +1,56 @@
+% Cover letter on a University of Isfahan letterhead (text block; no logo file).
+\documentclass[11pt]{article}
+
+\usepackage[lcgreekalpha]{stix2}
+\usepackage[scaled=0.95,varqu]{zi4}   % Inconsolata for \texttt, e-mail and URLs
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\pagestyle{empty}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+% ---- letterhead
+\begin{minipage}[t]{0.6\textwidth}
+  \textsc{University of Isfahan}\\
+  Department of Civil Engineering\\
+  81744-73441 Isfahan, Iran
+\end{minipage}%
+\begin{minipage}[t]{0.4\textwidth}
+  \raggedleft
+  Farshid Mossaiby\\
+  \href{mailto:mossaiby@eng.ui.ac.ir}{mossaiby@eng.ui.ac.ir}\\
+  ORCID 0000-0002-0601-7108
+\end{minipage}
+
+\vspace{0.4em}
+\hrule
+\vspace{1.5em}
+
+16 December 2026
+
+The Editor-in-Chief\\
+\emph{Engineering Applications of Artificial Intelligence}
+
+Dear Editor,
+
+We are pleased to submit our manuscript entitled ``Contingent planning with diagnostic tests under a sound referee: checkable dead-end certificates and a comparison of classical, neural and LLM planners'' for consideration as a research article in \emph{Engineering Applications of Artificial Intelligence}.
+
+Commissioning, fault isolation and recovery in engineering plants are planned while part of the plant state is unknown. A wrong step or an unfounded ``this cannot be done'' is costly there. Current planners, and in particular large language models, give no evidence an operator can check before acting on such a claim. The manuscript treats this as knowledge-level contingent planning with diagnostic tests, run by a small referee that never executes an unverified precondition. It adds search-free certificates that let a third party check that the plant has reached a dead end. On this common kernel we compare a classical planner, a small relational graph neural network and open-weight reasoning language models. The benchmark has procedural plant archetypes and four engineering case studies. The results show where each kind of planner can be trusted, which we think suits the journal's readers who deploy AI in supervisory control and diagnosis.
+
+We confirm that this manuscript is original, has not been published before, and is not under consideration for publication elsewhere. The author has read and approved the manuscript and agrees with its submission to \emph{Engineering Applications of Artificial Intelligence}. The author declares no competing interests. The use of AI-assisted tools in preparing the text is declared in the manuscript. The code, benchmark instances and results are available in a public repository, as stated in the Data Availability section.
+
+Thank you for considering our work. We look forward to hearing from you.
+
+Sincerely,
+
+\vspace{2em}
+Farshid Mossaiby\\
+Department of Civil Engineering, University of Isfahan\\
+Corresponding author
+\end{document}

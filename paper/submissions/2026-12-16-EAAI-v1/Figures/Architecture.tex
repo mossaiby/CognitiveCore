@@ -1,0 +1,60 @@
+% Architecture of the certified supervisory evaluation loop (Fig. 1 of the manuscript).
+% Build:   pdflatex Architecture      ->  Architecture.pdf
+% Include: \includegraphics{Figures/Architecture}   (drawn at final size)
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[lcgreekalpha]{stix2}    % same fonts as the manuscript
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  block/.style={draw=black, line width=0.6pt, rounded corners=2pt, align=center,
+                minimum height=9mm, inner sep=3pt, font=\small},
+  method/.style={block, fill=red!8, draw=red!70!black},
+  data/.style={block, fill=gray!10},
+  model/.style={block, fill=blue!8, draw=blue!70!black},
+  flow/.style={->, line width=0.6pt},
+  note/.style={font=\footnotesize, align=center},
+  group/.style={draw=gray!70, line width=0.5pt, dashed, rounded corners=3pt, inner sep=7pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[node distance=5mm and 7mm]
+  % solvers (untrusted proposers)
+  \node[model, text width=27mm] (fd) {FD-K0\\(compiled C++ search)};
+  \node[model, text width=27mm, below=of fd] (gnn) {MinFeat\_L6\\(relational network)};
+  \node[model, text width=27mm, below=of gnn] (llm) {reasoning LLM\\(free or menu)};
+  \node[note, above=1mm of fd] {untrusted proposers};
+
+  % kernel / referee
+  \node[method, text width=33mm, right=14mm of gnn, minimum height=34mm] (kernel)
+       {three-valued kernel\\[2pt] KNOWN-gated preconditions\\ sensing (oracle) updates\\[2pt]
+        rejects illegal or\\UNKNOWN-gated steps};
+
+  % hidden world
+  \node[data, text width=26mm, right=20mm of kernel, yshift=11mm] (world) {hidden world\\(never shown\\to a solver)};
+  % verifier and certificate checker
+  \node[data, text width=26mm, right=20mm of kernel, yshift=-11mm] (ver) {trace verifier and\\certificate checker};
+
+  % outcomes
+  \node[note, below=5mm of ver, text width=44mm] (out)
+       {SOLVED: credited with a verified trace\\UNSOLVABLE: credited only\\with a checked certificate};
+
+  % arrows
+  \draw[flow] (fd.east)  -- ($(kernel.west)+(0,9mm)$);
+  \draw[flow] (gnn.east) -- (kernel.west);
+  \draw[flow] (llm.east) -- ($(kernel.west)+(0,-9mm)$);
+  \node[note, above] at ($(gnn.east)!0.5!(kernel.west)+(0,0.5mm)$) {step};
+
+  \draw[flow] ($(kernel.east)+(0,11mm)$) -- node[note, above] {act / sense} (world.west);
+  \draw[flow] (world.south west) ++(4mm,0) coordinate (ws)
+              ($(world.west)+(0,-3mm)$) -- ($(kernel.east)+(0,8mm)$);
+  \node[note, below] at ($(kernel.east)!0.5!(world.west)+(0,2.2mm)$) {outcome};
+  \draw[flow] ($(kernel.east)+(0,-11mm)$) -- node[note, above] {trace, claim} (ver.west);
+  \draw[flow] (ver.south) -- (out.north);
+
+  % feedback to solvers
+  \draw[flow, gray!70!black] ($(kernel.south)$) -- ++(0,-10mm) -| node[note, pos=0.27, below, black]
+        {new knowledge state and referee feedback to the solver} ($(llm.south)+(3mm,0)$);
+\end{tikzpicture}
+\end{document}
