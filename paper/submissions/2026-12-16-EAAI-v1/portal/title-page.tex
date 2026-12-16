@@ -1,0 +1,69 @@
+\documentclass[3p,10pt,sort&compress]{elsarticle}
+
+\usepackage[lcgreekalpha]{stix2}
+\usepackage[scaled=0.95,varqu]{zi4}   % Inconsolata for \texttt, e-mail and URLs
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{lineno}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+% \usepackage{soul}          % revisions: mark changed text with \hl{...}
+\usepackage[hidelinks,colorlinks=true,citecolor=blue,linkcolor=red,urlcolor=green,pdfstartview=]{hyperref}
+
+\journal{Engineering Applications of Artificial Intelligence}
+
+% Avoid warnings when inserting PDF figures
+\pdfminorversion=7
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+
+% Remark environment
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+
+% Visible placeholder for missing material; remove before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Expandable input for generated table bodies (LaTeX's \input breaks booktabs rules)
+\makeatletter\newcommand{\tablebody}[1]{\@@input #1 }\makeatother
+% Two-line table headers
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
+
+% Notation (see notation.md)
+\newcommand{\TT}{\mathsf{T}}   % known true
+\newcommand{\FF}{\mathsf{F}}   % known false
+\newcommand{\UU}{\mathsf{U}}   % unknown
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\obs}{\mathrm{obs}}
+
+\begin{document}
+
+\begingroup\let\hrule\relax   % no rules around the (empty) abstract box
+\begin{frontmatter}
+
+\title{Contingent planning with diagnostic tests under a sound referee: checkable dead-end certificates and a comparison of classical, neural and LLM planners}
+
+\author[ui]{Farshid Mossaiby\corref{cor}}\ead{mossaiby@eng.ui.ac.ir}
+
+\cortext[cor]{Corresponding author}
+\address[ui]{Department of Civil Engineering, University of Isfahan, 81744-73441 Isfahan, Iran}
+
+\end{frontmatter}
+\endgroup
+
+\section*{Declaration of competing interest}
+
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+
+The code, the frozen benchmark instances and all result files are openly available at \url{https://github.com/mossaiby/CognitiveCore}.
+
+\end{document}
