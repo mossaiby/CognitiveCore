@@ -12,6 +12,8 @@ paper/**/*.out
 paper/**/*.spl
 paper/**/*.blg
 paper/**/*.synctex.gz
+paper/**/*.fdb_latexmk
+paper/**/*.fls
 
 # Local working material, never committed
 reports/

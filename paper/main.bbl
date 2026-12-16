@@ -86,8 +86,8 @@ K.~Valmeekam, M.~Marquez, A.~Olmo, S.~Sreedharan, S.~Kambhampati, {PlanBench}:
 
 \bibitem{valmeekam2023planning}
 K.~Valmeekam, M.~Marquez, S.~Sreedharan, S.~Kambhampati, On the planning
-  abilities of large language models - a critical investigation, in: Advances
-  in Neural Information Processing Systems 36, Neural Information Processing
+  abilities of large language models: A critical investigation, in: Advances in
+  Neural Information Processing Systems 36, Neural Information Processing
   Systems Foundation, Inc. (NeurIPS), 2023, pp. 75993--76005.
 \newblock \href {https://doi.org/10.52202/075280-3320}
   {\path{doi:10.52202/075280-3320}}.
@@ -102,10 +102,9 @@ A.~B. Corr{\^e}a, A.~G. Pereira, J.~Seipp, Frontier large language models rival
   state-of-the-art planners, arXiv preprint arXiv:2511.09378 (2025).
 
 \bibitem{mirolopezfeliu2026testing}
-O.~Miro-Lopez-Feliu, O.~M. L{\'o}pez-Feliu, V.~Gimenez-Abalos,
-  J.~Vazquez-Salceda, V.~C. Araruna, S.~Alvarez-Napagao, Testing the planning
-  claims of {LLM-Based} agents against formal semantics, arXiv preprint
-  arXiv:2610.22469 (2026).
+O.~Miro-Lopez-Feliu, V.~Gimenez-Abalos, J.~Vazquez-Salceda, V.~C. Araruna,
+  S.~Alvarez-Napagao, Testing the planning claims of {LLM}-based agents against
+  formal semantics, arXiv preprint arXiv:2610.22469 (2026).
 
 \bibitem{toyer2020asnets}
 S.~Toyer, S.~Thi{\'e}baux, F.~Trevizan, L.~Xie, {ASNets}: Deep learning for
